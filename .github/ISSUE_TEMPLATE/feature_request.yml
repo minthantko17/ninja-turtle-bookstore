@@ -1,0 +1,27 @@
+name: Feature Request
+description: Request a new feature.
+title: "Feature: "
+assignees:
+  - octocat
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to fill out this bug report!
+  - type: dropdown
+    id: typeofrequest
+    attributes:
+      label: Type of request?
+      description: Select the type of your request
+      options:
+        - New Feature (Default)
+        - Existing Feature (Edge)
+      default: 0
+    validations:
+      required: false
+  - type: textarea
+    id: detailedsuggestion
+    attributes:
+      label: What are the details of your suggestion?
+      description: Explain what do you want
+      value: Feature details!
