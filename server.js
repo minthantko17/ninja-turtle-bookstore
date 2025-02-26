@@ -18,5 +18,9 @@ app.listen(PORT, () => {
 });
 
 app.get('/', (req, res) => {
-  res.send("Hello World");
+  res.render('index', {title: 'Home'});
+});
+
+app.get('/productDetails', (req, res) => {
+  res.render('productDetails', {title: 'Product Details'});
 });

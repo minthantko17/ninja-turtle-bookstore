@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,1..1000;1,1..1000&display=swap');
+
+body{
+    background-color: #F0F0F0;
+    color: #000;
+    font-family: "Sofia Sans";
+}
+
+/* ----- HEADINGS ----- */
+h1{
+    font-family: "Sofia Sans";
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 48px;
+}
+
+h2{
+    font-family: "Sofia Sans";
+    font-size: 36px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 36px;
+}
+
+h3{
+    font-family: "Sofia Sans";
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px; 
+}
+
+.body-text-large{
+    font-family: "Sofia Sans";
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 36px;
+}
+
+.body-text-medium{
+    font-family: "Sofia Sans";
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 28px;
+}
+
+.body-text-small{
+    font-family: "Sofia Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+}
+
+.body-text-mini{
+    font-family: "Sofia Sans";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+}
+
+/* ----- Lines Format ----- */
+.line{
+    width: 80%; /* change manually */
+    height: 1px;
+    display: block;
+    margin: auto;
+    background-color: #881818;
+    opacity: 0.4;
+}
+
+
+/* ----- Buttons ----- */
+.button1{
+    display: inline-block;
+    width: fit-content;
+    min-width: 170px;
+    height: 50px;
+    border: 1px solid black;
+    border-radius: 50px;
+    text-align: center;
+    line-height: 50px;
+    vertical-align: middle;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.button2{
+    display: inline-block;
+    width: fit-content;
+    min-width: 120px;
+    height: 35px;
+    border: 1px solid black;
+    border-radius: 50px;
+    text-align: center;
+    line-height: 35px;
+    vertical-align: middle;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.button3{
+    display: inline-block;
+    width: fit-content;
+    min-width: 120px;
+    height: 25px;
+    border: 1px solid black;
+    border-radius: 50px;
+    text-align: center;
+    line-height: 25px;
+    vertical-align: middle;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.button1:hover,
+.button2:hover,
+.button3:hover{
+    background-color: #881818;
+    color: white;
+}
+
+.breadcramb span{
+    cursor: pointer;
+}
+
+/* ========================================== */
