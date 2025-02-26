@@ -1,4 +1,4 @@
-const db = require("./dbConn"); // Replace with your MySQL pool configuration
+const db = require("./dbConn");
 
 pool = db.dbconnect;
 
@@ -25,19 +25,14 @@ class BaseModel {
     return results;
   }
 
-  async findById(id) {
-    const query = `SELECT * FROM ${this.tableName} WHERE id = ?`;
+  async findById(id, idPreFix = "") {
+    const query = `SELECT * FROM ${this.tableName} WHERE ${idPreFix}id = ?`;
+    console.log(query);
     const results = await this.executeQuery(query, [id]);
-    return results[0];
-  }
-
-  async findByKey(key, value) {
-    const query = `SELECT * FROM ${this.tableName} WHERE ${key} = ?`;
-    const results = await this.executeQuery(query, [value]);
     return results;
   }
 
-  async findAllByKey(key, value) {
+  async findByKey(key, value) {
     const query = `SELECT * FROM ${this.tableName} WHERE ${key} = ?`;
     const results = await this.executeQuery(query, [value]);
     return results;
@@ -63,7 +58,6 @@ class BaseModel {
       placeholder += key + "=?,";
     });
 
-    //trim last comma
     placeholder = placeholder.slice(0, placeholder.length - 1);
     const query = `UPDATE ${this.tableName} SET ${placeholder} WHERE  ${idPreFix}id= ?`;
     console.log(query);

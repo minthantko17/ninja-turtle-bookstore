@@ -1,0 +1,36 @@
+const BaseModel = require("./baseModel");
+
+class CartItemModel extends BaseModel {
+  constructor() {
+    super("cartitems");
+  }
+  async create(data) {
+    const query =
+      "Insert into cartItems(user_id,book_id,quantity,book_type) values(?,?,?,?)ON DUPLICATE KEY UPDATE quantity = quantity + ?;";
+    const result = await this.executeQuery(query, [
+      data.user_id,
+      data.book_id,
+      data.quantity || 1,
+      data.book_type || "soft_new",
+      data.quantity || 1,
+    ]);
+    return result;
+  }
+
+  //this won't return discount for books , need to fetch discounts separately and process in controller.
+  async findByUserId(id) {
+    const cartItems = await this.executeQuery(
+      `select c.id as cartId ,u.id as userId, u.name ,b.book_id, b.title, b.soft_new_price ,b.soft_used_price, b.hard_new_price, b.hard_used_price ,b.image_url, c.quantity, c.book_type 
+  from users u 
+  join cartItems as c on c.user_id = u.id
+  join books as b on c.book_id =b.book_id
+  where u.id = ?;`,
+      [id]
+    );
+    return cartItems;
+  }
+}
+
+const cartItems = new CartItemModel();
+
+module.exports = CartItemModel;
