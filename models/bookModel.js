@@ -14,6 +14,14 @@ class BookModel extends BaseModel {
   async delete(id) {
     return super.delete(id, "book_");
   }
+
+  async search(data) {
+    const searchTerm = data.searchTerm;
+    const query = `SELECT * FROM books WHERE title LIKE ? OR author LIKE ?;`;
+    const values = [`%${searchTerm}%`, `%${searchTerm}%`];
+    const result = await this.executeQuery(query, values);
+    return result;
+  }
 }
 
 module.exports = BookModel;
