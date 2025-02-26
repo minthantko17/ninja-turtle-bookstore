@@ -269,3 +269,41 @@ h3{
     background-color: #881818;
     color: white;
 }
+
+.pdp-book-description{
+    text-indent: 20px;
+}
+
+.pdp-book-info{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.pdp-book-info-row{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+@media screen and (max-width: 992px) {
+    .pdp-choice-buttons, .pdp-condition-buttons{
+        display:flex;
+        width: 100%;
+        justify-content: space-around;
+    }
+    .pdp-product-selections{
+        padding: 20px;
+    }
+    .productDetails-container .button2{
+        min-width: 100px;
+    }
+    .productDetails-container .button3{
+        min-width: 90px;
+    }
+    .pdp-quantity-selector-btn{
+        margin: auto;
+    }
+}
+
+
+/* ================================================== */
