@@ -66,7 +66,7 @@ ul.dropdown-menu {
     margin: 20px auto;
 }
 
-@media screen and (max-width: 992px) {
+@media screen and (max-width: 991.98px) {
     a.nav-link:link, a.nav-link:visited, a.nav-link.show, a.nav-link:active {
         color: #881818 !important;
     }
@@ -85,6 +85,30 @@ ul.dropdown-menu {
     
     ul.dropdown-menu a {
         color: #881818;
+    }
+}
+/* ----------------------------- */
+
+/* ---------- Footer ---------- */
+footer {
+    background-color: #881818;
+    color: white;
+    font-size: 16px;
+    width: 100%;
+}
+
+footer > div {
+    width: 90%;
+    padding: 1.5em 0;
+}
+
+footer > .row > .col {
+    padding: 1.5em 0;
+}
+
+@media screen and (max-width: 991.98px) {
+    footer {
+        font-size: 12px;
     }
 }
 /* ----------------------------- */
