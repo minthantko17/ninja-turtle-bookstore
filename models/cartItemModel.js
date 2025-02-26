@@ -4,6 +4,8 @@ class CartItemModel extends BaseModel {
   constructor() {
     super("cartitems");
   }
+
+  //make sure controller properly validate data before passing into the method
   async create(data) {
     const query =
       "Insert into cartItems(user_id,book_id,quantity,book_type) values(?,?,?,?)ON DUPLICATE KEY UPDATE quantity = quantity + ?;";
@@ -30,7 +32,5 @@ class CartItemModel extends BaseModel {
     return cartItems;
   }
 }
-
-const cartItems = new CartItemModel();
 
 module.exports = CartItemModel;

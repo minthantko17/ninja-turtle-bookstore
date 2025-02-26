@@ -7,6 +7,10 @@ class DiscountModel extends BaseModel {
     return super.findById(id, "discount_");
   }
 
+  async findByBookId(bookId) {
+    return super.findById(bookId, "book_");
+  }
+
   async update(id, data) {
     return super.update(id, data, "discount_");
   }

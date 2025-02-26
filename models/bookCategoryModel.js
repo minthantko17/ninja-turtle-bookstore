@@ -6,7 +6,11 @@ class BookCategoryModel extends BaseModel {
     delete this.update;
     delete this.delete;
   }
-
+  async findByBookId(bookId) {
+    const query = `SELECT b.book_id , c.name as category_name FROM books b JOIN book_categories as bc ON bc.book_id=b.book_id JOIN categories as c ON c.category_id = bc.category_id WHERE b.book_id=?;`;
+    const result = await this.executeQuery(query, [bookId]);
+    return result;
+  }
   async update(id) {
     throw new Error("Operation not allowed");
   }
