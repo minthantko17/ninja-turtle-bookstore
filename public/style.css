@@ -129,3 +129,143 @@ h3{
 }
 
 /* ========================================== */
+
+
+/* ----------PRODUCT DETAILS ---------- */
+/* use 'pdp-' for product details page's inner class */
+.productDetails-container{
+    width: 80%;
+    /* height: fit-content; */
+    display: block;
+    margin: auto;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+.pdp-product-choice-box{
+    background-color: white;
+    width: 100%;
+    height: auto;
+    min-height: 600px;
+    margin: auto;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.pdp-image-box{
+    height: auto;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+}
+
+.pdp-image-box img{
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0 auto;
+}
+
+.pdp-product-selections{
+    padding: 30px;
+}
+
+.pdp-category{
+    margin-top: 20px;
+}
+.pdp-product-selections .pdp-category-item{
+    border: 1px solid black;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.pdp-price-box .pdp-price-strikethrough{
+    text-decoration: line-through;
+    margin-left: 10px;
+}
+
+.pdp-seletctedProductChoice{
+    color: #fff;
+    background-color: #881818;
+}
+
+.pdp-cover-choice{
+    margin-top: 20px;
+}
+
+.pdp-book-condition-choice{
+    margin-top: 20px;
+}
+
+.pdp-choice-buttons, .pdp-condition-buttons{
+    display: inline-flex;
+    width: 350px;
+    justify-content: space-evenly;
+}
+
+.pdp-cover-choice-text, .pdp-book-condition-choice-text{
+    display: inline-block;
+    width: 30%;
+    min-width: fit-content;
+}
+
+.pdp-quantity-selector{
+    margin-top: 20px;
+}
+
+.pdp-quantity-selector-text{
+    display: inline-block;
+    width: 30%;
+}
+
+.pdp-quantity-selector-btn{
+    display: inline-block;
+    margin-left: 60px;
+    margin-right: 5px;
+    width:150px;
+    height: 35px;
+    background-color: #F0F0F0;
+    /* border: 1px solid black; */
+}
+
+.pdp-quantity-selector-btn-minus, .pdp-quantity-selector-btn-plus{
+    user-select: none;
+    display: inline-block;
+    width: 35px;
+    height: 35px;
+    background-color: #881818;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    line-height: 35px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.pdp-quantity-selector-btn-number{
+    display: inline-block;
+    width: 72px;
+    height: 35px;
+    background-color: #F0F0F0;
+    text-align: center;
+    line-height: 35px;
+    vertical-align: middle;
+    margin: 0;
+}
+
+.pdp-action-buttons{
+    width: 100%;
+    display: flex;
+    justify-content:space-evenly;
+    margin-top: 40px;
+}
+
+.pdp-action-buttons .button1,
+.pdp-action-buttons .button2{
+    background-color: #881818;
+    color: white;
+}
