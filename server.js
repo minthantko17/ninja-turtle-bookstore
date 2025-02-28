@@ -25,3 +25,15 @@ app.listen(PORT, () => {
 app.get('/', (req, res) => {
   res.render("index", { title: "Home" });
 });
+
+app.get("/products/:category?", (req, res) => {
+  let { category } = req.params;
+  if (!category) {
+    category = "";
+  }
+  console.log(category);
+  res.render("products", {
+    title: "Products",
+    category: category,
+  });
+});

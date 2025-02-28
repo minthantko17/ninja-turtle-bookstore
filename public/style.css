@@ -112,3 +112,59 @@ footer > .row > .col {
     }
 }
 /* ----------------------------- */
+
+/* --------- Products Side Menu---------- */
+.products-container {
+    width: 99%;
+    color: #881818;
+}
+
+body {
+    background-color: #f0f0f0;
+}
+
+#title {
+    text-align: center;
+    margin: 20px 0 30px 0;
+}
+
+#title::after {
+    content: "";
+    display: block;
+    width: 200px;
+    height: 5px;
+    background-color: #881818;
+    margin: 0 auto;
+}
+
+.side-bar-content {
+    height: fit-content;
+    border-radius: 10px;
+    background-color: white;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.side-bar-content p {
+    text-align: center;
+    margin: 20px 0 0 0;
+    border: 2px solid #881818;
+    line-height: 30px;
+}
+
+.side-bar-content ul {
+    list-style-type: none;
+    padding-left: 0;
+    padding-top: 10px;
+}
+
+.side-bar-content ul li {
+    padding: 5px 16px;
+}
+
+.side-bar-content ul li:hover, #allProducts:hover {
+    background-color: #881818;
+    color: white;
+    cursor: pointer;
+}
+
