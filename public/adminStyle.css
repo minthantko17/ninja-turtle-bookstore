@@ -1,0 +1,107 @@
+/* ---------- Nav bar ---------- */
+a.nav-link {
+  color: white;
+}
+
+.navbar {
+  background-color: #881818 !important;
+}
+.search-bar {
+  width: 460px;
+  height: 40px;
+  background-color: white;
+  border: 1px solid #881818;
+  border-radius: 20px;
+  padding: 5px;
+}
+
+.search-bar input {
+  border: none;
+  border-radius: 20px;
+}
+
+.search-bar button {
+  width: 34px;
+  height: 34px;
+  background-color: #881818;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.search-bar button:hover {
+  background-color: white;
+  color: #881818;
+}
+
+.search-bar button i {
+  width: 24px;
+  height: 24px;
+  font-size: 20px;
+}
+
+.navbar > .search-bar {
+  width: 100%;
+}
+
+.navbar-toggler i {
+  color: white;
+}
+
+.sm-search-bar {
+  width: 95% !important;
+  margin: auto;
+}
+
+.offcanvas .navbar-toggler i {
+  color: #881818;
+}
+
+.offcanvas hr {
+  color: #881818;
+  width: 80%;
+  margin: 20px auto;
+}
+
+.offcanvas h2 {
+  color: #881818;
+  margin-bottom: 40px;
+}
+
+.offcanvas .sidebar-ul {
+  padding-left: 7%;
+  padding-right: 7%;
+}
+
+.offcanvas .sidebar-ul svg {
+  margin-right: 7%;
+}
+
+.offcanvas .sidebar-ul li {
+  padding-left: 7%;
+  margin-bottom: 40px;
+}
+
+.offcanvas .sidebar-ul li:hover {
+  background-color: #881818;
+  color: white;
+}
+.offcanvas .sidebar-ul li:hover svg path {
+  stroke: white;
+}
+
+@media screen and (max-width: 991.98px) {
+  a.nav-link:link,
+  a.nav-link:visited,
+  a.nav-link.show,
+  a.nav-link:active {
+    color: #881818 !important;
+  }
+
+  a.nav-link:hover {
+    color: white !important;
+    background-color: #881818;
+  }
+}
