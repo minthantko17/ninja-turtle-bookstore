@@ -5,6 +5,11 @@ const layout = require('express-ejs-layouts');
 const app = express();
 const PORT = 3000;
 
+app.use((req, res, next) => {
+  res.locals.addresses = require("./public/addresses.json");
+  next();
+});
+
 app.use(bodyParser.urlencoded({ extended: true }));
 
 // set the view engine to EJS

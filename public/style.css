@@ -307,3 +307,117 @@ h3{
 
 
 /* ================================================== */
+
+/* ---------- Nav bar ---------- */
+a.nav-link {
+    color: white;
+}
+
+.navbar {
+    background-color: #881818;
+}
+
+ul.dropdown-menu {
+    background-color: #881818;
+}
+
+.search-bar {
+    width: 460px;
+    height: 40px;
+    background-color: white;
+    border: 1px solid #881818;
+    border-radius: 20px;
+    padding: 5px;
+}
+
+.search-bar input {
+    border: none;
+    border-radius: 20px;
+}
+
+.search-bar button {
+    width: 34px;
+    height: 34px;
+    background-color: #881818;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.search-bar button:hover {
+    background-color: white;
+    color: #881818;
+}
+
+.search-bar button i {
+    width: 24px;
+    height: 24px;
+    font-size: 20px;
+}
+
+.navbar > .search-bar {
+    width: 100%;
+}
+
+.navbar-toggler i {
+    color: white;
+}
+
+.offcanvas .navbar-toggler i {
+    color: #881818;
+}
+
+.offcanvas hr {
+    color: #881818;
+    width: 80%;
+    margin: 20px auto;
+}
+
+@media screen and (max-width: 991.98px) {
+    a.nav-link:link, a.nav-link:visited, a.nav-link.show, a.nav-link:active {
+        color: #881818 !important;
+    }
+
+    a.nav-link:hover {
+        color: white !important;
+        background-color: #881818;
+    }
+
+    ul.dropdown-menu {
+        background-color: white;
+        border: none;
+        width: 80%;
+        margin: 0 auto;
+    }
+    
+    ul.dropdown-menu a {
+        color: #881818;
+    }
+}
+/* ----------------------------- */
+
+/* ---------- Footer ---------- */
+footer {
+    background-color: #881818;
+    color: white;
+    font-size: 16px;
+    width: 100%;
+}
+
+footer > div {
+    width: 90%;
+    padding: 1.5em 0;
+}
+
+footer > .row > .col {
+    padding: 1.5em 0;
+}
+
+@media screen and (max-width: 991.98px) {
+    footer {
+        font-size: 12px;
+    }
+}
+/* ----------------------------- */
