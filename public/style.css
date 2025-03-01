@@ -6,6 +6,19 @@ body{
     font-family: "Sofia Sans";
 }
 
+/* ----- Font Colors ----- */
+.color-primary{
+    color: #881818;
+}
+
+.color-white{
+    color: #fff;
+}
+
+.color-black{
+    color: #000;
+}
+
 /* ----- HEADINGS ----- */
 h1{
     font-family: "Sofia Sans";
@@ -173,7 +186,12 @@ h3{
 }
 
 .pdp-category{
-    margin-top: 20px;
+    margin-top: 5px;
+    margin-right: 10px;
+    padding: 5px;
+    display: inline-block;
+    border: #881818 1px solid;
+    user-select: none;
 }
 .pdp-product-selections .pdp-category-item{
     border: 1px solid black;

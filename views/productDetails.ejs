@@ -8,10 +8,13 @@
         <div class="pdp-product-selections col-12 col-md-8 col-lg-8">
             <h1 class="pdp-book-name"><%= bookDetail.title%></h1>
             <h3 class="pdp-book-author"><%= bookDetail.author %></h3>
-            <div class="pdp-category color-primary body-text-small"></div> 
+            <% bookCategory.forEach(element => { %>
+                <div class="pdp-category color-primary body-text-small"><%= element.category_name %></div>
+            <% }); %>
+
             <br><br>
             <div class="pdp-price-box">
-                <span class="pdp-price body-text-medium color-primary"></span>
+                <span class="pdp-price body-text-medium color-primary">$ <%= bookDetail.soft_new_price %></span>
                 <span class="pdp-original-price pdp-price-strikethrough body-text-small"></span>
             </div>
     
