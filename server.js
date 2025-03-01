@@ -5,6 +5,7 @@ const layout = require("express-ejs-layouts");
 const app = express();
 const PORT = 3000;
 const productsController = require("./controllers/productsController");
+const adminController = require("./controllers/adminControllers");
 
 app.use((req, res, next) => {
   res.locals.addresses = require("./public/addresses.json");
@@ -28,11 +29,8 @@ app.get("/", (req, res) => {
   res.render("index", { title: "Home" });
 });
 
-app.get("/backOffice", (req, res) => {
-  res.render("adminIndex", {
-    layout: "adminLayout",
-  });
-});
+app.get("/backOffice", adminController.listBooks);
+
 app.get("/products/:category?", async (req, res) => {
   let { category } = req.params;
   if (!category) {

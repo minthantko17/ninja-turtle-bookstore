@@ -1,3 +1,40 @@
-<h3>
-    This is admin index page
-</h3>
+<div class="container-fluid booklist-container">
+    <div class="booklist-header row">
+        <div class="select-all col-3 col-md-1">
+            <input type="checkbox" name="" id="">
+        </div>
+        <div class="id-header col-2 d-md-block d-none">
+            ID
+        </div>
+        <div class="name-header col-6 col-md-4">
+            Name
+        </div>
+        <div class="category-header col-2 d-md-block d-none">
+            Category
+        </div>
+        <div class="options col-3 text-center">
+
+            ... </div>
+    </div>
+
+    <% books.forEach(book=> { %>
+        <div class="booklist-body row d-flex align-content-center">
+            <div class="select-book col-3 col-md-1">
+                <input type="checkbox" name="" id="">
+            </div>
+            <div class="book-id col-2 d-md-block d-none">
+                <%= book.book_id %>
+            </div>
+            <div class="book-title col-6 col-md-4">
+                <%= book.title %>
+            </div>
+            <div class="book-category col-2 d-md-block d-none">
+                <%= book.name %>
+            </div>
+            <div class="options col-3 text-center">
+
+                ... </div>
+        </div>
+        <hr>
+        <% }) %>
+</div>

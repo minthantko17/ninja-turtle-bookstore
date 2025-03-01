@@ -110,7 +110,7 @@ a.nav-link {
   width: 25%;
 }
 .main {
-  height: 100vh;
+  height: 100%;
   padding: 2% 5%;
 }
 .custom-col-9 {
@@ -152,6 +152,23 @@ a.nav-link:active {
 a.nav-link:hover {
   color: white !important;
   background-color: #881818;
+}
+
+/* adminIndex */
+.booklist-container {
+  background-color: white;
+}
+.booklist-header {
+  padding: 15px 0px;
+  padding-left: 4%;
+  background-color: #d9d9d9;
+}
+
+.booklist-body {
+  box-sizing: border-box;
+  height: 130px;
+  padding: 15px 0px;
+  padding-left: 4%;
 }
 @media screen and (max-width: 991.98px) {
   a.nav-link:link,
