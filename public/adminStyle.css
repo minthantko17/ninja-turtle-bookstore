@@ -111,6 +111,7 @@ a.nav-link {
 }
 .main {
   height: 100vh;
+  padding: 2% 5%;
 }
 .custom-col-9 {
   margin-left: 25%;
@@ -118,6 +119,28 @@ a.nav-link {
   background-color: #f0f0f0;
 }
 
+.control {
+  margin-bottom: 10%;
+}
+.create-btn > button,
+.filter-btn > button {
+  background-color: transparent;
+  border: 1px solid #881818;
+  border-radius: 0;
+  color: #881818;
+}
+
+.create-btn > button :hover {
+  color: #881818 !important;
+}
+
+.create-btn > button {
+  min-width: 140px;
+}
+
+.filter-btn > button {
+  min-width: 100px;
+}
 /* Test */
 a.nav-link:link,
 a.nav-link:visited,
