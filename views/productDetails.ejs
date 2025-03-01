@@ -1,0 +1,94 @@
+<div class="container-fluid  productDetails-container">
+    <div class="pdp-product-choice-box row">
+        <div class="pdp-image-box col-12 col-md-4 col-lg-4">
+            <img class="pdp-product-detail-image" src="../img/<%= bookDetail.image_url %>" alt="">
+        </div>
+
+        <div class="pdp-product-selections col-12 col-md-8 col-lg-8">
+            <h1 class="pdp-book-name"><%= bookDetail.title%></h1>
+            <h3 class="pdp-book-author"><%= bookDetail.author %></h3>
+            <% bookCategory.forEach(element => { %>
+                <div class="pdp-category color-primary body-text-small"><%= element.category_name %></div>
+            <% }); %>
+
+            <br><br>
+            <div class="pdp-price-box">
+                <span class="pdp-price body-text-medium color-primary">$ <%= bookDetail.soft_new_price %></span>
+                <% if (bookDiscount.length>0) { %>
+                    <span class="pdp-original-price pdp-price-strikethrough body-text-small">$ <%= originalPrice.soft_new_price %></span>
+                <% }; %>
+
+            </div>
+    
+            <div class="pdp-cover-choice">
+                <span class="body-text-medium pdp-cover-choice-text">Cover:</span>
+                <div class="pdp-choice-buttons">
+                    <span class="button2 pdp-cover-item cover-hard">Hard cover</span>
+                    <span class="button2 pdp-cover-item cover-soft">Soft cover</span>
+                </div>
+    
+            </div>
+    
+            <div class="pdp-book-condition-choice">
+                <span class="body-text-medium pdp-book-condition-choice-text">Condition:</span>
+                <div class="pdp-condition-buttons">
+                    <span class="button2 pdp-condition-item">New</span>
+                    <span class="button2 pdp-condition-item">Used</span>
+                </div>
+    
+            </div>
+    
+            <%- include('partials/quantitySelector', {bookId: bookDetail._id}) %>
+    
+            <div class="pdp-action-buttons">
+                <div class="button1 pdp-buy-now">Buy Now</div>
+                <div class="button1 pdp-add-to-cart">Add to Cart</div>
+            </div>
+        </div>
+
+    </div>
+
+    <br>
+    <h2>Description</h2>
+    <p class="pdp-book-description body-text-small"><%= bookDetail.descriptions %></p>
+
+    <br>
+    <div class="pdp-book-info col-lg-4 col-12">
+        <div class="pdp-book-info-row">
+            <span>Number of pages:</span>
+            <span class="pdp-book-number-of-pages"> <%= bookDetail.page_count %></span>
+        </div>
+
+        <div class="pdp-book-info-row">
+            <span>Language:</span>
+            <span class="pdp-book-language"><%= bookDetail.languages %></span>
+        </div>
+
+        <div class="pdp-book-info-row">
+            <span>Publisher</span>
+            <span class="pdp-book-publisher"><%= bookDetail.publisher %></span>
+        </div>
+
+        <div class="pdp-book-info-row">
+            <span>Publication Date:</span>
+            <span class="pdp-book-publication-date"><%= bookDetail.publication_date %></span>
+        </div>
+
+        <div class="pdp-book-info-row">
+            <span>Dimensions</span>
+            <span class="pdp-book-dimensions"><%= bookDetail.dimension %></span>
+        </div>
+
+        <div class="pdp-book-info-row">
+            <span>ISBN-10:</span>
+            <span class="pdp-book-isbn-10"> <%= bookDetail.isbn %></span>
+        </div>
+
+    </div>
+
+
+</div>
+
+<script>
+    const bookDetail = <%- JSON.stringify(bookDetail) %>;
+</script>

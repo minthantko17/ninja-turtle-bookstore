@@ -1,7 +1,9 @@
-const express = require("express");
-const bodyParser = require("body-parser");
-const ejs = require("ejs");
-const layout = require("express-ejs-layouts");
+const express = require('express');
+const bodyParser = require('body-parser');
+const ejs = require('ejs');
+const layout = require('express-ejs-layouts');
+const productDetailsController = require('./controllers/productDetailsController');
+
 const app = express();
 const PORT = 3000;
 const productsController = require("./controllers/productsController");
@@ -23,6 +25,7 @@ app.listen(PORT, () => {
   // skipcq: JS-0002
   console.log(`Server is running on port ${PORT}`);
 });
+
 
 app.get("/", (req, res) => {
   res.render("index", { title: "Home" });
@@ -48,3 +51,5 @@ app.get("/products/:category?", async (req, res) => {
     books: books,
   });
 });
+
+app.get('/productDetails/:id', productDetailsController.getBookDetails);
