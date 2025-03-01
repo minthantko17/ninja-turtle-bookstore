@@ -6,9 +6,9 @@
         </div>
 
         <div class="pdp-product-selections col-12 col-md-8 col-lg-8">
-            <h1 class="pdp-book-name"></h1>
-            <h3 class="pdp-book-author"></h3>
-            <div class="pdp-category color-primary body-text-small"></div>
+            <h1 class="pdp-book-name"><%= bookDetail.title%></h1>
+            <h3 class="pdp-book-author"><%= bookDetail.author %></h3>
+            <div class="pdp-category color-primary body-text-small"></div> 
             <br><br>
             <div class="pdp-price-box">
                 <span class="pdp-price body-text-medium color-primary"></span>
@@ -52,38 +52,38 @@
 
     <br>
     <h2>Description</h2>
-    <p class="pdp-book-description body-text-small"></p>
+    <p class="pdp-book-description body-text-small"><%= bookDetail.descriptions %></p>
 
     <br>
     <div class="pdp-book-info col-lg-4 col-12">
         <div class="pdp-book-info-row">
             <span>Number of pages:</span>
-            <span class="pdp-book-number-of-pages"></span>
+            <span class="pdp-book-number-of-pages"> <%= bookDetail.page_count %></span>
         </div>
 
         <div class="pdp-book-info-row">
             <span>Language:</span>
-            <span class="pdp-book-language"></span>
+            <span class="pdp-book-language"><%= bookDetail.languages %></span>
         </div>
 
         <div class="pdp-book-info-row">
             <span>Publisher</span>
-            <span class="pdp-book-publisher"></span>
+            <span class="pdp-book-publisher"><%= bookDetail.publisher %></span>
         </div>
 
         <div class="pdp-book-info-row">
             <span>Publication Date:</span>
-            <span class="pdp-book-publication-date"></span>
+            <span class="pdp-book-publication-date"><%= bookDetail.publication_date %></span>
         </div>
 
         <div class="pdp-book-info-row">
             <span>Dimensions</span>
-            <span class="pdp-book-dimensions"></span>
+            <span class="pdp-book-dimensions"><%= bookDetail.dimension %></span>
         </div>
 
         <div class="pdp-book-info-row">
             <span>ISBN-10:</span>
-            <span class="pdp-book-isbn-10"></span>
+            <span class="pdp-book-isbn-10"> <%= bookDetail.isbn %></span>
         </div>
 
     </div>

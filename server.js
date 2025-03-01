@@ -2,6 +2,8 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const ejs = require('ejs');
 const layout = require('express-ejs-layouts');
+const productDetailsController = require('./controllers/productDetailsController');
+
 const app = express();
 const PORT = 3000;
 
@@ -26,6 +28,4 @@ app.get('/', (req, res) => {
   res.render('index', {title: 'Home'});
 });
 
-app.get('/productDetails', (req, res) => {
-  res.render('productDetails', {title: 'Product Details'});
-});
+app.get('/productDetails/:id', productDetailsController.getBookDetails);
