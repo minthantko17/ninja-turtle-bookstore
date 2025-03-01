@@ -1,0 +1,176 @@
+/* ---------- Nav bar ---------- */
+a.nav-link {
+  color: white;
+}
+
+.navbar {
+  background-color: #881818 !important;
+}
+.search-bar {
+  width: 460px;
+  height: 40px;
+  background-color: white;
+  border: 1px solid #881818;
+  border-radius: 20px;
+  padding: 5px;
+}
+
+.search-bar input {
+  border: none;
+  border-radius: 20px;
+}
+
+.search-bar button {
+  width: 34px;
+  height: 34px;
+  background-color: #881818;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.search-bar button:hover {
+  background-color: white;
+  color: #881818;
+}
+
+.search-bar button i {
+  width: 24px;
+  height: 24px;
+  font-size: 20px;
+}
+
+.navbar > .search-bar {
+  width: 100%;
+}
+
+.navbar-toggler i {
+  color: white;
+}
+
+.sm-search-bar {
+  width: 95% !important;
+  margin: auto;
+}
+
+.offcanvas .navbar-toggler i {
+  color: #881818;
+}
+
+.offcanvas hr {
+  color: #881818;
+  width: 80%;
+  margin: 20px auto;
+}
+
+.sidebar-header {
+  color: #881818;
+  margin-bottom: 40px;
+}
+
+.sidebar-ul {
+  padding-left: 7%;
+  padding-right: 7%;
+}
+
+.sidebar-ul svg {
+  margin-right: 7%;
+}
+
+.sidebar-ul li {
+  padding-left: 7%;
+  margin-bottom: 40px;
+}
+
+.sidebar-ul li:hover {
+  background-color: #881818;
+  color: white;
+}
+.sidebar-ul li:hover svg path {
+  stroke: white;
+}
+
+.main-content {
+  margin-top: 74px;
+}
+
+.custom-row {
+  display: flex;
+}
+.sidebar {
+  height: 100vh;
+  background-color: rgb(255, 255, 255);
+  padding: 20px;
+  padding-top: 50px;
+  position: fixed;
+}
+.custom-col-3.sidebar {
+  width: 25%;
+}
+.main {
+  height: 100vh;
+  padding: 2% 5%;
+}
+.custom-col-9 {
+  margin-left: 25%;
+  width: 100%;
+  background-color: #f0f0f0;
+}
+
+.control {
+  margin-bottom: 10%;
+}
+.create-btn > button,
+.filter-btn > button {
+  background-color: transparent;
+  border: 1px solid #881818;
+  border-radius: 0;
+  color: #881818;
+}
+
+.create-btn > button :hover {
+  color: #881818 !important;
+}
+
+.create-btn > button {
+  min-width: 140px;
+}
+
+.filter-btn > button {
+  min-width: 100px;
+}
+/* Test */
+a.nav-link:link,
+a.nav-link:visited,
+a.nav-link.show,
+a.nav-link:active {
+  color: #881818 !important;
+}
+
+a.nav-link:hover {
+  color: white !important;
+  background-color: #881818;
+}
+@media screen and (max-width: 991.98px) {
+  a.nav-link:link,
+  a.nav-link:visited,
+  a.nav-link.show,
+  a.nav-link:active {
+    color: #881818 !important;
+  }
+
+  a.nav-link:hover {
+    color: white !important;
+    background-color: #881818;
+  }
+
+  .custom-col-9 {
+    margin-left: 0%;
+  }
+
+  .main-content {
+    margin-top: 114.4px;
+  }
+}
