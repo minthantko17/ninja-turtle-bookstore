@@ -4,6 +4,7 @@ const ejs = require('ejs');
 const layout = require('express-ejs-layouts');
 const app = express();
 const PORT = 3000;
+const products = require('./controllers/products');
 
 app.use((req, res, next) => {
   res.locals.addresses = require("./public/addresses.json");
@@ -24,4 +25,18 @@ app.listen(PORT, () => {
 
 app.get('/', (req, res) => {
   res.render("index", { title: "Home" });
+});
+
+app.get("/products/:category?", (req, res) => {
+  let { category } = req.params;
+  if (!category) {
+    category = "";
+  }
+  const title = products.getTitle(category);
+  const selected = products.selectSideMenu(category);
+  console.log(selected);
+  res.render("products", {
+    title: title,
+    selected: selected,
+  });
 });
