@@ -65,33 +65,71 @@ a.nav-link {
   margin: 20px auto;
 }
 
-.offcanvas h2 {
+.sidebar-header {
   color: #881818;
   margin-bottom: 40px;
 }
 
-.offcanvas .sidebar-ul {
+.sidebar-ul {
   padding-left: 7%;
   padding-right: 7%;
 }
 
-.offcanvas .sidebar-ul svg {
+.sidebar-ul svg {
   margin-right: 7%;
 }
 
-.offcanvas .sidebar-ul li {
+.sidebar-ul li {
   padding-left: 7%;
   margin-bottom: 40px;
 }
 
-.offcanvas .sidebar-ul li:hover {
+.sidebar-ul li:hover {
   background-color: #881818;
   color: white;
 }
-.offcanvas .sidebar-ul li:hover svg path {
+.sidebar-ul li:hover svg path {
   stroke: white;
 }
 
+.main-content {
+  margin-top: 74px;
+}
+
+.custom-row {
+  display: flex;
+}
+.sidebar {
+  height: 100vh;
+  background-color: rgb(255, 255, 255);
+  padding: 20px;
+  padding-top: 50px;
+  position: fixed;
+}
+.custom-col-3.sidebar {
+  width: 25%;
+}
+.main {
+  height: 100vh;
+}
+.custom-col-9 {
+  margin-left: 25%;
+  width: 100%;
+  background-color: #f0f0f0;
+}
+
+/* Test */
+a.nav-link:link,
+a.nav-link:visited,
+a.nav-link.show,
+a.nav-link:active {
+  color: #881818 !important;
+}
+
+a.nav-link:hover {
+  color: white !important;
+  background-color: #881818;
+}
 @media screen and (max-width: 991.98px) {
   a.nav-link:link,
   a.nav-link:visited,
@@ -103,5 +141,13 @@ a.nav-link {
   a.nav-link:hover {
     color: white !important;
     background-color: #881818;
+  }
+
+  .custom-col-9 {
+    margin-left: 0%;
+  }
+
+  .main-content {
+    margin-top: 114.4px;
   }
 }
