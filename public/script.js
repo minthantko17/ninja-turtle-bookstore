@@ -43,7 +43,22 @@ function addToCart(bookId) {
     });
 }
 
-
+function adjustBookImage(bookImage) {
+    const imageWidth = $(bookImage).width();
+    const imageHeight = $(bookImage).height();
+    const containerWidth = $(bookImage).parent().width();
+    if (imageWidth > containerWidth) {
+        $(bookImage).css("width", "100%");
+        $(bookImage).css("height", "auto");
+        const marginY = (220 - $(bookImage).height()) / 2;
+        $(bookImage).css("margin", marginY + "px 0");
+    }
+    if (imageHeight > 200) {
+        $(bookImage).css("height", "200px");
+        $(bookImage).css("width", "auto");
+        $(bookImage).css("margin", "10px auto");
+    }
+}
 
 $(document).ready(function() {
     adjustBookName();
@@ -51,5 +66,14 @@ $(document).ready(function() {
         event.preventDefault();
         const bookId = $(this).attr("data-book-id");
         addToCart(bookId);
+    });
+    $(".book-image").each(function() {
+        adjustBookImage(this);
+    });
+});
+
+$(window).resize(function() {
+    $(".book-image").each(function() {
+        adjustBookImage(this);
     });
 });
