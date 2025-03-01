@@ -4,7 +4,7 @@ const ejs = require("ejs");
 const layout = require("express-ejs-layouts");
 const app = express();
 const PORT = 3000;
-const products = require('./controllers/products');
+const products = require("./controllers/products");
 
 app.use((req, res, next) => {
   res.locals.addresses = require("./public/addresses.json");
@@ -28,13 +28,11 @@ app.get("/", (req, res) => {
   res.render("index", { title: "Home" });
 });
 
-<<<<<<< HEAD
 app.get("/backOffice", (req, res) => {
   res.render("adminIndex", {
     layout: "adminLayout",
   });
 });
-=======
 app.get("/products/:category?", (req, res) => {
   let { category } = req.params;
   if (!category) {
@@ -48,4 +46,3 @@ app.get("/products/:category?", (req, res) => {
     selected: selected,
   });
 });
->>>>>>> development
