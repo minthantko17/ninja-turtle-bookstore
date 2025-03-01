@@ -6,24 +6,30 @@ let bookType="soft_new";
 
 
 // book cover selection
-bookCoverItems[1].classList.add("pdp-seletctedProductChoice");
-let selectedCover = bookCoverItems[1].innerText;
-bookCoverItems.on("click", function() {
-    bookCoverItems.removeClass("pdp-seletctedProductChoice");
-    $(this).addClass("pdp-seletctedProductChoice");
-    selectedCover = $(this).text();
-    updatePrice();
-});
+if(bookCoverItems.length>0){ //check conditon of existance while loading in other pages...grrrr
+    bookCoverItems[1].classList.add("pdp-seletctedProductChoice");
+    let selectedCover = bookCoverItems[1].innerText;
+    bookCoverItems.on("click", function() {
+        bookCoverItems.removeClass("pdp-seletctedProductChoice");
+        $(this).addClass("pdp-seletctedProductChoice");
+        selectedCover = $(this).text();
+        updatePrice();
+    });
+}
+
 
 //book condition selection
-bookConditionChoices[0].classList.add("pdp-seletctedProductChoice");
-let selectedCondition = bookConditionChoices[0].innerText;
-bookConditionChoices.on("click", function() {
-    bookConditionChoices.removeClass("pdp-seletctedProductChoice");
-    $(this).addClass("pdp-seletctedProductChoice");
-    selectedCondition = $(this).text();
-    updatePrice();
-});
+if(bookConditionChoices.length>0){
+    bookConditionChoices[0].classList.add("pdp-seletctedProductChoice");
+    let selectedCondition = bookConditionChoices[0].innerText;
+    bookConditionChoices.on("click", function() {
+        bookConditionChoices.removeClass("pdp-seletctedProductChoice");
+        $(this).addClass("pdp-seletctedProductChoice");
+        selectedCondition = $(this).text();
+        updatePrice();
+    });
+}
+
 
 function updatePrice(){
     bookType=`${selectedCover.toLowerCase()} ${selectedCondition.toLowerCase()}`;
@@ -32,19 +38,24 @@ function updatePrice(){
     switch(bookType){
         case "hard cover new":
             price = bookDetail.hard_new_price;
+            bookType = "hard_new";
             break;
         case "hard cover used":
             price = bookDetail.hard_used_price;
+            bookType = "hard_used";
             // console.log(price);
             break;
         case "soft cover new":
             price = bookDetail.soft_new_price;
+            bookType = "soft_new";
             break;
         case "soft cover used":
             price = bookDetail.soft_used_price;
+            bookType = "soft_used";
             break;
         default:
             price = bookDetail.soft_new_price;
+            bookType = "soft_new";
     }
 
     $(".productDetails-container .pdp-price").text(`$ ${price}`);
