@@ -22,6 +22,16 @@ class BookModel extends BaseModel {
     const result = await this.executeQuery(query, values);
     return result;
   }
+
+  async findByCategory(category) {
+    const query = `SELECT * 
+    FROM books as b 
+    JOIN book_categories as bc ON b.book_id = bc.book_id
+    JOIN categories as c ON bc.category_id = c.category_id
+    WHERE c.name = ?;`;
+    const result = await this.executeQuery(query, [category]);
+    return result;
+  }
 }
 
 module.exports = BookModel;

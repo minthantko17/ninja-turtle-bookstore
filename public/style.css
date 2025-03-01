@@ -440,3 +440,125 @@ footer > .row > .col {
     }
 }
 /* ----------------------------- */
+
+/* --------- Products Side Menu---------- */
+.products-container {
+    width: 99%;
+    color: #881818;
+}
+
+body {
+    background-color: #f0f0f0;
+}
+
+#title {
+    text-align: center;
+    margin: 20px 0 30px 0;
+}
+
+#title::after {
+    content: "";
+    display: block;
+    width: 200px;
+    height: 5px;
+    background-color: #881818;
+    margin: 0 auto;
+}
+
+.side-bar-content {
+    height: fit-content;
+    border-radius: 10px;
+    background-color: white;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.side-bar-content p {
+    text-align: center;
+    margin: 20px 0 0 0;
+    border: 2px solid #881818;
+    line-height: 30px;
+}
+
+.side-bar-content ul {
+    list-style-type: none;
+    padding-left: 0;
+    padding-top: 10px;
+}
+
+.side-bar-content ul li {
+    padding: 5px 16px;
+}
+
+.side-bar-content ul li:hover, #allProducts:hover {
+    background-color: #881818;
+    color: white;
+    cursor: pointer;
+}
+
+.side-bar-content .selected {
+    background-color: #881818;
+    color: white;
+}
+/* ====================== */
+
+/* ----------- Products Books ------------- */
+.book-list {
+    border-radius: 10px;
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+.book-list-content {
+    row-gap: 20px;
+}
+
+.book-item {
+    width: 100%;
+    height: 450px;
+    border-radius: 10px;
+    box-shadow: gray 0px 5px 5px 0px;
+    background-color: white;
+    padding: 10px;
+}
+
+.book-item .book-name {
+    font-family: "Sofia Sans";
+    font-style: normal;
+    font-weight: 700;
+    font-size: 20px;
+    height: 50px;
+    overflow: hidden;
+}
+
+.book-item .book-image {
+    margin: 10px auto;
+}
+
+.book-item .price-purchase {
+    font-weight: bold;
+}
+
+.book-item .price-original {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.book-item .add-to-cart-btn {
+    background-color: #881818;
+    width: 100%;
+    color: white;
+    border-radius: 17.5px;
+    margin: 5px 0;
+}
+
+.book-item .view-details {
+    color: black;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.book-list-content {
+    margin-bottom: 20px;
+}
+/* ====================================== */

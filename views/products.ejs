@@ -1,0 +1,50 @@
+<div class="container-fluid products-container">
+    <h1 id="title"><%= title %></h1>
+
+    <div class="row">
+        <div class="col col-12 col-lg-2 side-bar body-text-small">
+            <div class="side-bar-content">
+                <div><p id="allProducts" class="<%= selected["allProducts"] %>">All Products</p></div>
+                <div>
+                    <p id="categories" class="<%= selected["categories"] %>">Categories</p>
+                    <div class="categories body-text-mini">
+                        <ul>
+                            <li id="family&children" class="<%= selected["family&children"] %>">Family & Children</li>
+                            <li id="education" class="<%= selected["education"] %>">Education</li>
+                            <li id="romance" class="<%= selected["romance"] %>">Romance</li>
+                            <li id="mystery" class="<%= selected["mystery"] %>">Mystery</li>
+                            <li id="horror" class="<%= selected["horror"] %>">Horror</li>
+                            <li id="history" class="<%= selected["history"] %>">History</li>
+                            <li id="health" class="<%= selected["health"] %>">Health</li>
+                            <li id="comedy" class="<%= selected["comedy"] %>">Comedy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col col-12 col-lg-10 book-list">
+            <div class="row book-list-content mx-auto">
+                    <% books.forEach((book) => { %>
+                        <div class="col col-12 col-md-6 col-lg-3">
+                            <div class="book-item d-flex flex-column">
+                                <img class="book-image" src="../img/<%= book.image_url %>" alt="" width="auto" height="200px">
+                                <div class="book-info mb-auto">
+                                    <hr class="line" style="margin: 10px auto;">
+                                    <h4 class="book-name"><%= book.title %></h4>
+                                    <p class="body-text-mini author">Author: <%= book.author %></p>
+                                </div>
+                                <div class="book-price mt-auto">
+                                    <span class="price-purchase body-text-small color-primary"><%= book.soft_new_price %></span>
+                                    <span class="price-original body-text-mini" style="display:inline;"><%= book.soft_new_price %></span>
+                                    <button class="button2 add-to-cart-btn" data-book-id="<%= book.book_id %>">Add to Cart</button>
+                                    <div class="d-flex justify-content-center">
+                                        <a href="./productDetails/<%= book.book_id %>" class="view-details body-text-mini">View Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <% }); %>
+            </div>
+        </div>
+    </div>
+</div>
