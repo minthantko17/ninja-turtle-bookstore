@@ -20,8 +20,36 @@ function adjustBookName() {
     });
 }
 
+function addToCart(bookId) {
+    fetch("/carts/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            bookId: bookId,
+        }),
+        }).then(response => {
+        data = response;
+        console.log(data.status);
+        if (data.status === 200) {
+            console.log("Added to cart successfully");
+            alert("Added to cart successfully");
+        } else {
+            console.log("Failed to add to cart");
+            alert("Please login to add books to the cart");
+            window.location.href = `/login`;
+        }
+    });
+}
+
 
 
 $(document).ready(function() {
     adjustBookName();
+    $(".add-to-cart-btn").on("click", function(event) {
+        event.preventDefault();
+        const bookId = $(this).attr("data-book-id");
+        addToCart(bookId);
+    });
 });
