@@ -1,5 +1,4 @@
 <div class="container-fluid  productDetails-container">
-
     <div class="pdp-product-choice-box row">
         <div class="pdp-image-box col-12 col-md-4 col-lg-4">
             <img class="pdp-product-detail-image" src="" alt="">
@@ -15,7 +14,10 @@
             <br><br>
             <div class="pdp-price-box">
                 <span class="pdp-price body-text-medium color-primary">$ <%= bookDetail.soft_new_price %></span>
-                <span class="pdp-original-price pdp-price-strikethrough body-text-small"></span>
+                <% if (bookDiscount.length>0) { %>
+                    <span class="pdp-original-price pdp-price-strikethrough body-text-small">$ <%= originalPrice.soft_new_price %></span>
+                <% }; %>
+
             </div>
     
             <div class="pdp-cover-choice">
@@ -92,5 +94,8 @@
     </div>
 
 
-
 </div>
+
+<script>
+    const bookDetail = <%- JSON.stringify(bookDetail) %>;
+</script>
