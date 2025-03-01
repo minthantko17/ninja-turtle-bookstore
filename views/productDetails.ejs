@@ -38,14 +38,7 @@
     
             </div>
     
-            <div class="pdp-quantity-selector">
-                <span class="pdp-quantity-selector-text body-text-medium">Quantity:</span>
-                <div class="pdp-quantity-selector-btn">
-                    <div class="pdp-quantity-selector-btn-minus">-</div>
-                    <div class="pdp-quantity-selector-btn-number body-text-small">1</div>
-                    <div class="pdp-quantity-selector-btn-plus">+</div>
-                </div>
-            </div>
+            <%- include('partials/quantitySelector', {bookId: bookDetail._id}) %>
     
             <div class="pdp-action-buttons">
                 <div class="button1 pdp-buy-now">Buy Now</div>

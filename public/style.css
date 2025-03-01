@@ -231,16 +231,16 @@ h3{
     min-width: fit-content;
 }
 
-.pdp-quantity-selector{
+.productDetails-container .quantity-selector{
     margin-top: 20px;
 }
 
-.pdp-quantity-selector-text{
+.productDetails-container .quantity-selector-text{
     display: inline-block;
     width: 30%;
 }
 
-.pdp-quantity-selector-btn{
+.productDetails-container .quantity-selector-btn{
     display: inline-block;
     margin-left: 60px;
     margin-right: 5px;
@@ -250,7 +250,8 @@ h3{
     /* border: 1px solid black; */
 }
 
-.pdp-quantity-selector-btn-minus, .pdp-quantity-selector-btn-plus{
+.productDetails-container .quantity-selector-btn-minus, 
+.productDetails-container .quantity-selector-btn-plus{
     user-select: none;
     display: inline-block;
     width: 35px;
@@ -264,7 +265,7 @@ h3{
     cursor: pointer;
 }
 
-.pdp-quantity-selector-btn-number{
+.productDetails-container .quantity-selector-btn-number{
     display: inline-block;
     width: 72px;
     height: 35px;

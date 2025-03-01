@@ -28,7 +28,6 @@ bookConditionChoices.on("click", function() {
 function updatePrice(){
     bookType=`${selectedCover.toLowerCase()} ${selectedCondition.toLowerCase()}`;
     console.log(bookType);
-    let price;
     
     switch(bookType){
         case "hard cover new":
@@ -51,6 +50,35 @@ function updatePrice(){
     $(".productDetails-container .pdp-price").text(`$ ${price}`);
 }
 
+// Function for Add to cart button remains -- need to POST data to cartItems
+
+
+// ============================================
+
+// =================PARTIALS===================
+// ----------Quantity Selector-------------
+$(document).on('click', '.quantity-selector .quantity-selector-btn-minus', function(event){
+    event.preventDefault();
+    const bookId = $(this).data("bookid");
+    const quantityWithId = $(`#quantity-${bookId}`);
+    let quantity = parseInt(quantityWithId.text());
+    if(quantity > 1){
+        quantity--;
+        quantityWithId.text(quantity);
+    }
+});
+
+$(document).on('click', '.quantity-selector .quantity-selector-btn-plus', function(event){
+    event.preventDefault();
+    console.log("clicked");
+    const bookId = $(this).data("bookid");
+    console.log(bookId);
+    const quantityWithId = $(`#quantity-${bookId}`);
+    console.log(quantityWithId);
+    let quantity = parseInt(quantityWithId.text());
+    quantity++;
+    quantityWithId.text(quantity);
+});
 
 
 // ============================================
