@@ -1,0 +1,28 @@
+<div class="cart-list-item row">
+    <div class="checkbox col-lg-1">
+        <img src="../img/checkbox/checkbox_checked.svg" alt="">
+    </div>
+    <div class="cart-book-image col-lg-2">
+        <img src="../img/<%= cartItem.image_url %>" alt="">
+    </div>
+    <div class="cart-book-name col-lg-3 body-text-small">
+    <%= cartItem.title %>
+    </div>
+    <div class="cart-quantity-selector-btn-container col-lg-3">
+        <!-- might need to pass bookid, booktype, quantity-- maybe how about the wholeobject alongwith type: -->
+        <div class="quantity-selector">
+            <%- include('./quantitySelector', {bookId: cartItem.book_id}) %>
+        </div>
+    </div>
+    <div class="cart-book-subtotal col-lg-2">
+        <span class="cart-book-price body-text-small color-primary">
+        <!-- calculate in script.js --> $ 39.99
+        </span>
+        <!-- ${book.discountRate ? `<span class="cart-book-strikethrough-price body-text-mini">$ ${parseFloat(price).toFixed(2)}</span>` : ""} -->
+    </div>
+    <div class="cart-book-delete-btn-container col-lg-1">
+        <img src="../img/checkbox/cross.svg" alt="">
+    </div>
+</div>
+
+<div class="line"></div>

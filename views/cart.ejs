@@ -15,7 +15,7 @@
             <div class="cart-list-body row">
                 <!-- require loop -->
                  <% cartItems.forEach(element => { %>
-                    <%= element.title %> <br>
+                    <%- include('partials/cartItem',{cartItem: element}) %>
                  <% }); %>
             </div>
 

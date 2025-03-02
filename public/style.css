@@ -376,6 +376,108 @@ h3{
     color: black;
 }
 
+.cart-list-item{
+    background-color: lightgray;
+    max-height: 120px;
+    margin: auto;
+    padding: 0;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    /* align-items: center; */
+}
+.checkbox{
+    /* background-color: yellow; */
+    height: auto;
+    align-self: center;
+}
+.cart-book-image{
+    /* background-color: green; */
+    max-height: 100px;
+    align-self: center;
+}
+.cart-book-image img{
+    width: auto;
+    max-width: 100px;
+    height: 100px;
+    align-self: center;
+}
+.cart-book-name{
+    /* background-color: cadetblue; */
+    max-height: 100px;
+    text-align: left;
+    padding: 0;
+    font-weight: bold;
+    overflow: hidden;
+    align-self: center;
+}
+
+.cart-quantity-selector-btn-container{
+    align-self: center;
+}
+
+.cart-container .quantity-selector-btn{
+    display: inline-block;
+    position: relative;
+    height: 30px;
+    width: 120px;
+    /* background-color: purple; */
+    padding: 0;
+}
+.cart-container .quantity-selector-btn-minus, 
+.cart-container .quantity-selector-btn-plus{
+    user-select: none;
+    display: inline-block;
+    position: absolute;
+    width: 35px;
+    height: 30px;
+    background-color: #881818;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    line-height: 35px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+.cart-container .quantity-selector-btn-minus{
+    left: 0;
+}
+.cart-container .quantity-selector-btn-plus{
+    right: 0;
+}
+.cart-container .quantity-selector-btn-number{
+    display: inline-block;
+    width: 75px;
+    height: 30px;
+    background-color: #F0F0F0;
+    text-align: center;
+    line-height: 35px;
+    vertical-align: middle;
+    margin: 0;
+}
+
+.cart-book-subtotal{
+    align-self: center;
+}
+.cart-book-price{
+    font-weight: bold;
+}
+.cart-book-strikethrough-price{
+    text-decoration: line-through;
+    color: gray;
+}
+
+.cart-book-delete-btn-container{
+    border-left: #881818 solid 1px;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+.cart-book-delete-btn-container img{
+    user-select: none;
+}
+
 
 /* ================================================= */
 
