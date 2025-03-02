@@ -1,4 +1,8 @@
-<div class="container-fluid cart-container row">
+<script>
+    const cartItems= <%- JSON.stringify(cartItems)%>;
+</script>
+
+<div class="container-fluid cart-container row" id="cart-page">
     <h1 class="color-primary col-12">CART</h1>
 
     <div class="cart-list-container col-12 col-md-8 col-lg-8">
@@ -14,8 +18,8 @@
 
             <div class="cart-list-body row">
                 <!-- require loop -->
-                 <% cartItems.forEach(element => { %>
-                    <%- include('partials/cartItem',{cartItem: element}) %>
+                 <% cartItems.forEach((element, index) => { %>
+                    <%- include('partials/cartItem',{cartItem: element, index: index}) %>
                  <% }); %>
             </div>
 
@@ -23,6 +27,4 @@
     </div>
 </div>
 
-<script>
-    const cartItem= <%- JSON.stringify(cartItems)%>
-</script>
+

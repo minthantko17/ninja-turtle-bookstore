@@ -75,31 +75,102 @@ function updatePrice(){
 
 // ============================================
 
+// ---------------CART PAGE-------------------
+function updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity) {
+    const subtotal = unitPrice * quantity;
+    $(`#book-subtotal-${bookId}-${bookType}`).text(`$ ${subtotal.toFixed(2)}`);
+}
+
+//if loading is slow, remove document.ready
+$(document).ready(function(){
+    if($("#cart-page")){
+        $(".cart-list-item").each(function(i){
+            const bookId= cartItems[i].book_id;
+            const bookType= cartItems[i].book_type;
+            const unitPrice= cartItems[i][`${bookType}_price`];
+            const quantity= cartItems[i].quantity;
+            updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity);
+        })
+    }
+});
+
+// ============================================
 
 // =================PARTIALS===================
 // ----------Quantity Selector-------------
+let quantity=1;
+
 $(document).on('click', '.quantity-selector .quantity-selector-btn-minus', function(event){
     event.preventDefault();
     const bookId = $(this).data("bookid");
-    const quantityWithId = $(`#quantity-${bookId}`);
-    let quantity = parseInt(quantityWithId.text());
+    const bookType=$(this).data("booktype");
+    const index= $(this).data("index");
+    const unitPrice= checkBookPrice(bookType, index);
+    const quantityWithIdType = $(`#quantity-${bookId}-${bookType}`);
+    quantity = parseInt(quantityWithIdType.text());
+    if(isNaN(quantity) || quantity == undefined  || quantity == null){
+        quantity = 1;
+    }
     if(quantity > 1){
         quantity--;
-        quantityWithId.text(quantity);
+        quantityWithIdType.text(quantity);
+        updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity);
     }
 });
 
 $(document).on('click', '.quantity-selector .quantity-selector-btn-plus', function(event){
     event.preventDefault();
-    console.log("clicked");
     const bookId = $(this).data("bookid");
     console.log(bookId);
-    const quantityWithId = $(`#quantity-${bookId}`);
-    console.log(quantityWithId);
-    let quantity = parseInt(quantityWithId.text());
+    const bookType=$(this).data("booktype");
+    console.log(bookType);
+    const index= $(this).data("index");
+    console.log(index);
+    const unitPrice= checkBookPrice(bookType, index);
+    console.log(unitPrice);
+    const quantityWithIdType = $(`#quantity-${bookId}-${bookType}`);
+    quantity = parseInt(quantityWithIdType.text());
+    if(isNaN(quantity) || quantity == undefined  || quantity == null){
+        quantity = 1;
+    }
     quantity++;
-    quantityWithId.text(quantity);
+    quantityWithIdType.text(quantity);
+    updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity);
 });
+
+function checkBookPrice(bookType, index){
+    if(index!=="" && index!==undefined && index!==null){
+        console.log("here")
+        console.log(index)
+        switch(bookType){
+            case "hard_new":
+                return cartItems[index].hard_new_price;
+            case "hard_used":
+                return cartItems[index].hard_used_price;
+            case "soft_new":
+                return cartItems[index].soft_new_price;
+            case "soft_used":
+                return cartItems[index].soft_used_price;
+            default:
+                return cartItems[index].soft_new_price;
+        }
+    }else{
+        switch(bookType){
+            case "hard_new":
+                return bookDetail.hard_new_price;
+            case "hard_used":
+                return bookDetail.hard_used_price;
+            case "soft_new":
+                return bookDetail.soft_new_price;
+            case "soft_used":
+                return bookDetail.soft_used_price;
+            default:
+                return bookDetail.soft_new_price;
+        }
+    }
+
+}
+
 // ============================================
 
 

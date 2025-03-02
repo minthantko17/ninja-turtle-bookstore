@@ -1,7 +1,7 @@
 <div class="quantity-selector-btn">
-    <div class="quantity-selector-btn-minus" data-bookid="<%= bookId %>">-</div>
-    <div class="quantity-selector-btn-number body-text-small" id="quantity-<%= bookId %>">1</div> 
-    <div class="quantity-selector-btn-plus" data-bookid="<%= bookId %>">+</div>
+    <div class="quantity-selector-btn-minus" data-bookid="<%= bookDetail.book_id %>" data-booktype="<%= bookDetail.book_type %>" data-index="<%= typeof index!=='undefined' ? index: null %>">-</div>
+    <div class="quantity-selector-btn-number body-text-small" id="quantity-<%= bookDetail.book_id %>-<%= bookDetail.book_type%>"><%= bookDetail.quantity || 1%></div> 
+    <div class="quantity-selector-btn-plus" data-bookid="<%= bookDetail.book_id %>" data-booktype="<%= bookDetail.book_type %>" data-index="<%= typeof index!=='undefined' ? index: null %>">+</div>
 </div>
 
 <!-- maybe i need to change quantity-id to quantity-id-booktype -->
