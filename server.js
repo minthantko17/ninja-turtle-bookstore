@@ -6,6 +6,23 @@ const app = express();
 const PORT = 3000;
 const productsController = require("./controllers/productsController");
 const adminController = require("./controllers/adminControllers");
+const path = require("path");
+const multer = require("multer");
+
+//For uploading images
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, "public/img/");
+  },
+  filename: (req, file, cb) => {
+    const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
+    const ext = path.extname(file.originalname);
+    const name = path.basename(file.originalname, ext);
+    cb(null, `${name}-${uniqueSuffix}${ext}`);
+  },
+});
+const upload = multer({ storage: storage });
+//---------------------------------------
 
 app.use((req, res, next) => {
   res.locals.addresses = require("./public/addresses.json");
@@ -32,6 +49,12 @@ app.get("/", (req, res) => {
 app.get("/backOffice", adminController.listBooks);
 
 app.get("/BookDetail/:id", adminController.viewBookDetails);
+
+app.post(
+  "/updateBookDetail/:id",
+  upload.single("image_url"),
+  adminController.updateBookDetail
+);
 
 app.get("/products/:category?", async (req, res) => {
   let { category } = req.params;

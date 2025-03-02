@@ -25,3 +25,14 @@ document.getElementById("cancelBtn").addEventListener("click", function () {
   document.querySelector(".view-category").classList.remove("d-none");
   document.querySelector(".update-category").classList.add("d-none");
 });
+
+const bookOftheWeekCheckBox = document.querySelector(".bookOftheWeek");
+bookOftheWeekCheckBox.addEventListener("change", (e) => {
+  if (bookOftheWeekCheckBox.checked == true) {
+    bookOftheWeekCheckBox.value = "1";
+  } else {
+    bookOftheWeekCheckBox.value = "0";
+  }
+  console.log("IsChecked:" + bookOftheWeekCheckBox.checked);
+  console.log("Value:" + bookOftheWeekCheckBox.value);
+});
