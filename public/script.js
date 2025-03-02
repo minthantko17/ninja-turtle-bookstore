@@ -3,12 +3,14 @@ const bookCoverItems= $(".productDetails-container .pdp-cover-item");
 const bookConditionChoices= $(".productDetails-container .pdp-condition-item");
 let price= $(".productDetails-container .pdp-price").text();
 let bookType="soft_new";
+let selectedCover;
+let selectedCondition;
 
 
 // book cover selection
 if(bookCoverItems.length>0){ //check conditon of existance while loading in other pages...grrrr
     bookCoverItems[1].classList.add("pdp-seletctedProductChoice");
-    let selectedCover = bookCoverItems[1].innerText;
+    selectedCover = bookCoverItems[1].innerText;
     bookCoverItems.on("click", function() {
         bookCoverItems.removeClass("pdp-seletctedProductChoice");
         $(this).addClass("pdp-seletctedProductChoice");
@@ -21,7 +23,7 @@ if(bookCoverItems.length>0){ //check conditon of existance while loading in othe
 //book condition selection
 if(bookConditionChoices.length>0){
     bookConditionChoices[0].classList.add("pdp-seletctedProductChoice");
-    let selectedCondition = bookConditionChoices[0].innerText;
+    selectedCondition = bookConditionChoices[0].innerText;
     bookConditionChoices.on("click", function() {
         bookConditionChoices.removeClass("pdp-seletctedProductChoice");
         $(this).addClass("pdp-seletctedProductChoice");
