@@ -36,20 +36,6 @@ app.get("/backOffice", (req, res) => {
     layout: "adminLayout",
   });
 });
-app.get("/products/:category?", async (req, res) => {
-  let { category } = req.params;
-  if (!category) {
-    category = "";
-  }
-  const title = productsController.getTitle(category);
-  const selected = productsController.selectSideMenu(category);
-  const books = await productsController.getBooks(category);
-  console.log(books);
-  res.render("products", {
-    title: title,
-    selected: selected,
-    books: books,
-  });
-});
+app.get("/products/:category?", productsController.getProducts);
 
 app.get('/productDetails/:id', productDetailsController.getBookDetails);
