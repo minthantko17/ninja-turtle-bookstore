@@ -636,3 +636,43 @@ ul.pagination li .fa-ellipsis-h {
     line-height: 1.75rem;
 }
 /* ============================================= */
+
+/* -------------- Contact Us Page---------------- */
+.contact-us-container {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.contact-us-container h1 {
+    margin: 20px 0;
+}
+
+.address-map-container {
+    margin-bottom: 40px;
+}
+
+.address-box {
+    width: 80%;
+    border: #881818 1px solid;
+    border-radius: 10px;
+    background-color: white;
+    color: #881818;
+    padding: 10px 30px;
+    margin: 20px auto;
+    line-height: 1.5rem;
+    cursor: pointer;
+}
+
+.address-box.active, .address-box:hover {
+    background-color: #881818;
+    color: white;
+}
+
+@media  screen and (max-width: 991.98px) {
+    .address-box.body-text-small {
+        font-size: 12px;
+    }
+    
+}
+
+/* =============================================== */
