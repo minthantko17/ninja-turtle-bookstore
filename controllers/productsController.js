@@ -1,9 +1,7 @@
-const BookCategoryModel = require("../models/bookCategoryModel");
+const DiscountModel = require("../models/discountModel");
 const BookModel = require("../models/bookModel");
-const CategoryModel = require("../models/categoryModel");
-const bookCategoryModel = new BookCategoryModel();
 const bookModel = new BookModel();
-const categoryModel = new CategoryModel();
+const discountModel = new DiscountModel();
 
 const getTitle = (category) => {
     switch (category) {
@@ -54,9 +52,69 @@ const getBooks = async (category) => {
     return books;
 };
 
+function calculateDiscount(price, discount) {
+    return (price - (price * discount / 100)).toFixed(2);
+}
+
+async function addDiscount(books) {
+    for (const book of books) {
+        const discount = await discountModel.findByBookId(book.book_id);
+        if (discount.length > 0) {
+            const discountRate = discount[0].discount_percentage;
+            book.discounted_price = calculateDiscount(book.soft_new_price, discountRate);
+            book.discount_display = "inline";
+        } else {
+            book.discounted_price = book.soft_new_price;
+            book.discount_display = "none";
+        }
+    }
+}
+
+function sortBooks(sortby, books) {
+    books.sort((a, b) => {
+        switch (sortby) {
+            case "name-asc": return a.title.localeCompare(b.title);
+            case "name-desc": return b.title.localeCompare(a.title);
+            case "price-asc": return a.discounted_price - b.discounted_price;
+            case "price-desc": return b.discounted_price - a.discounted_price;
+            case "newest": return new Date(b.publication_date) - new Date(a.publication_date);
+            case "oldest": return new Date(a.publication_date) - new Date(b.publication_date);
+            default: return a.title.localeCompare(b.title);
+        }
+    });
+}
+
+const getSortByTitle = (sortby) => {
+    switch (sortby) {
+        case "name-asc": return "Name (A-Z)";
+        case "name-desc": return "Name (Z-A)";
+        case "price-asc": return "Price (Lowest)";
+        case "price-desc": return "Price (Highest)";
+        case "newest": return "Newest";
+        case "oldest": return "Oldest";
+        default: return "Name (A-Z)";
+    }
+}
+
+const getProducts = async (req, res) => {
+    let { category } = req.params;
+    const sortby = req.query.sort;
+    if (!category) {
+      category = "";
+    }
+    const title = getTitle(category);
+    const selected = selectSideMenu(category);
+    const books = await getBooks(category);
+    await addDiscount(books);
+    sortBooks(sortby, books);
+    res.render("products", {
+      title: title,
+      selected: selected,
+      books: books,
+      sortbyTitle: getSortByTitle(sortby),
+    });
+};
 
 module.exports = {
-    getTitle,
-    selectSideMenu,
-    getBooks,
+    getProducts,
 };

@@ -104,13 +104,6 @@ $(document).on('click', '.quantity-selector .quantity-selector-btn-plus', functi
 
 
 // -------------Products Page----------------
-$(".side-bar ul li").on("click", function (event) {
-    window.location.href = `/products/${$(this).attr("id")}`;
-});
-$("#allProducts").on("click", function (event) {
-    window.location.href = `/products/`;
-});
-
 function adjustBookName() {
     $(".book-name").each(function() {
         if ($(this).text().length > 32) {
@@ -166,14 +159,34 @@ function adjustBookImage(bookImage) {
 }
 
 $(document).ready(function() {
+    // Side bar navigation
+    $(".side-bar ul li").on("click", function (event) {
+        window.location.href = `/products/${$(this).attr("id")}`;
+    });
+    $("#allProducts").on("click", function (event) {
+        window.location.href = `/products/`;
+    });
+
     adjustBookName();
+    $(".book-image").each(function() {
+        adjustBookImage(this);
+    });
+
+    // Add to cart button
     $(".add-to-cart-btn").on("click", function(event) {
         event.preventDefault();
         const bookId = $(this).attr("data-book-id");
         addToCart(bookId);
     });
-    $(".book-image").each(function() {
-        adjustBookImage(this);
+
+    // Sort by dropdown
+    $(".sort-button .dropdown-item").on("click", function() {
+        const sortBy = $(this).attr("id");
+        let url = window.location.href.split("?")[0];
+        if (url[url.length - 1] === "/") {
+            url = url.slice(0, -1);
+        }
+        window.location.href = `${url}?sort=${sortBy}`;
     });
 });
 
@@ -182,3 +195,4 @@ $(window).resize(function() {
         adjustBookImage(this);
     });
 });
+// ====================================
