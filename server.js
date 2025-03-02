@@ -3,6 +3,7 @@ const bodyParser = require('body-parser');
 const ejs = require('ejs');
 const layout = require('express-ejs-layouts');
 const productDetailsController = require('./controllers/productDetailsController');
+const cartController = require('./controllers/cartController');
 
 const app = express();
 const PORT = 3000;
@@ -53,6 +54,4 @@ app.get("/products/:category?", async (req, res) => {
 });
 
 app.get('/productDetails/:id', productDetailsController.getBookDetails);
-app.get('/cart', (req, res) => {
-  res.render('cart', { title: 'Cart' });
-});
+app.get('/cart', cartController.getCartItems );

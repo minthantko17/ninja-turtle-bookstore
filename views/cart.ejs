@@ -13,8 +13,16 @@
             </div>
 
             <div class="cart-list-body row">
+                <!-- require loop -->
+                 <% cartItems.forEach(element => { %>
+                    <%= element.title %> <br>
+                 <% }); %>
             </div>
 
         </div>
     </div>
 </div>
+
+<script>
+    const cartItem= <%- JSON.stringify(cartItems)%>
+</script>
