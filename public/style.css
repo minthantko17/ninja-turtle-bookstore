@@ -758,6 +758,7 @@ ul.pagination li .fa-ellipsis-h {
     box-shadow: gray 0px 7px 7px -7px;
     padding: 10px 10px;
     font-style: italic;
+    margin: 10px 0px;
 }
 
 #login-form button {
@@ -776,6 +777,23 @@ ul.pagination li .fa-ellipsis-h {
     color: white;
 }
 
+.no-account-text{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 0px;
+}
+
+.forgot-password-text{
+    color: gray;
+    text-decoration: underline;
+    cursor: pointer; /* Makes it clear it's clickable */
+}
+
+.forgot-password-text:hover{
+    color: blue; /* Change to any color you want */
+}
+
 @media  screen and (max-width: 430px) {
     .login-container {
         width: 90%;
@@ -788,6 +806,12 @@ ul.pagination li .fa-ellipsis-h {
     }
     .google-btn-box {
         margin: 30px 0px;
+    }
+    .forgot-password-text {
+        font-size: 12px;
+    }
+    .login-container .form-label{
+        margin: 5px 0px;
     }
 }
 
