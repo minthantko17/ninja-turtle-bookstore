@@ -652,12 +652,12 @@ ul.pagination li .fa-ellipsis-h {
 }
 
 .address-box {
-    width: 80%;
+    width: 90%;
     border: #881818 1px solid;
     border-radius: 10px;
     background-color: white;
     color: #881818;
-    padding: 10px 30px;
+    padding: 10px 15px;
     margin: 20px auto;
     line-height: 1.5rem;
     cursor: pointer;
@@ -666,6 +666,15 @@ ul.pagination li .fa-ellipsis-h {
 .address-box.active, .address-box:hover {
     background-color: #881818;
     color: white;
+}
+
+.map-container {
+    padding: 20px;
+}
+
+.map-container iframe {
+    min-height: 400px;
+    max-height: 500px;
 }
 
 @media  screen and (max-width: 991.98px) {

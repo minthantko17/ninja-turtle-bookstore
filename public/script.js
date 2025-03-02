@@ -244,11 +244,19 @@ $(window).resize(function() {
 // --------------- Contact Us Page ---------------
 if ($(".address-box").length > 0)
     $(".address-box")[0].classList.add("active");
-
+if ($(".map-container").length > 0)
+    $(".map-container iframe").attr("src", "/map/0");
 $(document).ready(function() {
     $(".address-box").on("click", function() {
         $(".address-box").removeClass("active");
         $(this).addClass("active");
+
+        // change the map
+        const id = $(".address-box").index(this);
+        $(".map-container iframe").attr("src", `/map/${id}`);
+        $('html, body').animate({
+            scrollTop: $(".map-container").offset().top - $(".navbar").height() - 30
+        }, 150);
     });
 });
 // ===============================================
