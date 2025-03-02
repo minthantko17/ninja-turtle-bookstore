@@ -616,3 +616,35 @@ body {
     margin-bottom: 20px;
 }
 /* ====================================== */
+
+/* ----------- Sort By in Products --------------- */
+.sort-button {
+    margin: 10px 0;
+    text-align: end;
+}
+
+.sort-button button {
+    background-color: #881818;
+    color: white;
+    border: none;
+    height: 30px;
+    border-radius: 15px;
+    padding: 5px 10px;
+    margin: 10px 0;
+}
+
+.sort-button button:hover, .sort-button button:active, .sort-button button:focus {
+    background-color: #881818 !important;
+    color: white !important;
+}
+
+.sort-button .dropdown-item {
+    background-color: #881818;
+    color: white;
+}
+
+.sort-button .dropdown-item:hover {
+    background-color: white;
+    color: #881818;
+}
+/* ============================================= */
