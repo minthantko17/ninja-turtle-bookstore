@@ -594,3 +594,45 @@ body {
     color: #881818;
 }
 /* ============================================= */
+
+/* ------------ Pagination in Products --------------- */
+.nav-pagination {
+    width:100%;
+}
+
+ul.pagination {
+    width: fit-content;
+    margin: 0 auto;
+}
+
+ul.pagination li a {
+    width: 1.5em;
+    height: 1.75em;
+    border: 1px solid #881818;
+    border-radius: 0 !important;
+    background-color: white;
+    color: #881818;
+    padding: 0;
+    text-align: center;
+    line-height: 1.75em;
+}
+
+ul.pagination li a:hover {
+    background-color: #881818;
+    color: white;
+}
+
+ul.pagination li.active a {
+    background-color: #881818;
+    color: white;
+}
+
+ul.pagination li .fa-ellipsis-h {
+    width: 1em;
+    height: 1.75em;
+    color: #881818;
+    padding: 0;
+    text-align: center;
+    line-height: 1.75rem;
+}
+/* ============================================= */

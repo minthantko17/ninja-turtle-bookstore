@@ -50,7 +50,7 @@
                             </div>
                             <div class="book-price mt-auto">
                                 <span class="price-purchase body-text-small color-primary"><%= book.discounted_price %></span>
-                                <span class="price-original body-text-mini" style="display:<%= book.discount_display %>;"><%= book.soft_new_price %></span>
+                                <span class="price-original body-text-mini d-<%= book.discount_display %>"><%= book.soft_new_price %></span>
                                 <button class="button2 add-to-cart-btn" data-book-id="<%= book.book_id %>">Add to Cart</button>
                                 <div class="d-flex justify-content-center">
                                     <a href="/productDetails/<%= book.book_id %>" class="view-details body-text-mini">View Details</a>
@@ -59,6 +59,40 @@
                         </div>
                     </div>
                 <% }); %>
+                <nav aria-label="pagination" class="nav-pagination">
+                    <ul class="pagination justify-content-center body-text-small">
+                        <li class="page-item">
+                            <a class="page-link" href="#" aria-label="Previous" id="prev">
+                                <span aria-hidden="true">&lt;</span>
+                            </a>
+                        </li>
+                        <% const currentPage = page; %>
+                        <li class="page-item <%= currentPage == 1 ? "active" : "" %>">
+                            <a class="page-link" href="#" id="1">1</a>
+                        </li>
+                        <% if (!neighborPages.includes(2)) { %>
+                            <li><i class="fa fa-ellipsis-h" aria-hidden="true"></i></li>
+                        <% } %>
+                        <% for (i of neighborPages) { %>
+                            <% if (i != 1 && i != lastPage) { %>
+                                <li class="page-item <%= currentPage == i ? "active" : "" %>">
+                                    <a class="page-link" href="#" id="<%= i %>"><%= i %></a>
+                                </li>
+                            <% } %>
+                        <% } %>
+                        <% if (!neighborPages.includes(lastPage - 1)) { %>
+                            <li><i class="fa fa-ellipsis-h" aria-hidden="true"></i></li>
+                        <% } %>
+                        <li class="page-item <%= currentPage == lastPage ? "active" : "" %> last-page">
+                            <a class="page-link" href="#" id="<%= lastPage %>"><%= lastPage %></a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#" aria-label="Next" id="next">
+                                <span aria-hidden="true">&gt;</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
             </div>
         </div>
     </div>

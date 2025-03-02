@@ -27,7 +27,6 @@ class BaseModel {
 
   async findById(id, idPreFix = "") {
     const query = `SELECT * FROM ${this.tableName} WHERE ${idPreFix}id = ?`;
-    console.log(query);
     const results = await this.executeQuery(query, [id]);
     return results;
   }
