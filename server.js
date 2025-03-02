@@ -55,6 +55,9 @@ app.post(
   upload.single("image_url"),
   adminController.updateBookDetail
 );
+app.get("/createBook", adminController.getCreateBookPage);
+app.post("/createBook", upload.single("image_url"), adminController.createBook);
+app.get("/deleteBook/:id", adminController.deleteBook);
 
 app.get("/products/:category?", async (req, res) => {
   let { category } = req.params;

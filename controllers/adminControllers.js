@@ -97,10 +97,85 @@ async function updateBookDetail(req, res) {
   res.status(200).redirect(`/BookDetail/${bookId}`);
 }
 
+async function getCreateBookPage(req, res) {
+  const categories = await markCategories([]);
+  res.render("adminCreateBookForm", {
+    layout: "adminLayout",
+    isList: false,
+    categories: categories,
+  });
+}
+
+async function createBook(req, res) {
+  const createFormData = req.body;
+  let bookId;
+  const data = {
+    title: createFormData.title,
+    author: createFormData.author,
+    page_count: createFormData.page_count,
+    stock: createFormData.stock,
+    isbn: createFormData.isbn,
+    dimension: createFormData.dimension,
+    languages: createFormData.language,
+    publisher: createFormData.publisher,
+    publication_date: createFormData.publication_date,
+    descriptions: createFormData.description,
+    soft_new_price: createFormData.soft_new_price,
+    soft_used_price: createFormData.soft_used_price,
+    hard_new_price: createFormData.hard_new_price,
+    hard_used_price: createFormData.hard_used_price,
+    bookOftheWeek: createFormData.bookOftheWeek ? 1 : 0,
+  };
+
+  if (req.file) {
+    data.image_url = req.file.filename;
+  }
+
+  try {
+    bookId = await Book.create(data);
+    console.log("Created BookId:" + bookId);
+    res.redirect("/backOffice");
+  } catch (err) {
+    console.log("Error in creating book.");
+    console.log(err);
+    res.send("ERROR");
+  }
+  /**Inserting into book_category table */
+  const categories = req.body.categories;
+  const categoryBookData = [];
+  try {
+    if (Array.isArray(categories)) {
+      categories.forEach(async (category) => {
+        categoryBookData.push({ book_id: bookId, category_id: category });
+      });
+      await BookCategory.insertMultipleRows(categoryBookData);
+    } else {
+      await BookCategory.create({ book_id: bookId, category_id: categories });
+    }
+  } catch (err) {
+    console.log("Error in inserting data into  book_category table.");
+  }
+}
+
+async function deleteBook(req, res) {
+  const bookId = req.params.id;
+  try {
+    const result = await Book.delete(bookId);
+    console.log(result);
+  } catch (err) {
+    console.log(err);
+  }
+
+  res.redirect("/backOffice");
+}
+
 module.exports = {
   listBooks,
   viewBookDetails,
   updateBookDetail,
+  deleteBook,
+  getCreateBookPage,
+  createBook,
 };
 
 //Helper functions
@@ -112,14 +187,16 @@ async function addCategoriesToBookDetail(bookDetail) {
 
 async function markCategories(categories) {
   let allCategories = await Category.findAll();
-  allCategories = allCategories.map((category) => {
-    categories.forEach((bc) => {
-      if (bc == category.name) {
-        category.marked = true;
-      }
+  if (categories.length > 0) {
+    allCategories = allCategories.map((category) => {
+      categories.forEach((bc) => {
+        if (bc == category.name) {
+          category.marked = true;
+        }
+      });
+      return category;
     });
-    return category;
-  });
+  }
   return allCategories;
 }
 

@@ -1,3 +1,8 @@
+/**admin controls partial */
+$(".create-btn").click(function (e) {
+  e.preventDefault();
+  window.location.href = "/createBook";
+});
 /**Product List Page */
 $(".booklist-body").click(function (e) {
   e.preventDefault();
