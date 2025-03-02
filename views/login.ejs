@@ -1,0 +1,23 @@
+<div class="container-fluid login-container">
+    <h2 class="login-head-title-box">Login</h2>
+    <div class="google-btn-box">
+        <button class="google-btn body-text-small">
+            <img src="https://img.icons8.com/color/48/000000/google-logo.png" alt="Google Logo">
+            <span>Continue with Google</span>
+        </button>
+    </div>
+    <hr>
+    <form id="login-form" class="login" action="/login" method="post">
+        <div class="mb-3 login-inner-container">
+            <label for="loginEmail" class="form-label body-text-small">User Email</label>
+            <input type="loginEmail" class="form-control body-text-small" id="login-email"
+            name="login-email" placeholder="Enter Your Email" required>
+            <br>
+            <label for="loginPw" class="form-label body-text-small">User Password</label>
+            <input type="loginPw" class="form-control body-text-small" id="login-pw"
+            name="login-pw" placeholder="Enter Your Password" required>
+            <button type="submit" class="btn">Login</button>
+            <br>
+        </div>
+    </form>
+</div>

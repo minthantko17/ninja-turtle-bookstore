@@ -685,3 +685,110 @@ ul.pagination li .fa-ellipsis-h {
 }
 
 /* =============================================== */
+
+/* -------------- Login Page---------------- */
+
+.login-container{
+    width: 33.33%;
+    margin: 100px auto;
+    background-color: #fff;
+    padding: 0px;
+    border-radius: 10px;
+}
+
+.login-inner-container{
+    margin: 30px;
+}
+
+.login-head-title-box{
+    background-color: #881818;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.google-btn {
+    width: 70%;
+    display: inline-flex;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 50px;
+    background-color: #ffffff;
+    border: 1.5px solid black;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.google-btn-box{
+    display: flex;
+    justify-content: center;
+    margin:50px 0px;
+}
+
+.google-btn img {
+    width: 30px;
+    margin-right: 10px;
+}
+
+.google-btn:hover {
+    background-color: #f1f1f1;
+}
+
+.login-container hr {
+    width: 75%;
+    height: 0px;
+    opacity: 90%;
+    border: solid 1px #881818;
+    margin: 20px auto; /* Ensures centering */
+}
+
+.login-container .form-label{
+    display: flex;
+    text-align: center;
+}
+
+.login-container .form-control{
+    text-align: italic;
+    border: solid black 1px;
+    box-shadow: gray 0px 7px 7px -7px;
+    padding: 10px 10px;
+    font-style: italic;
+}
+
+#login-form button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #881818;
+    color: white;
+    border-radius: 50px;
+    width: 200px;
+    margin: 30px auto;
+}
+
+#login-form button:hover{
+    background-color: brown;
+    color: white;
+}
+
+@media  screen and (max-width: 430px) {
+    .login-container {
+        width: 90%;
+    }
+    h2 {
+        font-size: 24px;
+    }
+    .body-text-small {
+        font-size: 12px;
+    }
+    .google-btn-box {
+        margin: 30px 0px;
+    }
+}
+
+/* =============================================== */
