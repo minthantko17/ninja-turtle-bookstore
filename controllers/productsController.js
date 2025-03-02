@@ -99,8 +99,12 @@ const getSortByTitle = (sortby) => {
 const getProducts = async (req, res) => {
     let { category } = req.params;
     const sortby = req.query.sort;
+    let page = req.query.page;
     if (!category) {
-      category = "";
+        category = "";
+    }
+    if (!page) {
+        page = 1;
     }
     const title = getTitle(category);
     const selected = selectSideMenu(category);
@@ -108,10 +112,11 @@ const getProducts = async (req, res) => {
     await addDiscount(books);
     sortBooks(sortby, books);
     res.render("products", {
-      title: title,
-      selected: selected,
-      books: books,
-      sortbyTitle: getSortByTitle(sortby),
+        title: title,
+        selected: selected,
+        books: books,
+        sortbyTitle: getSortByTitle(sortby),
+        page: page,
     });
 };
 
