@@ -170,6 +170,16 @@ a.nav-link:hover {
   padding: 15px 0px;
   padding-left: 4%;
 }
+
+.booklist-body:hover {
+  cursor: pointer;
+  background-color: #d9d9d9;
+}
+
+.three-dot-btn {
+  font-size: large;
+  font-weight: 300;
+}
 @media screen and (max-width: 991.98px) {
   a.nav-link:link,
   a.nav-link:visited,

@@ -14,11 +14,14 @@
         </div>
         <div class="options col-3 text-center">
 
-            ... </div>
+
+        </div>
     </div>
+    <hr class="opacity-0 mt-0">
 
     <% books.forEach(book=> { %>
-        <div class="booklist-body row d-flex align-content-center">
+
+        <div class="booklist-body row d-flex align-content-center" id="<%= book.book_id %>">
             <div class="select-book col-3 col-md-1">
                 <input type="checkbox" name="" id="">
             </div>
@@ -32,9 +35,20 @@
                 <%= book.name %>
             </div>
             <div class="options col-3 text-center">
-
-                ... </div>
+                <div class="dropdown">
+                    <button class="btn btn-light border-0 three-dot-btn" type="button" id="dropdownMenuButton"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        &#x22EF; <!-- Horizontal Ellipsis -->
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                        <li><a class="dropdown-item" href="#">View</a></li>
+                        <li><a class="dropdown-item" href="#">Edit</a></li>
+                        <li><a class="dropdown-item" href="#">Delete</a></li>
+                    </ul>
+                </div>
+            </div>
         </div>
+
         <hr>
         <% }) %>
 </div>

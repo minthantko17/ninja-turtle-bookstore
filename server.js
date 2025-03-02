@@ -31,6 +31,8 @@ app.get("/", (req, res) => {
 
 app.get("/backOffice", adminController.listBooks);
 
+app.get("/BookDetail/:id", adminController.viewBookDetails);
+
 app.get("/products/:category?", async (req, res) => {
   let { category } = req.params;
   if (!category) {
