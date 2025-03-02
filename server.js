@@ -39,3 +39,7 @@ app.get("/backOffice", (req, res) => {
 app.get("/products/:category?", productsController.getProducts);
 
 app.get('/productDetails/:id', productDetailsController.getBookDetails);
+
+app.get('/contact', (req, res) => {
+  res.render('contact', { title: 'Contact' });
+});

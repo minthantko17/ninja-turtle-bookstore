@@ -196,3 +196,15 @@ $(window).resize(function() {
     });
 });
 // ====================================
+
+// --------------- Contact Us Page ---------------
+if ($(".address-box").length > 0)
+    $(".address-box")[0].classList.add("active");
+
+$(document).ready(function() {
+    $(".address-box").on("click", function() {
+        $(".address-box").removeClass("active");
+        $(this).addClass("active");
+    });
+});
+// ===============================================
