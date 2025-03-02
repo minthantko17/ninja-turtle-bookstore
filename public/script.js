@@ -158,6 +158,13 @@ function adjustBookImage(bookImage) {
     }
 }
 
+function responsivePaginationSize() {
+    const paginationWidth = $(".nav-pagination").width();
+    const ulWidth = $("ul.pagination").width();
+    const diff = paginationWidth - ulWidth;
+    $("ul.pagination li").css("margin", `0.5rem ${diff / 50}px`);
+}
+
 $(document).ready(function() {
     // Side bar navigation
     $(".side-bar ul li").on("click", function (event) {
@@ -188,11 +195,48 @@ $(document).ready(function() {
         }
         window.location.href = `${url}?sort=${sortBy}`;
     });
+
+    // Pagination
+    responsivePaginationSize();
+    $(".pagination").on("click", ".page-link", function(event) {
+        event.preventDefault();
+        const id = $(this).attr("id");
+        let page;
+        if (id === "prev") {
+            page = parseInt($(".active").text()) - 1;
+            if (page <= 0) {
+                return;
+            }
+        } else if (id === "next") {
+            page = parseInt($(".active").text()) + 1;
+            if (page > parseInt($(".last-page").text())) {
+                return;
+            }
+        } else {
+            page = parseInt(id);
+        }
+        let url = window.location.href.split("?")[0];
+        if (url[url.length - 1] === "/") {
+            url = url.slice(0, -1);
+        }
+        let queries = window.location.href.split("?")[1];
+        let newQuery = url + `?page=${page}`;
+        if (queries) {
+            queries = queries.split("&");
+            queries.forEach((query) => {
+                if (!query.includes("page")) {
+                    newQuery += `&${query}`;
+                }
+            })
+        }
+        window.location.href = newQuery;
+    });
 });
 
 $(window).resize(function() {
     $(".book-image").each(function() {
         adjustBookImage(this);
+        responsivePaginationSize();
     });
 });
 // ====================================
