@@ -53,3 +53,6 @@ app.get("/products/:category?", async (req, res) => {
 });
 
 app.get('/productDetails/:id', productDetailsController.getBookDetails);
+app.get('/cart', (req, res) => {
+  res.render('cart', { title: 'Cart' });
+});
