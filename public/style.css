@@ -628,7 +628,7 @@ ul.pagination li.active a {
 }
 
 ul.pagination li .fa-ellipsis-h {
-    width: 1.5em;
+    width: 1em;
     height: 1.75em;
     color: #881818;
     padding: 0;

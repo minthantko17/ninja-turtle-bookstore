@@ -96,27 +96,49 @@ const getSortByTitle = (sortby) => {
     }
 }
 
+const getNeightborPages = (currentPage, lastPage) => {
+    let neighborPages = [];
+    let start = parseInt(currentPage) - 2;
+    let end = parseInt(currentPage) + 2;
+    for (let i = start; i <= end; i++) {
+        if (i >= 1 && i <= lastPage) {
+            neighborPages.push(i);
+        } else if (i < 1) {
+            end++;
+        } else if (i > lastPage) {
+            neighborPages.push(start + (lastPage - i));
+        }
+    }
+    neighborPages.sort((a, b) => a - b);
+    neighborPages = neighborPages.filter((page) => page >= 1 && page <= lastPage);
+    return neighborPages;
+}
+
 const getProducts = async (req, res) => {
     let { category } = req.params;
     const sortby = req.query.sort;
     let page = req.query.page;
-    if (!category) {
+    if (!category)
         category = "";
-    }
-    if (!page) {
+    if (!page)
         page = 1;
-    }
     const title = getTitle(category);
     const selected = selectSideMenu(category);
     const books = await getBooks(category);
+    const booksPerPage = 12;
+    const lastPage = Math.ceil(books.length / booksPerPage);
+    const neighborPages = getNeightborPages(page, lastPage);
     await addDiscount(books);
     sortBooks(sortby, books);
+    const selectedBooks = books.slice((page - 1) * booksPerPage, page * booksPerPage);
     res.render("products", {
         title: title,
         selected: selected,
-        books: books,
+        books: selectedBooks,
         sortbyTitle: getSortByTitle(sortby),
         page: page,
+        lastPage: lastPage,
+        neighborPages: neighborPages,
     });
 };
 
