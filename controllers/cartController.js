@@ -23,3 +23,21 @@ exports.getCartItems=async(req, res)=>{
         cartItems: cartItems 
     });
 }
+
+exports.deleteCartItem=async(req, res)=>{
+    const userId=1;
+    const {bookId, bookType}=req.params;
+    try{
+        const cartItem=new CartItemModel();
+        await cartItem.deleteCartItem({
+            user_id: userId,
+            book_id: bookId,
+            book_type: bookType
+        });
+        res.status(200).send("Item deleted successfully");
+    }catch(err){
+        console.error(err);
+        res.status(500).send("Error removing item from cart");
+    }
+
+}

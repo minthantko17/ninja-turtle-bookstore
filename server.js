@@ -41,3 +41,4 @@ app.get("/products/:category?", productsController.getProducts);
 
 app.get('/productDetails/:id', productDetailsController.getBookDetails);
 app.get('/cart', cartController.getCartItems );
+app.delete('/cart/:bookId/:bookType', cartController.deleteCartItem);

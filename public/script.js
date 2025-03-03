@@ -102,6 +102,27 @@ $(document).ready(function(){
     }
 });
 
+$(document).on('click', '.cart-book-delete-btn-container', function(event){
+    event.preventDefault();
+    const bookId = $(this).data("bookid");
+    const bookType = $(this).data("booktype");
+    fetch(`/cart/${bookId}/${bookType}`, {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json",
+        }
+    }).then(response => {
+        if(response.status === 200){
+            $(`#cart-item-${bookId}-${bookType}`).remove();
+            console.log("Successfully deleted from cart.");
+        }else{
+            console.log("Failed to delete from cart.");
+        }
+    });
+})
+
+
+
 // ============================================
 
 // =================PARTIALS===================
