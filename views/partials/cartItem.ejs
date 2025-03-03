@@ -18,7 +18,13 @@
         <span class="cart-book-price body-text-small color-primary" id="book-subtotal-<%=cartItem.book_id%>-<%=cartItem.book_type%>">
         <!-- calculate in script.js -->
         </span>
+        <br>
         <!-- ${book.discountRate ? `<span class="cart-book-strikethrough-price body-text-mini">$ ${parseFloat(price).toFixed(2)}</span>` : ""} -->
+        <% if(cartItem.discount>0) {%>
+            <span class="cart-book-strikethrough-price body-text-mini"  id="book-original-price-<%=cartItem.book_id%>-<%=cartItem.book_type%>">
+                $ <%= (cartItem[`${cartItem.book_type}_price`]*  cartItem.quantity).toFixed(2) %>
+            </span>
+        <% } %>
     </div>
     <div class="cart-book-delete-btn-container col-lg-1">
         <img src="../img/checkbox/cross.svg" alt="">

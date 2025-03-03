@@ -76,8 +76,15 @@ function updatePrice(){
 // ============================================
 
 // ---------------CART PAGE-------------------
-function updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity) {
-    const subtotal = unitPrice * quantity;
+function updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity, discount) {
+    let subtotal = unitPrice * quantity;
+    if(discount>0){
+        console.log("subtotal: "+subtotal);
+        $(`#book-original-price-${bookId}-${bookType}`).text(`$ ${subtotal.toFixed(2)}`);
+        const unitDiscountAmount=(unitPrice*(discount/100));
+        const discountAmount= unitDiscountAmount*quantity;
+        subtotal=subtotal-discountAmount;
+    }
     $(`#book-subtotal-${bookId}-${bookType}`).text(`$ ${subtotal.toFixed(2)}`);
 }
 
@@ -89,7 +96,8 @@ $(document).ready(function(){
             const bookType= cartItems[i].book_type;
             const unitPrice= cartItems[i][`${bookType}_price`];
             const quantity= cartItems[i].quantity;
-            updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity);
+            const discount= cartItems[i].discount;
+            updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity, discount);
         })
     }
 });
@@ -114,20 +122,17 @@ $(document).on('click', '.quantity-selector .quantity-selector-btn-minus', funct
     if(quantity > 1){
         quantity--;
         quantityWithIdType.text(quantity);
-        updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity);
+        const discount=  cartItems? cartItems[index].discount : 0;
+        updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity, discount);
     }
 });
 
 $(document).on('click', '.quantity-selector .quantity-selector-btn-plus', function(event){
     event.preventDefault();
     const bookId = $(this).data("bookid");
-    console.log(bookId);
     const bookType=$(this).data("booktype");
-    console.log(bookType);
     const index= $(this).data("index");
-    console.log(index);
     const unitPrice= checkBookPrice(bookType, index);
-    console.log(unitPrice);
     const quantityWithIdType = $(`#quantity-${bookId}-${bookType}`);
     quantity = parseInt(quantityWithIdType.text());
     if(isNaN(quantity) || quantity == undefined  || quantity == null){
@@ -135,7 +140,9 @@ $(document).on('click', '.quantity-selector .quantity-selector-btn-plus', functi
     }
     quantity++;
     quantityWithIdType.text(quantity);
-    updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity);
+    const discount=  cartItems? cartItems[index].discount : 0;
+    console.log("discount: "+discount);
+    updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity, discount);
 });
 
 function checkBookPrice(bookType, index){
