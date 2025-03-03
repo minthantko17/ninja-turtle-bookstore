@@ -2,6 +2,9 @@ const express = require("express");
 const bodyParser = require("body-parser");
 const ejs = require("ejs");
 const layout = require("express-ejs-layouts");
+const productDetailsController = require("./controllers/productDetailsController");
+const contactController = require("./controllers/contactController");
+const userController = require("./controllers/userController");
 const app = express();
 const PORT = 3000;
 const productsController = require("./controllers/productsController");
@@ -59,18 +62,22 @@ app.get("/createBook", adminController.getCreateBookPage);
 app.post("/createBook", upload.single("image_url"), adminController.createBook);
 app.get("/deleteBook/:id", adminController.deleteBook);
 
-app.get("/products/:category?", async (req, res) => {
-  let { category } = req.params;
-  if (!category) {
-    category = "";
-  }
-  const title = productsController.getTitle(category);
-  const selected = productsController.selectSideMenu(category);
-  const books = await productsController.getBooks(category);
-  console.log(books);
-  res.render("products", {
-    title: title,
-    selected: selected,
-    books: books,
+app.get("/login", (req, res) => {
+  res.render("login", { title: "Login" });
+});
+
+app.get("/backOffice", (req, res) => {
+  res.render("adminIndex", {
+    layout: "adminLayout",
   });
 });
+app.get("/products/:category?", productsController.getProducts);
+
+app.get("/productDetails/:id", productDetailsController.getBookDetails);
+
+app.get("/contact", contactController.renderContact);
+
+app.get("/map/:id", contactController.renderMap);
+
+//User Registration (POST)
+app.post("/registration", userController.registeUser);

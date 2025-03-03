@@ -1,6 +1,25 @@
 @import url('https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,1..1000;1,1..1000&display=swap');
 
-/* ----- Font formats ----- */
+body{
+    background-color: #F0F0F0;
+    color: #000;
+    font-family: "Sofia Sans";
+}
+
+/* ----- Font Colors ----- */
+.color-primary{
+    color: #881818;
+}
+
+.color-white{
+    color: #fff;
+}
+
+.color-black{
+    color: #000;
+}
+
+/* ----- HEADINGS ----- */
 h1{
     font-family: "Sofia Sans";
     font-size: 48px;
@@ -56,6 +75,257 @@ h3{
     font-weight: 400;
     line-height: 20px;
 }
+
+/* ----- Lines Format ----- */
+.line{
+    width: 80%; /* change manually */
+    height: 1px;
+    display: block;
+    margin: auto;
+    background-color: #881818;
+    opacity: 0.4;
+}
+
+
+/* ----- Buttons ----- */
+.button1{
+    display: inline-block;
+    width: fit-content;
+    min-width: 170px;
+    height: 50px;
+    border: 1px solid black;
+    border-radius: 50px;
+    text-align: center;
+    line-height: 50px;
+    vertical-align: middle;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.button2{
+    display: inline-block;
+    width: fit-content;
+    min-width: 120px;
+    height: 35px;
+    border: 1px solid black;
+    border-radius: 50px;
+    text-align: center;
+    line-height: 35px;
+    vertical-align: middle;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.button3{
+    display: inline-block;
+    width: fit-content;
+    min-width: 120px;
+    height: 25px;
+    border: 1px solid black;
+    border-radius: 50px;
+    text-align: center;
+    line-height: 25px;
+    vertical-align: middle;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.button1:hover,
+.button2:hover,
+.button3:hover{
+    background-color: #881818;
+    color: white;
+}
+
+.breadcramb span{
+    cursor: pointer;
+}
+
+/* ========================================== */
+
+
+/* ----------PRODUCT DETAILS ---------- */
+/* use 'pdp-' for product details page's inner class */
+.productDetails-container{
+    width: 80%;
+    /* height: fit-content; */
+    display: block;
+    margin: auto;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+.pdp-product-choice-box{
+    background-color: white;
+    width: 100%;
+    height: auto;
+    min-height: 600px;
+    margin: auto;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.pdp-image-box{
+    height: auto;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+}
+
+.pdp-image-box img{
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0 auto;
+}
+
+.pdp-product-selections{
+    padding: 30px;
+}
+
+.pdp-category{
+    margin-top: 5px;
+    margin-right: 10px;
+    padding: 5px;
+    display: inline-block;
+    border: #881818 1px solid;
+    user-select: none;
+}
+.pdp-product-selections .pdp-category-item{
+    border: 1px solid black;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.pdp-price-box .pdp-price-strikethrough{
+    text-decoration: line-through;
+    margin-left: 10px;
+}
+
+.pdp-seletctedProductChoice{
+    color: #fff;
+    background-color: #881818;
+}
+
+.pdp-cover-choice{
+    margin-top: 20px;
+}
+
+.pdp-book-condition-choice{
+    margin-top: 20px;
+}
+
+.pdp-choice-buttons, .pdp-condition-buttons{
+    display: inline-flex;
+    width: 350px;
+    justify-content: space-evenly;
+}
+
+.pdp-cover-choice-text, .pdp-book-condition-choice-text{
+    display: inline-block;
+    width: 30%;
+    min-width: fit-content;
+}
+
+.productDetails-container .quantity-selector{
+    margin-top: 20px;
+}
+
+.productDetails-container .quantity-selector-text{
+    display: inline-block;
+    width: 30%;
+}
+
+.productDetails-container .quantity-selector-btn{
+    display: inline-block;
+    margin-left: 60px;
+    margin-right: 5px;
+    width:150px;
+    height: 35px;
+    background-color: #F0F0F0;
+    /* border: 1px solid black; */
+}
+
+.productDetails-container .quantity-selector-btn-minus, 
+.productDetails-container .quantity-selector-btn-plus{
+    user-select: none;
+    display: inline-block;
+    width: 35px;
+    height: 35px;
+    background-color: #881818;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    line-height: 35px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.productDetails-container .quantity-selector-btn-number{
+    display: inline-block;
+    width: 72px;
+    height: 35px;
+    background-color: #F0F0F0;
+    text-align: center;
+    line-height: 35px;
+    vertical-align: middle;
+    margin: 0;
+}
+
+.pdp-action-buttons{
+    width: 100%;
+    display: flex;
+    justify-content:space-evenly;
+    margin-top: 40px;
+}
+
+.pdp-action-buttons .button1,
+.pdp-action-buttons .button2{
+    background-color: #881818;
+    color: white;
+}
+
+.pdp-book-description{
+    text-indent: 20px;
+}
+
+.pdp-book-info{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.pdp-book-info-row{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+@media screen and (max-width: 992px) {
+    .pdp-choice-buttons, .pdp-condition-buttons{
+        display:flex;
+        width: 100%;
+        justify-content: space-around;
+    }
+    .pdp-product-selections{
+        padding: 20px;
+    }
+    .productDetails-container .button2{
+        min-width: 100px;
+    }
+    .productDetails-container .button3{
+        min-width: 90px;
+    }
+    .pdp-quantity-selector-btn{
+        margin: auto;
+    }
+}
+
+
+/* ================================================== */
 
 /* ---------- Nav bar ---------- */
 a.nav-link {
@@ -292,3 +562,257 @@ body {
     margin-bottom: 20px;
 }
 /* ====================================== */
+
+/* ----------- Sort By in Products --------------- */
+.sort-button {
+    margin: 10px 0;
+    text-align: end;
+}
+
+.sort-button button {
+    background-color: #881818;
+    color: white;
+    border: none;
+    height: 30px;
+    border-radius: 15px;
+    padding: 5px 10px;
+    margin: 10px 0;
+}
+
+.sort-button button:hover, .sort-button button:active, .sort-button button:focus {
+    background-color: #881818 !important;
+    color: white !important;
+}
+
+.sort-button .dropdown-item {
+    background-color: #881818;
+    color: white;
+}
+
+.sort-button .dropdown-item:hover {
+    background-color: white;
+    color: #881818;
+}
+/* ============================================= */
+
+/* ------------ Pagination in Products --------------- */
+.nav-pagination {
+    width:100%;
+}
+
+ul.pagination {
+    width: fit-content;
+    margin: 0 auto;
+}
+
+ul.pagination li a {
+    width: 1.5em;
+    height: 1.75em;
+    border: 1px solid #881818;
+    border-radius: 0 !important;
+    background-color: white;
+    color: #881818;
+    padding: 0;
+    text-align: center;
+    line-height: 1.75em;
+}
+
+ul.pagination li a:hover {
+    background-color: #881818;
+    color: white;
+}
+
+ul.pagination li.active a {
+    background-color: #881818;
+    color: white;
+}
+
+ul.pagination li .fa-ellipsis-h {
+    width: 1em;
+    height: 1.75em;
+    color: #881818;
+    padding: 0;
+    text-align: center;
+    line-height: 1.75rem;
+}
+/* ============================================= */
+
+/* -------------- Contact Us Page---------------- */
+.contact-us-container {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.contact-us-container h1 {
+    margin: 20px 0;
+}
+
+.address-map-container {
+    margin-bottom: 40px;
+}
+
+.address-box {
+    width: 90%;
+    border: #881818 1px solid;
+    border-radius: 10px;
+    background-color: white;
+    color: #881818;
+    padding: 10px 15px;
+    margin: 20px auto;
+    line-height: 1.5rem;
+    cursor: pointer;
+}
+
+.address-box.active, .address-box:hover {
+    background-color: #881818;
+    color: white;
+}
+
+.map-container {
+    padding: 20px;
+}
+
+.map-container iframe {
+    min-height: 400px;
+    max-height: 500px;
+}
+
+@media  screen and (max-width: 991.98px) {
+    .address-box.body-text-small {
+        font-size: 12px;
+    }
+    
+}
+
+/* =============================================== */
+
+/* -------------- Login Page---------------- */
+
+.login-container{
+    width: 33.33%;
+    margin: 100px auto;
+    background-color: #fff;
+    padding: 0px;
+    border-radius: 10px;
+}
+
+.login-inner-container{
+    margin: 30px;
+}
+
+.login-head-title-box{
+    background-color: #881818;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.google-btn {
+    width: 70%;
+    display: inline-flex;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 50px;
+    background-color: #ffffff;
+    border: 1.5px solid black;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.google-btn-box{
+    display: flex;
+    justify-content: center;
+    margin:50px 0px;
+}
+
+.google-btn img {
+    width: 30px;
+    margin-right: 10px;
+}
+
+.google-btn:hover {
+    background-color: #f1f1f1;
+}
+
+.login-container hr {
+    width: 75%;
+    height: 0px;
+    opacity: 90%;
+    border: solid 1px #881818;
+    margin: 20px auto; /* Ensures centering */
+}
+
+.login-container .form-label{
+    display: flex;
+    text-align: center;
+}
+
+.login-container .form-control{
+    text-align: italic;
+    border: solid black 1px;
+    box-shadow: gray 0px 7px 7px -7px;
+    padding: 10px 10px;
+    font-style: italic;
+    margin: 10px 0px;
+}
+
+#login-form button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #881818;
+    color: white;
+    border-radius: 50px;
+    width: 200px;
+    margin: 30px auto;
+}
+
+#login-form button:hover{
+    background-color: brown;
+    color: white;
+}
+
+.no-account-text{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 0px;
+}
+
+.forgot-password-text{
+    color: gray;
+    text-decoration: underline;
+    cursor: pointer; /* Makes it clear it's clickable */
+}
+
+.forgot-password-text:hover{
+    color: blue; /* Change to any color you want */
+}
+
+@media  screen and (max-width: 430px) {
+    .login-container {
+        width: 90%;
+    }
+    h2 {
+        font-size: 24px;
+    }
+    .body-text-small {
+        font-size: 12px;
+    }
+    .google-btn-box {
+        margin: 30px 0px;
+    }
+    .forgot-password-text {
+        font-size: 12px;
+    }
+    .login-container .form-label{
+        margin: 5px 0px;
+    }
+}
+
+/* =============================================== */
