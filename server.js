@@ -1,9 +1,9 @@
-const express = require('express');
-const bodyParser = require('body-parser');
-const ejs = require('ejs');
-const layout = require('express-ejs-layouts');
-const productDetailsController = require('./controllers/productDetailsController');
-const contactController = require('./controllers/contactController');
+const express = require("express");
+const bodyParser = require("body-parser");
+const ejs = require("ejs");
+const layout = require("express-ejs-layouts");
+const productDetailsController = require("./controllers/productDetailsController");
+const contactController = require("./controllers/contactController");
 const session = require("express-session");
 const mysqlStore = require("express-mysql-session")(session);
 const passport = require("passport");
@@ -11,7 +11,7 @@ const GoogleStrategy = require("passport-google-oauth20").Strategy;
 require("dotenv").config();
 const userModel = require("./models/userModel");
 const User = new userModel();
-
+const userController = require("./controllers/userController");
 const app = express();
 const PORT = 3000;
 const productsController = require("./controllers/productsController");
@@ -114,6 +114,9 @@ app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
 
+app.get("/", (req, res) => {
+  res.send("Hello World");
+});
 
 app.get("/", (req, res) => {
   res.render("index", { title: "Home" });
@@ -131,11 +134,11 @@ app.get("/backOffice", (req, res) => {
 });
 app.get("/products/:category?", productsController.getProducts);
 
-app.get('/productDetails/:id', productDetailsController.getBookDetails);
+app.get("/productDetails/:id", productDetailsController.getBookDetails);
 
-app.get('/contact', contactController.renderContact);
+app.get("/contact", contactController.renderContact);
 
-app.get('/map/:id', contactController.renderMap);
+app.get("/map/:id", contactController.renderMap);
 
 app.post("/login", async (req, res) => {
   try {
@@ -147,3 +150,6 @@ app.post("/login", async (req, res) => {
     res.status(401).redirect("/login?msg=Invalid Email or Password");
   }
 });
+
+//User Registration (POST)
+app.post("/registration", userController.registeUser);
