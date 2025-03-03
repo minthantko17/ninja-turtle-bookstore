@@ -1,10 +1,10 @@
-const express = require('express');
-const bodyParser = require('body-parser');
-const ejs = require('ejs');
-const layout = require('express-ejs-layouts');
-const productDetailsController = require('./controllers/productDetailsController');
-const contactController = require('./controllers/contactController');
-
+const express = require("express");
+const bodyParser = require("body-parser");
+const ejs = require("ejs");
+const layout = require("express-ejs-layouts");
+const productDetailsController = require("./controllers/productDetailsController");
+const contactController = require("./controllers/contactController");
+const userController = require("./controllers/userController");
 const app = express();
 const PORT = 3000;
 const productsController = require("./controllers/productsController");
@@ -27,14 +27,17 @@ app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
 
+app.get("/", (req, res) => {
+  res.send("Hello World");
+});
 
 app.get("/", (req, res) => {
   res.render("index", { title: "Home" });
 });
 
 app.get("/login", (req, res) => {
-  res.render("login", { title: "Login" })
-})
+  res.render("login", { title: "Login" });
+});
 
 app.get("/backOffice", (req, res) => {
   res.render("adminIndex", {
@@ -43,8 +46,11 @@ app.get("/backOffice", (req, res) => {
 });
 app.get("/products/:category?", productsController.getProducts);
 
-app.get('/productDetails/:id', productDetailsController.getBookDetails);
+app.get("/productDetails/:id", productDetailsController.getBookDetails);
 
-app.get('/contact', contactController.renderContact);
+app.get("/contact", contactController.renderContact);
 
-app.get('/map/:id', contactController.renderMap);
+app.get("/map/:id", contactController.renderMap);
+
+//User Registration (POST)
+app.post("/registration", userController.registeUser);
