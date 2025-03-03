@@ -677,6 +677,40 @@ ul.pagination li .fa-ellipsis-h {
     max-height: 500px;
 }
 
+.contact-form-container {
+    width: 90%;
+    margin: 20px auto;
+    background-color: white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.contact-form-container h2 {
+    color: #881818;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.form-group {
+    width: 80%;
+    margin: 10px auto;
+    padding: 20px;
+    background-color: #881818;
+    color: white;
+    border-radius: 10px;
+}
+
+#message {
+    min-height: 100px;
+}
+
+#send-message-btn {
+    margin: 20px auto;
+    background-color: #881818;
+    color: white;
+
+}
+
 @media  screen and (max-width: 991.98px) {
     .address-box.body-text-small {
         font-size: 12px;
