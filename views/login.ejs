@@ -9,6 +9,11 @@
     <hr>
     <form id="login-form" class="login" action="/login" method="post">
         <div class="mb-3 login-inner-container">
+            <% if (message) { %>
+                <div class="alert alert-danger" role="alert">
+                    <%= message %>
+                  </div>
+            <% } %>
             <label for="loginEmail" class="form-label body-text-small">User Email</label>
             <input type="loginEmail" class="form-control body-text-small" id="login-email"
             name="loginEmail" placeholder="Enter Your Email" required>

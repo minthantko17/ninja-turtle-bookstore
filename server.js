@@ -4,10 +4,15 @@ const ejs = require('ejs');
 const layout = require('express-ejs-layouts');
 const productDetailsController = require('./controllers/productDetailsController');
 const contactController = require('./controllers/contactController');
+const session = require("express-session");
+const mysqlStore = require("express-mysql-session")(session);
 
 const app = express();
 const PORT = 3000;
 const productsController = require("./controllers/productsController");
+const options = require('./models/dbConn').dbconfig;
+const sessionStore = new mysqlStore(options);
+const authen = require('./controllers/authen');
 
 app.use((req, res, next) => {
   res.locals.addresses = require("./public/addresses.json");
@@ -15,6 +20,19 @@ app.use((req, res, next) => {
 });
 
 app.use(bodyParser.urlencoded({ extended: true }));
+
+app.use(
+  session({
+    store: sessionStore,
+    secret: "jklfsodifjsktnwjasdp465dd",
+    resave: true,
+    saveUninitialized: true,
+    cookie: { maxAge: 3600000 },
+    sameSite: true,
+    httpOnly: true,
+    secure: false,
+  })
+);
 
 // set the view engine to EJS
 app.set("view engine", "ejs");
@@ -33,7 +51,8 @@ app.get("/", (req, res) => {
 });
 
 app.get("/login", (req, res) => {
-  res.render("login", { title: "Login" })
+  const message = req.query.msg;
+  res.render("login", { title: "Login", message: message});
 })
 
 app.get("/backOffice", (req, res) => {
@@ -48,3 +67,14 @@ app.get('/productDetails/:id', productDetailsController.getBookDetails);
 app.get('/contact', contactController.renderContact);
 
 app.get('/map/:id', contactController.renderMap);
+
+app.post("/login", async (req, res) => {
+  try {
+    const { loginEmail, loginPw } = req.body;
+    await authen.userLogin(req, res, loginEmail, loginPw);
+
+    res.redirect("/products");
+  } catch (error) {
+    res.status(401).redirect("/login?msg=Invalid Email or Password");
+  }
+});
