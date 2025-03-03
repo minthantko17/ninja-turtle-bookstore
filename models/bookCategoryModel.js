@@ -11,6 +11,7 @@ class BookCategoryModel extends BaseModel {
     const result = await this.executeQuery(query, [bookId]);
     return result;
   }
+  // skipcq: JS-0116
   async update(id) {
     throw new Error("Operation not allowed");
   }
