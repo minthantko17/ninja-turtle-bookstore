@@ -6,51 +6,13 @@ $(".create-btn").click(function (e) {
 /**Product List Page */
 $(".booklist-body").click(function (e) {
   e.preventDefault();
-  window.location.href = "/BookDetail/" + e.target.closest(".booklist-body").id;
+  window.location.href = "/BookDetail/" + e.target.closest(".booklist-body").id; //catch event anywhere inside this div except see-more-dropdown
+});
+$(".see-more-dropdown").click(function (e) {
+  e.stopPropagation(); //prevent event reaching its parent=> see above
 });
 
-// /* View Details and Update Page */
-//Handle Edit Mode
-// document.getElementById("editBtn").addEventListener("click", function () {
-// document
-// .querySelectorAll("#bookForm input, #bookForm textarea, #bookForm select")
-// .forEach((input) => input.removeAttribute("disabled"));
-// document.getElementById("editBtn").classList.add("d-none");
-// document.getElementById("saveBtn").classList.remove("d-none");
-// document.getElementById("cancelBtn").classList.remove("d-none");
-// document.querySelector(".image-upload").classList.remove("d-none");
-// document.querySelector(".image").classList.add("d-none");
-// document.querySelector(".view-category").classList.add("d-none");
-// document.querySelector(".update-category").classList.remove("d-none");
-// });
-
-//Handle Cancel Edit
-// document.getElementById("cancelBtn").addEventListener("click", function () {
-// document
-// .querySelectorAll("#bookForm input, #bookForm textarea, #bookForm select")
-// .forEach((input) => input.setAttribute("disabled", true));
-// document.getElementById("editBtn").classList.remove("d-none");
-// document.getElementById("saveBtn").classList.add("d-none");
-// document.getElementById("cancelBtn").classList.add("d-none");
-// document.querySelector(".image-upload").classList.add("d-none");
-// document.querySelector(".image").classList.remove("d-none");
-// document.querySelector(".view-category").classList.remove("d-none");
-// document.querySelector(".update-category").classList.add("d-none");
-// });
-
-// const bookOftheWeekCheckBox = document.querySelector(".bookOftheWeek");
-// bookOftheWeekCheckBox.addEventListener("change", (e) => {
-// if (bookOftheWeekCheckBox.checked == true) {
-// bookOftheWeekCheckBox.value = "1";
-// } else {
-// bookOftheWeekCheckBox.value = "0";
-// }
-// console.log("IsChecked:" + bookOftheWeekCheckBox.checked);
-// console.log("Value:" + bookOftheWeekCheckBox.value);
-// });
-
-// /**------------------------------------------------------ */
-
+/** For Bookdetail Page */
 $(document).ready(function () {
   // Handle Edit Mode
   $("#editBtn").click(function () {
@@ -59,7 +21,10 @@ $(document).ready(function () {
       false
     );
     $("#editBtn").addClass("d-none");
-    $("#saveBtn, #cancelBtn").removeClass("d-none");
+    $("#backBtn").addClass("d-none");
+    $("#deleteBtn").addClass("d-none");
+    $("#discountPercent").addClass("d-none"),
+      $("#saveBtn, #cancelBtn").removeClass("d-none");
     $(".image-upload").removeClass("d-none");
     $(".image").addClass("d-none");
     $(".view-category").addClass("d-none");
@@ -73,6 +38,9 @@ $(document).ready(function () {
       true
     );
     $("#editBtn").removeClass("d-none");
+    $("#backBtn").removeClass("d-none");
+    $("#deleteBtn").removeClass("d-none");
+    $("#discountPercent").removeClass("d-none");
     $("#saveBtn, #cancelBtn").addClass("d-none");
     $(".image-upload").addClass("d-none");
     $(".image").removeClass("d-none");
@@ -87,3 +55,5 @@ $(document).ready(function () {
     console.log("Value:", $(this).val());
   });
 });
+
+/** Book Post Form */

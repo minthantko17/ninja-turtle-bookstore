@@ -4,14 +4,23 @@ const BookCategoryModel = require("../models/bookCategoryModel");
 const BookCategory = new BookCategoryModel();
 const CategoryModel = require("../models/categoryModel");
 const Category = new CategoryModel();
+const DiscountModel = require("../models/discountModel");
+const Discount = new DiscountModel();
 const fs = require("node:fs");
+const e = require("express");
 
 async function listBooks(req, res) {
+  const successMessage = req.query.success || "";
+  const errorMessage = req.query.error || "";
+  const deleteMessage = req.query.delete || "";
   const books = await Book.findByAllCategory();
   res.render("adminIndex", {
     layout: "adminLayout",
     books: books,
     isList: true,
+    successMessage: successMessage.length > 0 ? successMessage : null,
+    errorMessage: errorMessage.length > 0 ? errorMessage : "",
+    deleteMessage: deleteMessage.length > 0 ? deleteMessage : "",
   });
 }
 
@@ -21,6 +30,8 @@ async function viewBookDetails(req, res) {
   const bookDetails = books[0];
   await addCategoriesToBookDetail(bookDetails);
   const markedCategories = await markCategories(bookDetails.categories);
+  let [discount] = await Discount.findByBookId(book_id);
+  bookDetails.discount = discount ? discount.discount_percentage : null;
 
   //modify date format
   const dateStr = bookDetails.publication_date + "";
@@ -109,6 +120,8 @@ async function getCreateBookPage(req, res) {
 async function createBook(req, res) {
   const createFormData = req.body;
   let bookId;
+  let errorMessage = "";
+  let successMessage = "";
   const data = {
     title: createFormData.title,
     author: createFormData.author,
@@ -120,10 +133,10 @@ async function createBook(req, res) {
     publisher: createFormData.publisher,
     publication_date: createFormData.publication_date,
     descriptions: createFormData.description,
-    soft_new_price: createFormData.soft_new_price,
-    soft_used_price: createFormData.soft_used_price,
-    hard_new_price: createFormData.hard_new_price,
-    hard_used_price: createFormData.hard_used_price,
+    soft_new_price: createFormData.soft_new_price || 0,
+    soft_used_price: createFormData.soft_used_price || 0,
+    hard_new_price: createFormData.hard_new_price || 0,
+    hard_used_price: createFormData.hard_used_price || 0,
     bookOftheWeek: createFormData.bookOftheWeek ? 1 : 0,
   };
 
@@ -134,11 +147,10 @@ async function createBook(req, res) {
   try {
     bookId = await Book.create(data);
     console.log("Created BookId:" + bookId);
-    res.redirect("/backOffice");
   } catch (err) {
     console.log("Error in creating book.");
+    errorMessage = "Error in creating book.";
     console.log(err);
-    res.send("ERROR");
   }
   /**Inserting into book_category table */
   const categories = req.body.categories;
@@ -152,21 +164,34 @@ async function createBook(req, res) {
     } else {
       await BookCategory.create({ book_id: bookId, category_id: categories });
     }
+    successMessage = `Success fully created book id:${bookId}`;
   } catch (err) {
     console.log("Error in inserting data into  book_category table.");
+    errorMessage = "Error in creating a new book.";
   }
+  res.redirect(`/backOffice?success=${successMessage}&error=${errorMessage}`);
 }
 
 async function deleteBook(req, res) {
   const bookId = req.params.id;
+  let deleteMessage = "";
   try {
+    //delete image first
+    const result_image = await Book.findById(bookId);
+    const original_image_url = result_image[0].image_url;
+    fs.unlink(`./public/img/${original_image_url}`, (err) => {
+      if (err) console.log(err);
+    });
+    //delete book
     const result = await Book.delete(bookId);
+
     console.log(result);
+    deleteMessage = `Successfully deleted bookId:${bookId}.`;
   } catch (err) {
     console.log(err);
   }
 
-  res.redirect("/backOffice");
+  res.redirect(`/backOffice?delete=${deleteMessage}`);
 }
 
 module.exports = {

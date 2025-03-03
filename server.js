@@ -48,6 +48,22 @@ app.listen(PORT, () => {
 app.get("/", (req, res) => {
   res.render("index", { title: "Home" });
 });
+app.get("/login", (req, res) => {
+  res.render("login", { title: "Login" });
+});
+
+app.get("/products/:category?", productsController.getProducts);
+
+app.get("/productDetails/:id", productDetailsController.getBookDetails);
+
+app.get("/contact", contactController.renderContact);
+
+app.get("/map/:id", contactController.renderMap);
+
+//User Registration (POST)
+app.post("/registration", userController.registeUser);
+
+/** admin routes */
 
 app.get("/backOffice", adminController.listBooks);
 
@@ -62,22 +78,8 @@ app.get("/createBook", adminController.getCreateBookPage);
 app.post("/createBook", upload.single("image_url"), adminController.createBook);
 app.get("/deleteBook/:id", adminController.deleteBook);
 
-app.get("/login", (req, res) => {
-  res.render("login", { title: "Login" });
-});
-
 app.get("/backOffice", (req, res) => {
   res.render("adminIndex", {
     layout: "adminLayout",
   });
 });
-app.get("/products/:category?", productsController.getProducts);
-
-app.get("/productDetails/:id", productDetailsController.getBookDetails);
-
-app.get("/contact", contactController.renderContact);
-
-app.get("/map/:id", contactController.renderMap);
-
-//User Registration (POST)
-app.post("/registration", userController.registeUser);

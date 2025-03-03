@@ -1,54 +1,76 @@
-<div class="container-fluid booklist-container">
-    <div class="booklist-header row">
-        <div class="select-all col-3 col-md-1">
-            <input type="checkbox" name="" id="">
-        </div>
-        <div class="id-header col-2 d-md-block d-none">
-            ID
-        </div>
-        <div class="name-header col-6 col-md-4">
-            Name
-        </div>
-        <div class="category-header col-2 d-md-block d-none">
-            Category
-        </div>
-        <div class="options col-3 text-center">
-
-
-        </div>
+<% if (successMessage) { %>
+    <div class="alert alert-success create-book-alert" role="alert">
+        <%= successMessage %>
     </div>
-    <hr class="opacity-0 mt-0">
+    <% } %>
 
-    <% books.forEach(book=> { %>
+        <% if (errorMessage) { %>
+            <div class="alert alert-danger create-book-alert" role="alert">
+                <%= errorMessage %>
+            </div>
 
-        <div class="booklist-body row d-flex align-content-center" id="<%= book.book_id %>">
-            <div class="select-book col-3 col-md-1">
-                <input type="checkbox" name="" id="">
-            </div>
-            <div class="book-id col-2 d-md-block d-none">
-                <%= book.book_id %>
-            </div>
-            <div class="book-title col-6 col-md-4">
-                <%= book.title %>
-            </div>
-            <div class="book-category col-2 d-md-block d-none">
-                <%= book.name %>
-            </div>
-            <div class="options col-3 text-center">
-                <div class="dropdown">
-                    <button class="btn btn-light border-0 three-dot-btn" type="button" id="dropdownMenuButton"
-                        data-bs-toggle="dropdown" aria-expanded="false">
-                        &#x22EF; <!-- Horizontal Ellipsis -->
-                    </button>
-                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                        <li><a class="dropdown-item" href="#">View</a></li>
-                        <li><a class="dropdown-item" href="#">Edit</a></li>
-                        <li><a class="dropdown-item" href="#">Delete</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+            <% } %>
 
-        <hr>
-        <% }) %>
-</div>
+                <% if (deleteMessage) { %>
+                    <div class="alert alert-success create-book-alert" role="alert">
+                        <%= deleteMessage %>
+                    </div>
+                    <% } %>
+
+                        <div class="container-fluid booklist-container">
+                            <div class="booklist-header row">
+                                <div class="select-all col-3 col-md-1">
+                                    <input type="checkbox" name="" id="">
+                                </div>
+                                <div class="id-header col-2 d-md-block d-none">
+                                    ID
+                                </div>
+                                <div class="name-header col-6 col-md-4">
+                                    Name
+                                </div>
+                                <div class="category-header col-2 d-md-block d-none">
+                                    Category
+                                </div>
+                                <div class="options col-3 text-center">
+
+
+                                </div>
+                            </div>
+                            <hr class="opacity-0 mt-0">
+
+                            <% books.forEach(book=> { %>
+
+                                <div class="booklist-body row d-flex align-content-center" id="<%= book.book_id %>">
+                                    <div class="select-book col-3 col-md-1">
+                                        <input type="checkbox" name="" id="">
+                                    </div>
+                                    <div class="book-id col-2 d-md-block d-none">
+                                        <%= book.book_id %>
+                                    </div>
+                                    <div class="book-title col-6 col-md-4">
+                                        <%= book.title %>
+                                    </div>
+                                    <div class="book-category col-2 d-md-block d-none">
+                                        <%= book.name %>
+                                    </div>
+                                    <div class="options col-3 text-center">
+                                        <div class="dropdown see-more-dropdown">
+                                            <button class="btn btn-light border-0 three-dot-btn" type="button"
+                                                id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                                                &#x22EF; <!-- Horizontal Ellipsis -->
+                                            </button>
+                                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                <li><a class="dropdown-item"
+                                                        href="/BookDetail/<%= book.book_id %>">View</a>
+                                                </li>
+                                                <li><a class="dropdown-item"
+                                                        href="/deleteBook/<%= book.book_id %>">Delete</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <hr>
+                                <% }) %>
+                        </div>

@@ -22,7 +22,8 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">ISBN</label>
-                    <input type="text" class="form-control" id="isbn" required name="isbn">
+                    <input type="text" class="form-control" id="isbn" required name="isbn" maxlength="20"
+                        placeholder="">
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Dimension</label>
@@ -86,8 +87,9 @@
         <!-- Book Image -->
         <div class="mb-3">
             <label class="form-label">Book Cover</label>
-            <input type="file" class="form-control" id="imageInput" accept="image/*" required name="image_url">
-            <img id="imagePreview" src="https://via.placeholder.com/150" class="img-thumbnail mt-2" width="150">
+            <input type="file" class="form-control" id="PostImageInput" accept="image/*" required name="image_url">
+            <img id="PostImagePreview" src="https://via.placeholder.com/150" class="img-thumbnail mt-2 d-none"
+                width="150">
         </div>
 
         <!-- Buttons -->

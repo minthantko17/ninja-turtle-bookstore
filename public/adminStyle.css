@@ -130,8 +130,17 @@ a.nav-link {
   color: #881818;
 }
 
-.create-btn > button :hover {
-  color: #881818 !important;
+.create-btn > button:hover,
+.filter-btn :hover {
+  color: white !important;
+  background-color: #881818;
+}
+
+.create-btn > button:hover svg path {
+  stroke: white;
+}
+.filter-btn > button:hover svg path {
+  fill: white;
 }
 
 .create-btn > button {
@@ -179,6 +188,29 @@ a.nav-link:hover {
 .three-dot-btn {
   font-size: large;
   font-weight: 300;
+}
+
+.create-book-alert {
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* BookDetailPage */
+.book-detail-btn {
+  background-color: transparent;
+  border: 1px solid #881818;
+  color: #881818;
+}
+
+.book-detail-btn:hover {
+  background-color: #881818;
+  color: white;
+}
+.show-discounted-price {
+  padding: 20px;
+  font-size: small;
+  color: green;
 }
 @media screen and (max-width: 991.98px) {
   a.nav-link:link,
