@@ -246,6 +246,15 @@ if ($(".address-box").length > 0)
     $(".address-box")[0].classList.add("active");
 if ($(".map-container").length > 0)
     $(".map-container iframe").attr("src", "/map/0");
+
+function alertPopup(type, message) {
+    const alert = $(`<div class="alert alert-${type} fade show" role="alert">${message}</div>`);
+    $(".contact-us-container .alert-container").prepend(alert);
+    setTimeout(() => {
+        alert.alert("close");
+    }, 3000);
+}
+
 $(document).ready(function() {
     $(".address-box").on("click", function() {
         $(".address-box").removeClass("active");
@@ -257,6 +266,38 @@ $(document).ready(function() {
         $('html, body').animate({
             scrollTop: $(".map-container").offset().top - $(".navbar").height() - 30
         }, 150);
+    });
+
+    $(".contact-form-container form").on("submit", function(event) {
+        event.preventDefault();
+        console.log("submitting");
+        $(".contact-form-container #send-message-btn").attr("disabled", true);
+        $(".contact-form-container #send-message-btn").text("Sending...");
+        const formData = new FormData(this);
+        const data = {};
+        formData.forEach((value, key) => {
+            data[key] = value;
+        });
+        fetch("/sendEmail", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data),
+        }).then(response => response.json())
+        .then(response => {
+            if (response.message == "success") {
+                alertPopup("success", "Email sent successfully");
+                $(".contact-form-container form input").val("");
+                $(".contact-form-container form textarea").val("");
+            } else {
+                alertPopup("danger", "Failed to send email");
+            }
+        })
+        .finally (() => {
+            $(".contact-form-container #send-message-btn").attr("disabled", false);
+            $(".contact-form-container #send-message-btn").text("Send Message");
+        });
     });
 });
 // ===============================================

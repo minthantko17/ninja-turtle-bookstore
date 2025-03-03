@@ -679,7 +679,7 @@ ul.pagination li .fa-ellipsis-h {
 
 .contact-form-container {
     width: 90%;
-    margin: 20px auto;
+    margin: 20px auto 50px;
     background-color: white;
     border-radius: 10px;
     text-align: center;
@@ -709,6 +709,11 @@ ul.pagination li .fa-ellipsis-h {
     background-color: #881818;
     color: white;
 
+}
+
+.contact-form-container .alert {
+    width: 80%;
+    margin: 10px auto;
 }
 
 @media  screen and (max-width: 991.98px) {
