@@ -6,6 +6,11 @@ const productDetailsController = require('./controllers/productDetailsController
 const contactController = require('./controllers/contactController');
 const session = require("express-session");
 const mysqlStore = require("express-mysql-session")(session);
+const passport = require("passport");
+const GoogleStrategy = require("passport-google-oauth20").Strategy;
+require("dotenv").config();
+const userModel = require("./models/userModel");
+const User = new userModel();
 
 const app = express();
 const PORT = 3000;
@@ -32,6 +37,70 @@ app.use(
     httpOnly: true,
     secure: false,
   })
+);
+
+// Initialize Passport
+app.use(passport.initialize());
+app.use(passport.session());
+
+// Passport Google Strategy
+passport.use(
+  new GoogleStrategy(
+    {
+      clientID: process.env.GOOGLE_CLIENT_ID,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+      callbackURL: process.env.CALLBACK_URL,
+    },
+    (accessToken, refreshToken, profile, done) => {
+      const { id, displayName, emails} = profile;
+      const email = emails[0].value;
+
+      // Check if user exists
+      User.executeQuery(
+        "SELECT * FROM users WHERE google_id = ?",
+        [id],
+        (err, results) => {
+          if (err) return done(err);
+          if (results.length > 0) {
+            return done(null, results[0]);
+          } else {
+            // Insert new user
+            db.query(
+              "INSERT INTO users (google_id, name, email) VALUES (?, ?, ?)",
+              [id, displayName, email],
+              (err, result) => {
+                if (err) return done(err);
+                return done(null, { id: result.insertId, google_id: id, name: displayName, email });
+              }
+            );
+          }
+        }
+      );
+    }
+  )
+);
+
+// Serialize & Deserialize User
+passport.serializeUser((user, done) => {
+  done(null, user.id);
+});
+
+passport.deserializeUser((id, done) => {
+  db.query("SELECT * FROM users WHERE id = ?", [id], (err, results) => {
+    if (err) return done(err);
+    done(null, results[0]);
+  });
+});
+
+// Google Auth Routes
+app.get("/auth/google", passport.authenticate("google", { scope: ["profile", "email"] }));
+
+app.get(
+  "/auth/google/callback",
+  passport.authenticate("google", { failureRedirect: "/login" }),
+  (req, res) => {
+    res.redirect("/products");
+  }
 );
 
 // set the view engine to EJS
