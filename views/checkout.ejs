@@ -1,0 +1,131 @@
+<div class="container-fluid checkout-container">
+    <h1>Checkout</h1>
+    <div class="row">
+        <!-- left big column -->
+        <div class="col-lg col-12">
+            <h3>Shipping Address</h3>
+            <form id="shipping-address-form" action="">
+                
+                <!-- row 1 -->
+                <div class="row">   
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">First Name<span class="color-primary"> *</span></label>
+                        <input type="text" class="form-control body-text-small" id="shippingFirstName" name="shippingFirstName" placeholder="Your Name">
+                    </div>
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">Last Name<span class="color-primary"> *</span></label>
+                        <input type="text" class="form-control body-text-small" id="shippingLastName" name="shippingLastName" placeholder="Your Last Name">
+                    </div>
+                </div>
+
+                <!-- row 2 -->
+                <div class="row">
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">Email Address<span class="color-primary"> *</span></label>
+                        <input type="text" class="form-control body-text-small" id="shippingEmail" name="shippingEmail" placeholder="Example@email.com" required>
+                    </div>
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">Phone Number<span class="color-primary"> *</span></label>
+                        <input type="number" class="form-control body-text-small no-spinner" id="shippingPhone" name="shippingPhone" placeholder="0xx-xxx-xxxx" inputmode="numeric" pattern="[0-9]*" required>
+                    </div>
+                </div>
+
+                <!-- row 3 -->
+                <div class="mb-3 user-input-box">
+                    <label for="" class="form-label body-text-small">Address<span class="color-primary"> *</span></label>
+                    <input type="text" class="form-control body-text-small" id="shippingAddress" name="shippingAddress" placeholder="Your Address" required>
+                </div>
+
+                <!-- row 4 -->
+                <div class="row">
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">Country</label>
+                        <input type="text" class="form-control body-text-small" id="shippingCountry" name="shippingCountry" value="Thailand" disabled>
+                    </div>
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">State/ Province<span class="color-primary"> *</span></label>
+                        <input type="text" class="form-control body-text-small" id="shippingProvince" name="shippingProvince" placeholder="Your State/ Province" required>
+                    </div>
+                </div>
+
+                <!-- row 5 -->
+                <div class="row">
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">District<span class="color-primary"> *</span></label>
+                        <input type="text" class="form-control body-text-small" id="shippingDistrict" name="shippingDistrict" placeholder="Your District" required>
+                    </div>
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">Subdistrict<span class="color-primary"> *</span></label>
+                        <input type="text" class="form-control body-text-small" id="shippingSubdistrict" name="shippingSubdistrict" placeholder="Your Subdistrict" required>
+                    </div>
+                </div>
+
+                <!-- row 6 -->
+                <div class="row">
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">Postcode<span class="color-primary"> *</span></label>
+                        <input type="number" class="form-control body-text-small" id="shippingPostcode" name="shippingPostcode" placeholder="xxxxx" required>
+                    </div>
+                     <div class="col"></div>
+                </div>
+            </form>
+
+            <hr class="left-line">
+            <div class="mb-3 user-input-box">
+                <form id="shippingAddressForm" action="">
+                    <h3>Shipping Method</h3>
+                    <div class="row">
+                        <div class="col">
+                            <label class="square-radio" for="">
+                                <input type="radio" name="shippingMethod" required>
+                                <span class="checkmark"></span>Home Delivery
+                            </label>
+                        </div>
+                        <div class="col">
+                            <label class="square-radio" for="">
+                                <input type="radio" name="shippingMethod" required>
+                                <span class="checkmark"></span>Free Shipping
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <hr class="left-line">
+            <div class="mb-3 user-input-box">
+                <form id="paymentMethodForm" action="">
+                    <h3>Payment Method</h3>
+                    <div>
+                        <label class="square-radio" for="">
+                            <input type="radio" name="paymentMethod" required>
+                            <span class="checkmark"></span>Credit Card
+                        </label>
+                    </div>
+                    <div>
+                        <label class="square-radio" for="">
+                            <input type="radio" name="paymentMethod" required>
+                            <span class="checkmark"></span>Debit Card
+                        </label>
+                    </div>
+                </form>
+            </div>
+
+            <form id="paymentNumberForm" action="">
+                <div class="mb-3 user-input-box">
+                    <label for="" class="form-label body-text-small">Card Number<span class="color-primary"> *</span></label>
+                    <input type="number" class="form-control body-text-small one-row-input" id="shippingCardNumber" name="shippingCardNumber" placeholder="Your Card Number" required>
+                </div>
+
+                <div class="mb-3 user-input-box">
+                    <label for="" class="form-label body-text-small">Security Code<span class="color-primary"> *</span></label>
+                    <input type="number" class="form-control body-text-small one-row-input" id="shippingSecurityCode" name="shippingSecurityCode" placeholder="Security Code" required>
+                </div>
+            </form>
+        </div>
+
+        <!-- right big column -->
+        <div class="col-lg col-12">
+
+        </div>
+    </div>
+</div>

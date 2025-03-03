@@ -816,3 +816,93 @@ ul.pagination li .fa-ellipsis-h {
 }
 
 /* =============================================== */
+
+/* -------------- Checkout Page---------------- */
+/* Remove arrows in Chrome, Safari, Edge, Opera */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Remove arrows in Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.checkout-container{
+    width: 80%;
+    display: block;
+    margin: auto;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+.checkout-container h1{
+    margin: 40px 0px;
+  }
+
+.checkout-container .user-input-box{
+    margin: 20px 10px; 
+}
+
+.checkout-container .form-control{
+    text-align: italic;
+    border: solid black 1px;
+    box-shadow: gray 0px 7px 7px -7px;
+    padding: 10px 10px;
+    font-style: italic;
+}
+
+.left-line{
+    width: 100%;
+    opacity: 80%;
+    border: solid 0.1px #881818;
+    margin: 40px auto;
+  }
+
+  .square-radio{
+    margin: 20px 0px;
+  }
+  
+  .square-radio input {
+    appearance: none; /* Removes default styling */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #000;
+    border-radius: 4px; /* Adjust this for sharp or slightly rounded corners */
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+    outline: none;
+    background-color: #fff;
+    vertical-align: middle;
+    border-color: #881818;
+    border: #881818 3px solid;
+    margin-right: 10px;
+  }
+  
+  .square-radio input:checked {
+    background-color: #881818;
+    border-color: #881818;
+  }
+  
+  .square-radio input:checked::before {
+    
+    content: "";
+    width: 10px;
+    height: 10px;
+    background-color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .one-row-input{
+    width: 60%;
+  }
+
+/* =============================================== */

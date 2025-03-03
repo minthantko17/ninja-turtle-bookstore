@@ -39,6 +39,10 @@ app.get("/login", (req, res) => {
   res.render("login", { title: "Login" });
 });
 
+app.get("/checkout", (req, res) => {
+  res.render("checkout", { title: "Checkout"});
+});
+
 app.get("/backOffice", (req, res) => {
   res.render("adminIndex", {
     layout: "adminLayout",
