@@ -65,7 +65,7 @@ app.post("/registration", userController.registeUser);
 
 /** admin routes */
 
-app.get("/backOffice", adminController.listBooks);
+app.get("/backOffice/:category?", adminController.listBooks);
 
 app.get("/BookDetail/:id", adminController.viewBookDetails);
 
@@ -78,8 +78,8 @@ app.get("/createBook", adminController.getCreateBookPage);
 app.post("/createBook", upload.single("image_url"), adminController.createBook);
 app.get("/deleteBook/:id", adminController.deleteBook);
 
-app.get("/backOffice", (req, res) => {
-  res.render("adminIndex", {
-    layout: "adminLayout",
-  });
-});
+// app.get("/backOffice/:category", (req, res) => {
+//   res.render("adminIndex", {
+//     layout: "adminLayout",
+//   });
+// });

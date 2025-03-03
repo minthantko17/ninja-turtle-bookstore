@@ -11,8 +11,9 @@
                 </svg><span>Create
                     New</span></button>
         </div>
-        <div class="filter-btn col-6 col-md-2 d-flex justify-content-start justify-content-md-end">
-            <button class="custom-btn  ">
+        <div class="filter-btn dropdown col-6 col-md-2 d-flex justify-content-start justify-content-md-end">
+            <button class="custom-btn  " type="button" id="dropdownMenuButton" data-bs-toggle="dropdown"
+                aria-expanded="false">
                 <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect width="24.5784" height="24.5784" transform="translate(0.710693 0.735352)" fill="none" />
                     <path
@@ -20,6 +21,19 @@
                         fill="#881818" />
                 </svg>
                 <span>Filter</span></button>
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                <li><a class="dropdown-item" href="/backOffice">
+                        All products
+                    </a>
+                </li>
+                <% categories.forEach(element=> { %>
+                    <li><a class="dropdown-item" href="/backOffice/<%= element.name %>">
+                            <%= element.name %>
+                        </a>
+                    </li>
+
+                    <% }) %>
+            </ul>
         </div>
     </div>
 </div>

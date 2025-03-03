@@ -10,13 +10,24 @@ const fs = require("node:fs");
 const e = require("express");
 
 async function listBooks(req, res) {
+  const category = req.params.category;
   const successMessage = req.query.success || "";
   const errorMessage = req.query.error || "";
   const deleteMessage = req.query.delete || "";
-  const books = await Book.findByAllCategory();
+  let books;
+  if (category) {
+    books = await Book.findByCategory(category);
+    books.sort((a, b) => b.title.localeCompare(a.title));
+  } else {
+    books = await Book.findByAllCategory();
+    books.sort((a, b) => a.book_id - b.book_id);
+  }
+  const categories = await Category.findAll();
+
   res.render("adminIndex", {
     layout: "adminLayout",
     books: books,
+    categories: categories,
     isList: true,
     successMessage: successMessage.length > 0 ? successMessage : null,
     errorMessage: errorMessage.length > 0 ? errorMessage : "",
