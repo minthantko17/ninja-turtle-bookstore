@@ -273,6 +273,13 @@ function adjustBookImage(bookImage) {
     }
 }
 
+function responsivePaginationSize() {
+    const paginationWidth = $(".nav-pagination").width();
+    const ulWidth = $("ul.pagination").width();
+    const diff = paginationWidth - ulWidth;
+    $("ul.pagination li").css("margin", `0.5rem ${diff / 50}px`);
+}
+
 $(document).ready(function() {
     // Side bar navigation
     $(".side-bar ul li").on("click", function (event) {
@@ -303,13 +310,109 @@ $(document).ready(function() {
         }
         window.location.href = `${url}?sort=${sortBy}`;
     });
+
+    // Pagination
+    responsivePaginationSize();
+    $(".pagination").on("click", ".page-link", function(event) {
+        event.preventDefault();
+        const id = $(this).attr("id");
+        let page;
+        if (id === "prev") {
+            page = parseInt($(".active").text()) - 1;
+            if (page <= 0) {
+                return;
+            }
+        } else if (id === "next") {
+            page = parseInt($(".active").text()) + 1;
+            if (page > parseInt($(".last-page").text())) {
+                return;
+            }
+        } else {
+            page = parseInt(id);
+        }
+        let url = window.location.href.split("?")[0];
+        if (url[url.length - 1] === "/") {
+            url = url.slice(0, -1);
+        }
+        let queries = window.location.href.split("?")[1];
+        let newQuery = url + `?page=${page}`;
+        if (queries) {
+            queries = queries.split("&");
+            queries.forEach((query) => {
+                if (!query.includes("page")) {
+                    newQuery += `&${query}`;
+                }
+            })
+        }
+        window.location.href = newQuery;
+    });
 });
 
 $(window).resize(function() {
     $(".book-image").each(function() {
         adjustBookImage(this);
+        responsivePaginationSize();
     });
 });
-
-
 // ====================================
+
+// --------------- Contact Us Page ---------------
+if ($(".address-box").length > 0)
+    $(".address-box")[0].classList.add("active");
+if ($(".map-container").length > 0)
+    $(".map-container iframe").attr("src", "/map/0");
+
+function alertPopup(type, message) {
+    const alert = $(`<div class="alert alert-${type} fade show" role="alert">${message}</div>`);
+    $(".contact-us-container .alert-container").prepend(alert);
+    setTimeout(() => {
+        alert.alert("close");
+    }, 3000);
+}
+
+$(document).ready(function() {
+    $(".address-box").on("click", function() {
+        $(".address-box").removeClass("active");
+        $(this).addClass("active");
+
+        // change the map
+        const id = $(".address-box").index(this);
+        $(".map-container iframe").attr("src", `/map/${id}`);
+        $('html, body').animate({
+            scrollTop: $(".map-container").offset().top - $(".navbar").height() - 30
+        }, 150);
+    });
+
+    $(".contact-form-container form").on("submit", function(event) {
+        event.preventDefault();
+        console.log("submitting");
+        $(".contact-form-container #send-message-btn").attr("disabled", true);
+        $(".contact-form-container #send-message-btn").text("Sending...");
+        const formData = new FormData(this);
+        const data = {};
+        formData.forEach((value, key) => {
+            data[key] = value;
+        });
+        fetch("/sendEmail", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data),
+        }).then(response => response.json())
+        .then(response => {
+            if (response.message == "success") {
+                alertPopup("success", "Email sent successfully");
+                $(".contact-form-container form input").val("");
+                $(".contact-form-container form textarea").val("");
+            } else {
+                alertPopup("danger", "Failed to send email");
+            }
+        })
+        .finally (() => {
+            $(".contact-form-container #send-message-btn").attr("disabled", false);
+            $(".contact-form-container #send-message-btn").text("Send Message");
+        });
+    });
+});
+// ===============================================

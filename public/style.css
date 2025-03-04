@@ -750,3 +750,264 @@ body {
     color: #881818;
 }
 /* ============================================= */
+
+/* ------------ Pagination in Products --------------- */
+.nav-pagination {
+    width:100%;
+}
+
+ul.pagination {
+    width: fit-content;
+    margin: 0 auto;
+}
+
+ul.pagination li a {
+    width: 1.5em;
+    height: 1.75em;
+    border: 1px solid #881818;
+    border-radius: 0 !important;
+    background-color: white;
+    color: #881818;
+    padding: 0;
+    text-align: center;
+    line-height: 1.75em;
+}
+
+ul.pagination li a:hover {
+    background-color: #881818;
+    color: white;
+}
+
+ul.pagination li.active a {
+    background-color: #881818;
+    color: white;
+}
+
+ul.pagination li .fa-ellipsis-h {
+    width: 1em;
+    height: 1.75em;
+    color: #881818;
+    padding: 0;
+    text-align: center;
+    line-height: 1.75rem;
+}
+/* ============================================= */
+
+/* -------------- Contact Us Page---------------- */
+.contact-us-container {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.contact-us-container h1 {
+    margin: 20px 0;
+}
+
+.address-map-container {
+    margin-bottom: 40px;
+}
+
+.address-box {
+    width: 90%;
+    border: #881818 1px solid;
+    border-radius: 10px;
+    background-color: white;
+    color: #881818;
+    padding: 10px 15px;
+    margin: 20px auto;
+    line-height: 1.5rem;
+    cursor: pointer;
+}
+
+.address-box.active, .address-box:hover {
+    background-color: #881818;
+    color: white;
+}
+
+.map-container {
+    padding: 20px;
+}
+
+.map-container iframe {
+    min-height: 400px;
+    max-height: 500px;
+}
+
+.contact-form-container {
+    width: 90%;
+    margin: 20px auto 50px;
+    background-color: white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.contact-form-container h2 {
+    color: #881818;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.form-group {
+    width: 80%;
+    margin: 10px auto;
+    padding: 20px;
+    background-color: #881818;
+    color: white;
+    border-radius: 10px;
+}
+
+#message {
+    min-height: 100px;
+}
+
+#send-message-btn {
+    margin: 20px auto;
+    background-color: #881818;
+    color: white;
+
+}
+
+.contact-form-container .alert {
+    width: 80%;
+    margin: 10px auto;
+}
+
+@media  screen and (max-width: 991.98px) {
+    .address-box.body-text-small {
+        font-size: 12px;
+    }
+    
+}
+
+/* =============================================== */
+
+/* -------------- Login Page---------------- */
+
+.login-container{
+    width: 33.33%;
+    margin: 100px auto;
+    background-color: #fff;
+    padding: 0px;
+    border-radius: 10px;
+}
+
+.login-inner-container{
+    margin: 30px;
+}
+
+.login-head-title-box{
+    background-color: #881818;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.google-btn {
+    width: 70%;
+    display: inline-flex;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 50px;
+    background-color: #ffffff;
+    border: 1.5px solid black;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.google-btn-box{
+    display: flex;
+    justify-content: center;
+    margin:50px 0px;
+}
+
+.google-btn img {
+    width: 30px;
+    margin-right: 10px;
+}
+
+.google-btn:hover {
+    background-color: #f1f1f1;
+}
+
+.login-container hr {
+    width: 75%;
+    height: 0px;
+    opacity: 90%;
+    border: solid 1px #881818;
+    margin: 20px auto; /* Ensures centering */
+}
+
+.login-container .form-label{
+    display: flex;
+    text-align: center;
+}
+
+.login-container .form-control{
+    text-align: italic;
+    border: solid black 1px;
+    box-shadow: gray 0px 7px 7px -7px;
+    padding: 10px 10px;
+    font-style: italic;
+    margin: 10px 0px;
+}
+
+#login-form button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #881818;
+    color: white;
+    border-radius: 50px;
+    width: 200px;
+    margin: 30px auto;
+}
+
+#login-form button:hover{
+    background-color: brown;
+    color: white;
+}
+
+.no-account-text{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 0px;
+}
+
+.forgot-password-text{
+    color: gray;
+    text-decoration: underline;
+    cursor: pointer; /* Makes it clear it's clickable */
+}
+
+.forgot-password-text:hover{
+    color: blue; /* Change to any color you want */
+}
+
+@media  screen and (max-width: 430px) {
+    .login-container {
+        width: 90%;
+    }
+    h2 {
+        font-size: 24px;
+    }
+    .body-text-small {
+        font-size: 12px;
+    }
+    .google-btn-box {
+        margin: 30px 0px;
+    }
+    .forgot-password-text {
+        font-size: 12px;
+    }
+    .login-container .form-label{
+        margin: 5px 0px;
+    }
+}
+
+/* =============================================== */
