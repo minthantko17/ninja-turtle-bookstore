@@ -1,8 +1,9 @@
-const express = require("express");
-const bodyParser = require("body-parser");
-const ejs = require("ejs");
-const layout = require("express-ejs-layouts");
-const productDetailsController = require("./controllers/productDetailsController");
+const express = require('express');
+const bodyParser = require('body-parser');
+const ejs = require('ejs');
+const layout = require('express-ejs-layouts');
+const productDetailsController = require('./controllers/productDetailsController');
+const cartController = require('./controllers/cartController');
 const contactController = require("./controllers/contactController");
 const session = require("express-session");
 const mysqlStore = require("express-mysql-session")(session);
@@ -12,12 +13,23 @@ require("dotenv").config();
 const userModel = require("./models/userModel");
 const User = new userModel();
 const userController = require("./controllers/userController");
+
 const app = express();
 const PORT = 3000;
 const productsController = require("./controllers/productsController");
 const options = require('./models/dbConn').dbconfig;
 const sessionStore = new mysqlStore(options);
 const authen = require('./controllers/authen');
+require("dotenv").config();
+const nodemailer = require("nodemailer");
+
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+  },
+});
 
 app.use((req, res, next) => {
   res.locals.addresses = require("./public/addresses.json");
@@ -25,6 +37,7 @@ app.use((req, res, next) => {
 });
 
 app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.json());
 
 app.use(
   session({
@@ -119,7 +132,7 @@ app.get("/", (req, res) => {
 });
 
 app.get("/", (req, res) => {
-  res.render("index", { title: "Home" });
+  res.render("products", { title: "Home" });
 });
 
 app.get("/login", (req, res) => {
@@ -127,17 +140,20 @@ app.get("/login", (req, res) => {
   res.render("login", { title: "Login", message: message});
 })
 
+app.get("/signup", (req, res) => {
+  res.render("signup", { title: "Sign Up"})
+})
+
 app.get("/backOffice", (req, res) => {
   res.render("adminIndex", {
     layout: "adminLayout",
   });
 });
+
 app.get("/products/:category?", productsController.getProducts);
-
-app.get("/productDetails/:id", productDetailsController.getBookDetails);
-
+app.get('/productDetails/:id', productDetailsController.getBookDetails);
+app.get('/cart', cartController.getCartItems );
 app.get("/contact", contactController.renderContact);
-
 app.get("/map/:id", contactController.renderMap);
 
 app.post("/login", async (req, res) => {
@@ -153,3 +169,8 @@ app.post("/login", async (req, res) => {
 
 //User Registration (POST)
 app.post("/registration", userController.registeUser);
+//Send Email (POST)
+app.post("/sendEmail", (req, res) => contactController.sendEmail(req, res, transporter));
+app.post('/cart', cartController.addToCart);
+
+app.delete('/cart/:bookId/:bookType', cartController.deleteCartItem);
