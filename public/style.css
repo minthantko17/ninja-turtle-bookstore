@@ -798,10 +798,10 @@ ul.pagination li .fa-ellipsis-h {
     .login-container {
         width: 90%;
     }
-    h2 {
+    .login-container h2 {
         font-size: 24px;
     }
-    .body-text-small {
+    .login-container .body-text-small {
         font-size: 12px;
     }
     .google-btn-box {
@@ -871,7 +871,6 @@ input[type="number"] {
     -moz-appearance: none;
     width: 20px;
     height: 20px;
-    border: 2px solid #000;
     border-radius: 4px; /* Adjust this for sharp or slightly rounded corners */
     display: inline-block;
     position: relative;
@@ -903,6 +902,77 @@ input[type="number"] {
 
   .one-row-input{
     width: 60%;
+  }
+
+  .order-summary-container{
+    width: 80%;
+    margin: auto 60px;
+    margin-top: 0px;
+    padding: 0px;
+    border-radius: 10px;
+    background-color: #fff;
+  }
+
+  .checkout-container br{
+    margin: 30px;
+  }
+
+  .order-summary-head-title-box{
+    background-color: #881818;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+  }
+
+  .order-summary-titles{
+    margin: 10px 20px;
+    font-weight: bold;
+    font-size: 24px;
+  }
+
+  .order-summary-items{
+    margin: 10px 20px;
+    font-size: 16px;
+  }
+
+  .order-summary-container hr{
+    width: 95%;
+    opacity: 80%;
+    border: solid 0.1px #881818;
+    margin: 10px auto;
+  }
+
+  .order-summary-container button{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    width: 70%;
+    height: 50px;
+    margin: 20px auto;
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .purchase-btn{
+    background-color: #881818;
+    color: #fff;
+  }
+
+  .purchase-btn:hover{
+    background-color: #721414;
+  }
+
+  .continue-btn{
+    background-color: #fff;
+    color: #881818;
+    border: #881818 2px solid;
+  }
+
+  .continue-btn:hover{
+    background-color: #F0F0F0;
   }
 
 /* =============================================== */

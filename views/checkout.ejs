@@ -120,12 +120,38 @@
                     <label for="" class="form-label body-text-small">Security Code<span class="color-primary"> *</span></label>
                     <input type="number" class="form-control body-text-small one-row-input" id="shippingSecurityCode" name="shippingSecurityCode" placeholder="Security Code" required>
                 </div>
+                <br>
             </form>
         </div>
+        <br>
 
         <!-- right big column -->
-        <div class="col-lg col-12">
-
+        <div class="col-lg col-12 order-summary-container">
+            <h3 class="order-summary-head-title-box">Order Summary</h3>
+            <div class="row">
+                <div style="text-align: left;" class="col order-summary-titles">Book</div>
+                <div style="text-align: center;" class="col order-summary-titles">Qunatity</div>
+                <div style="text-align: right;" class="col order-summary-titles">Subtotal</div>
+            </div>
+            <div class="row">
+                <div style="text-align: left;" class="col order-summary-items">Thomas' Calculas: 12th edition</div>
+                <div style="text-align: center;" class="col order-summary-items">2</div>
+                <div style="text-align: right;" class="col order-summary-items"><span>$</span>64</div>
+            </div>
+            <hr>
+            <div class="row">
+                <div style="text-align: left;" class="col order-summary-items">Shipping</div>
+                <div style="text-align: center;" class="col order-summary-items"></div>
+                <div style="text-align: right;" class="col order-summary-items"><span>$</span>64</div>
+            </div>
+            <hr>
+            <div class="row">
+                <div style="text-align: left;" class="col order-summary-titles">Totalk</div>
+                <div style="text-align: center;" class="col order-summary-titles"></div>
+                <div style="text-align: right;" class="col order-summary-titles"><span>$</span>64</div>
+            </div>
+            <button class="purchase-btn">Purchase</button>
+            <button class="continue-btn">Continue Shopping</button>
         </div>
     </div>
 </div>
