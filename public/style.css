@@ -975,4 +975,66 @@ input[type="number"] {
     background-color: #F0F0F0;
   }
 
+  @media  screen and (max-width: 430px){
+    .checkout-container{
+        width: 95%;
+    }
+    .checkout-container button{
+        font-size: 16px;
+        height: 35px;
+        width: 60%;
+    }
+    .checkout-container h1{
+        font-size: 32px;
+        margin: 20px 0px;
+    }
+    .checkout-container h3{
+        font-size: 20px;
+        margin: 0px;
+    }
+    .checkout-container .body-text-small{
+        font-size: 12px;
+    }
+    .checkout-container .user-input-box{
+        margin: 20px 0px;
+    }
+    .checkout-container .form-control{
+        padding: 5px 5px;
+    }
+    .left-line{
+        margin: 20px auto;
+    }
+    .square-radio{
+        font-size: 12px;
+        margin: 10px 0px;
+    }
+    .square-radio input{
+        width: 15px;
+        height: 15px;
+        border: #881818 2px solid;
+    }
+    .order-summary-container{
+        width: 95%;
+        margin: 0 auto;
+        margin-top: 0px;
+        padding: 0px;
+        border-radius: 10px;
+        background-color: #fff;
+      }
+      .order-summary-container .row{
+        width: 100%;
+        margin: 0px;
+      }
+      .order-summary-titles{
+        font-size: 16px;
+        margin: 5px 5px;
+        padding: 0px 5px;
+      }
+      .order-summary-items{
+        font-size: 12px;
+        margin: 5px 5px;
+        padding: 0px 5px;
+      }
+  }
+
 /* =============================================== */
