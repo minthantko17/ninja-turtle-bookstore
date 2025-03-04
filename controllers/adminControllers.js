@@ -11,34 +11,48 @@ const e = require("express");
 
 async function listBooks(req, res) {
   const category = req.params.category;
+  const searchTerm = req.query.searchTerm || null;
   const successMessage = req.query.success || "";
   const errorMessage = req.query.error || "";
   const deleteMessage = req.query.delete || "";
-  let books;
-  if (category) {
-    books = await Book.findByCategory(category);
-    books.sort((a, b) => b.title.localeCompare(a.title));
-  } else {
-    books = await Book.findAll();
-    books.sort((a, b) => a.book_id - b.book_id);
-  }
-  const categories = await Category.findAll();
+  let books = [];
+  let finalBooks = [];
+  let categories = [];
+  try {
+    if (category) {
+      books = await Book.findByCategory(category);
+      books.sort((a, b) => b.title.localeCompare(a.title));
+    } else if (searchTerm) {
+      books = await Book.search({ searchTerm: searchTerm });
+    } else {
+      books = await Book.findAll();
+      books.sort((a, b) => a.book_id - b.book_id);
+    }
+    categories = await Category.findAll();
 
-  //add multiple categories (if any)
-  const finalBooks = await addCategoriesToAllBooks(books);
+    //add multiple categories (if any)
+    finalBooks = await addCategoriesToAllBooks(books);
+  } catch (err) {
+    console.log(err);
+    return res.status(500).send("Internal Error.");
+  }
 
   res.render("adminIndex", {
     layout: "adminLayout",
     books: finalBooks,
     categories: categories,
     isList: true,
+    title: "Books",
     successMessage: successMessage.length > 0 ? successMessage : null,
     errorMessage: errorMessage.length > 0 ? errorMessage : "",
     deleteMessage: deleteMessage.length > 0 ? deleteMessage : "",
+    searchTitle: searchTerm ? "Search results" : null,
   });
 }
 
 async function viewBookDetails(req, res) {
+  let updateSuccess = req.query.updateSuccess || "";
+  let updateError = req.query.updateError || "";
   const book_id = req.params.id;
   let books = await Book.findById(book_id);
   const bookDetails = books[0];
@@ -62,12 +76,16 @@ async function viewBookDetails(req, res) {
     isList: false,
     showImage: true,
     categories: markedCategories,
+    updateSuccess: updateSuccess.length > 0 ? updateSuccess : null,
+    updateError: updateError.length > 0 ? updateError : null,
   });
 }
 
 async function updateBookDetail(req, res) {
   const bookId = req.params.id;
   const updateFormData = req.body;
+  let updateSuccess;
+  let updateError;
   const data = {
     title: updateFormData.title,
     author: updateFormData.author,
@@ -82,7 +100,6 @@ async function updateBookDetail(req, res) {
     soft_used_price: updateFormData.soft_used_price,
     hard_new_price: updateFormData.hard_new_price,
     hard_used_price: updateFormData.hard_used_price,
-    bookOftheWeek: updateFormData.bookOftheWeek ? 1 : 0,
   };
 
   if (req.file) {
@@ -115,11 +132,19 @@ async function updateBookDetail(req, res) {
     } else {
       await BookCategory.create({ book_id: bookId, category_id: categories });
     }
+    updateSuccess = `Successfully updated book ID: ${bookId}`;
   } catch (err) {
+    updateError = `Error in updating book ID:${bookId}`;
     console.log("Error in updating book_category table.");
   }
 
-  res.status(200).redirect(`/BookDetail/${bookId}`);
+  res
+    .status(200)
+    .redirect(
+      `/BookDetail/${bookId}?updateSuccess=${
+        updateSuccess ? updateSuccess : ""
+      }&updateError=${updateError ? updateError : ""}`
+    );
 }
 
 async function getCreateBookPage(req, res) {
@@ -151,7 +176,6 @@ async function createBook(req, res) {
     soft_used_price: createFormData.soft_used_price || 0,
     hard_new_price: createFormData.hard_new_price || 0,
     hard_used_price: createFormData.hard_used_price || 0,
-    bookOftheWeek: createFormData.bookOftheWeek ? 1 : 0,
   };
 
   if (req.file) {
