@@ -43,6 +43,8 @@ async function listBooks(req, res) {
     categories: categories,
     isList: true,
     title: "Books",
+    needFilter: true,
+    createPath: "createBook",
     successMessage: successMessage.length > 0 ? successMessage : null,
     errorMessage: errorMessage.length > 0 ? errorMessage : "",
     deleteMessage: deleteMessage.length > 0 ? deleteMessage : "",
