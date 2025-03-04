@@ -15,6 +15,7 @@ app.use((req, res, next) => {
 });
 
 app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.json());
 
 // set the view engine to EJS
 app.set("view engine", "ejs");
@@ -42,3 +43,4 @@ app.get("/products/:category?", productsController.getProducts);
 app.get('/productDetails/:id', productDetailsController.getBookDetails);
 app.get('/cart', cartController.getCartItems );
 app.delete('/cart/:bookId/:bookType', cartController.deleteCartItem);
+app.post('/cart', cartController.addToCart);

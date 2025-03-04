@@ -70,8 +70,14 @@ function updatePrice(){
     $(".productDetails-container .pdp-original-price").text(`$ ${priceOrigin}`);
 }
 
-// Function for Add to cart button remains -- need to POST data to cartItems
 // Function for Buy Now button remains.
+
+$(document).on('click',".productDetails-container .pdp-add-to-cart", async function(event){
+    const bookId= bookDetail.book_id;
+    quantity=parseInt( $(".productDetails-container .quantity-selector-btn-number").text());
+    // console.log(bookId, bookType, quantity);
+    addToCart(bookId, bookType, quantity);
+});
 
 // ============================================
 
@@ -217,26 +223,36 @@ function adjustBookName() {
     });
 }
 
-function addToCart(bookId) {
-    fetch("/carts/", {
+function addToCart(bookId, bookType, quantity) {
+    // console.log(`Adding to cart: bookId=${bookId}, bookType=${bookType}, quantity=${quantity}`);
+    fetch("/cart", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-            bookId: bookId,
+        body: JSON.stringify({ 
+            bookId: bookId, 
+            bookType: bookType,
+            quantity: quantity,
         }),
-        }).then(response => {
-        data = response;
-        console.log(data.status);
-        if (data.status === 200) {
-            console.log("Added to cart successfully");
-            alert("Added to cart successfully");
+    }).then(console.log(JSON.stringify({ 
+        bookId: bookId, 
+        bookType: bookType,
+        quantity: quantity,
+    })))
+    .then(response => {
+        // console.log(bookId, bookType, quantity);
+        console.log(response.status);
+        if (response.status === 200) {
+            console.log("Successfully added to cart.");
+            alert("Item added to cart successfully.");
         } else {
-            console.log("Failed to add to cart");
-            alert("Please login to add books to the cart");
-            window.location.href = `/login`;
+            console.log("Please login to add to cart.");
+            alert("Please login to add to cart.");
         }
+    }).catch(err => {
+        console.error(err);
+        alert("Unexpected error occurred. Please try again.😭");
     });
 }
 
@@ -275,7 +291,7 @@ $(document).ready(function() {
     $(".add-to-cart-btn").on("click", function(event) {
         event.preventDefault();
         const bookId = $(this).attr("data-book-id");
-        addToCart(bookId);
+        addToCart(bookId, "soft_new", 1);
     });
 
     // Sort by dropdown
@@ -294,4 +310,6 @@ $(window).resize(function() {
         adjustBookImage(this);
     });
 });
+
+
 // ====================================
