@@ -3,8 +3,10 @@ const bodyParser = require("body-parser");
 const ejs = require("ejs");
 const layout = require("express-ejs-layouts");
 const productDetailsController = require("./controllers/productDetailsController");
+const cartController = require("./controllers/cartController");
 const contactController = require("./controllers/contactController");
 const userController = require("./controllers/userController");
+
 const app = express();
 const PORT = 3000;
 const productsController = require("./controllers/productsController");
@@ -26,6 +28,16 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage: storage });
 //---------------------------------------
+require("dotenv").config();
+const nodemailer = require("nodemailer");
+
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+  },
+});
 
 app.use((req, res, next) => {
   res.locals.addresses = require("./public/addresses.json");
@@ -33,6 +45,7 @@ app.use((req, res, next) => {
 });
 
 app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.json());
 
 // set the view engine to EJS
 app.set("view engine", "ejs");
@@ -53,15 +66,10 @@ app.get("/login", (req, res) => {
 });
 
 app.get("/products/:category?", productsController.getProducts);
-
 app.get("/productDetails/:id", productDetailsController.getBookDetails);
-
+app.get("/cart", cartController.getCartItems);
 app.get("/contact", contactController.renderContact);
-
 app.get("/map/:id", contactController.renderMap);
-
-//User Registration (POST)
-app.post("/registration", userController.registeUser);
 
 /** admin routes */
 
@@ -78,8 +86,12 @@ app.get("/createBook", adminController.getCreateBookPage);
 app.post("/createBook", upload.single("image_url"), adminController.createBook);
 app.get("/deleteBook/:id", adminController.deleteBook);
 
-// app.get("/backOffice/:category", (req, res) => {
-//   res.render("adminIndex", {
-//     layout: "adminLayout",
-//   });
-// });
+//User Registration (POST)
+app.post("/registration", userController.registeUser);
+//Send Email (POST)
+app.post("/sendEmail", (req, res) =>
+  contactController.sendEmail(req, res, transporter)
+);
+app.post("/cart", cartController.addToCart);
+
+app.delete("/cart/:bookId/:bookType", cartController.deleteCartItem);

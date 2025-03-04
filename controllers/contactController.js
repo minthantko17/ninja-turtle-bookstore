@@ -22,7 +22,27 @@ const renderContact = (req, res) => {
     res.render('contact', { title: 'Contact' });
 };
 
+const sendEmail = (req, res, transporter) => {
+    const mailOptions = {
+        from: `"Support Team" ${process.env.EMAIL_USER}`,
+        to: "ninjaturtlesbookstore@gmail.com",
+        subject: req.body.subject,
+        replyTo: req.body.email,
+        text: `Message from ${req.body.name}: ${req.body.email}\n${req.body.message}`,
+    };
+    transporter.sendMail(mailOptions, (error, info) => {
+        if (error) {
+            console.log(error);
+            res.status(500).json({ message: "error" });
+        } else {
+            console.log("Email sent: " + info.response);
+            res.status(200).json({ message: "success" });
+        }
+    });
+}
+
 module.exports = {
     renderContact,
     renderMap,
+    sendEmail,
 };

@@ -31,6 +31,13 @@ class CartItemModel extends BaseModel {
     );
     return cartItems;
   }
+
+  async deleteCartItem(data){
+    const query='DELETE FROM cartItems WHERE user_id=? AND book_id=? AND book_type=?;';
+    const result = await this.executeQuery(query, [data.user_id,data.book_id,data.book_type]);
+    return result; 
+  }
+
 }
 
 module.exports = CartItemModel;

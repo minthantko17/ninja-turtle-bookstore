@@ -38,8 +38,11 @@
     
             </div>
     
-            <%- include('partials/quantitySelector', {bookId: bookDetail._id}) %>
-    
+            <div class="quantity-selector">
+                <span class="quantity-selector-text body-text-medium">Quantity:</span>
+                <%- include('partials/quantitySelector', {bookDetail: bookDetail}) %>
+            </div>
+
             <div class="pdp-action-buttons">
                 <div class="button1 pdp-buy-now">Buy Now</div>
                 <div class="button1 pdp-add-to-cart">Add to Cart</div>
