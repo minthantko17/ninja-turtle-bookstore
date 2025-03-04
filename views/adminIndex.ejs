@@ -50,10 +50,14 @@
                                     <div class="book-title col-6 col-md-4">
                                         <%= book.title %>
                                     </div>
-                                    <div class="book-category col-2 d-md-block d-none">
-                                        <%= book.name %>
+                                    <div class="book-category col-3 d-md-block d-none">
+                                        <% book.categories.forEach(element=> { %>
+                                            <li>
+                                                <%= element %>
+                                            </li>
+                                            <% }) %>
                                     </div>
-                                    <div class="options col-3 text-center">
+                                    <div class="options col-2 text-center">
                                         <div class="dropdown see-more-dropdown">
                                             <button class="btn btn-light border-0 three-dot-btn" type="button"
                                                 id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
@@ -63,7 +67,8 @@
                                                 <li><a class="dropdown-item"
                                                         href="/BookDetail/<%= book.book_id %>">View</a>
                                                 </li>
-                                                <li><a class="dropdown-item"
+                                                <li><a class="dropdown-item dropDeleteBtn" id="<%= book.book_id %>"
+                                                        onclick="return confirm('Are you sure you want to delete this?');"
                                                         href="/deleteBook/<%= book.book_id %>">Delete</a>
                                                 </li>
                                             </ul>

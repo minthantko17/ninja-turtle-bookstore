@@ -19,14 +19,17 @@ async function listBooks(req, res) {
     books = await Book.findByCategory(category);
     books.sort((a, b) => b.title.localeCompare(a.title));
   } else {
-    books = await Book.findByAllCategory();
+    books = await Book.findAll();
     books.sort((a, b) => a.book_id - b.book_id);
   }
   const categories = await Category.findAll();
 
+  //add multiple categories (if any)
+  const finalBooks = await addCategoriesToAllBooks(books);
+
   res.render("adminIndex", {
     layout: "adminLayout",
-    books: books,
+    books: finalBooks,
     categories: categories,
     isList: true,
     successMessage: successMessage.length > 0 ? successMessage : null,
@@ -219,6 +222,10 @@ async function addCategoriesToBookDetail(bookDetail) {
   const categories = await BookCategory.findByBookId(bookDetail.book_id);
   bookDetail.categories = categories.map((e) => e.category_name);
   return bookDetail;
+}
+
+async function addCategoriesToAllBooks(books) {
+  return Promise.all(books.map(addCategoriesToBookDetail));
 }
 
 async function markCategories(categories) {

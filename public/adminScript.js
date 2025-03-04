@@ -54,6 +54,13 @@ $(document).ready(function () {
     console.log("IsChecked:", this.checked);
     console.log("Value:", $(this).val());
   });
+
+  $("#deleteBtn").click((e) => {
+    if (confirm("Are you sure you want to delete?")) {
+    } else {
+      e.preventDefault();
+    }
+  });
 });
 
 /** Book Post Form */
