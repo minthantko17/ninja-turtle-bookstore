@@ -260,3 +260,25 @@ $(document).ready(function() {
     });
 });
 // ===============================================
+
+// --------------- Signup Page ---------------
+
+$(document).ready(function() {
+    $(".sign-up-btn").on("click", function(e) {
+        const pw = $("#sign-up-pw").val();
+        const repw = $("#sign-up-re-pw").val();
+        if(pw.length < 9 || repw.length < 9){
+            e.preventDefault()
+            alert("Passwords need to be longer than 8 characters");
+            return;
+        }
+        if(pw != repw){
+            e.preventDefault()
+            alert("Passwords need to match");
+            $("#sign-up-pw").val("");
+            $("#sign-up-re-pw").val("");
+        }
+    })
+})
+
+// ===============================================
