@@ -74,6 +74,10 @@ app.get("/signup", (req, res) => {
   res.render("signup", { title: "Sign Up" });
 });
 
+app.get("/aboutUs", (req, res) => {
+  res.render("aboutUs", { title: "About Us" });
+});
+
 app.get("/products/:category?", productsController.getProducts);
 app.get("/productDetails/:id", productDetailsController.getBookDetails);
 app.get("/cart", cartController.getCartItems);
