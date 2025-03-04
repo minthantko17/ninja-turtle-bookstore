@@ -70,36 +70,148 @@ function updatePrice(){
     $(".productDetails-container .pdp-original-price").text(`$ ${priceOrigin}`);
 }
 
-// Function for Add to cart button remains -- need to POST data to cartItems
 // Function for Buy Now button remains.
+
+$(document).on('click',".productDetails-container .pdp-add-to-cart", async function(event){
+    const bookId= bookDetail.book_id;
+    quantity=parseInt( $(".productDetails-container .quantity-selector-btn-number").text());
+    // console.log(bookId, bookType, quantity);
+    addToCart(bookId, bookType, quantity);
+});
 
 // ============================================
 
+// ---------------CART PAGE-------------------
+function updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity, discount) {
+    let subtotal = unitPrice * quantity;
+    if(discount>0){
+        console.log("subtotal: "+subtotal);
+        $(`#book-original-price-${bookId}-${bookType}`).text(`$ ${subtotal.toFixed(2)}`);
+        const unitDiscountAmount=(unitPrice*(discount/100));
+        const discountAmount= unitDiscountAmount*quantity;
+        subtotal=subtotal-discountAmount;
+    }
+    $(`#book-subtotal-${bookId}-${bookType}`).text(`$ ${subtotal.toFixed(2)}`);
+}
+
+//if loading is slow, remove document.ready
+$(document).ready(function(){
+    if($("#cart-page")){
+        $(".cart-list-item").each(function(i){
+            const bookId= cartItems[i].book_id;
+            const bookType= cartItems[i].book_type;
+            const unitPrice= cartItems[i][`${bookType}_price`];
+            const quantity= cartItems[i].quantity;
+            const discount= cartItems[i].discount;
+            updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity, discount);
+        })
+    }
+});
+
+$(document).on('click', '.cart-book-delete-btn-container', function(event){
+    event.preventDefault();
+    const bookId = $(this).data("bookid");
+    const bookType = $(this).data("booktype");
+    fetch(`/cart/${bookId}/${bookType}`, {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json",
+        }
+    }).then(response => {
+        if(response.status === 200){
+            $(`#cart-item-${bookId}-${bookType}`).remove();
+            $(`#line-id-${bookId}-${bookType}`).remove();
+            console.log("Successfully deleted from cart.");
+        }else{
+            console.log("Failed to delete from cart.");
+        }
+    });
+})
+
+
+
+// ============================================
 
 // =================PARTIALS===================
 // ----------Quantity Selector-------------
+let quantity=1;
+
 $(document).on('click', '.quantity-selector .quantity-selector-btn-minus', function(event){
     event.preventDefault();
     const bookId = $(this).data("bookid");
-    const quantityWithId = $(`#quantity-${bookId}`);
-    let quantity = parseInt(quantityWithId.text());
+    const bookType=$(this).data("booktype");
+    const index= $(this).data("index");
+    const unitPrice= checkBookPrice(bookType, index);
+    const quantityWithIdType = $(`#quantity-${bookId}-${bookType}`);
+    quantity = parseInt(quantityWithIdType.text());
+    if(isNaN(quantity) || quantity == undefined  || quantity == null){
+        quantity = 1;
+    }
     if(quantity > 1){
         quantity--;
-        quantityWithId.text(quantity);
+        quantityWithIdType.text(quantity);
+        let discount = 0;
+        if(index!=="" && index!==undefined && index!==null){
+            discount=  cartItems? cartItems[index].discount : 0;
+        }
+        updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity, discount);
     }
 });
 
 $(document).on('click', '.quantity-selector .quantity-selector-btn-plus', function(event){
     event.preventDefault();
-    console.log("clicked");
     const bookId = $(this).data("bookid");
-    console.log(bookId);
-    const quantityWithId = $(`#quantity-${bookId}`);
-    console.log(quantityWithId);
-    let quantity = parseInt(quantityWithId.text());
+    const bookType=$(this).data("booktype");
+    const index= $(this).data("index");
+    const unitPrice= checkBookPrice(bookType, index);
+    const quantityWithIdType = $(`#quantity-${bookId}-${bookType}`);
+    quantity = parseInt(quantityWithIdType.text());
+    if(isNaN(quantity) || quantity == undefined  || quantity == null){
+        quantity = 1;
+    }
     quantity++;
-    quantityWithId.text(quantity);
+    quantityWithIdType.text(quantity);
+    let discount = 0;
+    if(index!=="" && index!==undefined && index!==null){
+        discount=  cartItems? cartItems[index].discount : 0;
+    }
+    console.log("discount: "+discount);
+    updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity, discount);
 });
+
+function checkBookPrice(bookType, index){
+    if(index!=="" && index!==undefined && index!==null){
+        console.log("here")
+        console.log(index)
+        switch(bookType){
+            case "hard_new":
+                return cartItems[index].hard_new_price;
+            case "hard_used":
+                return cartItems[index].hard_used_price;
+            case "soft_new":
+                return cartItems[index].soft_new_price;
+            case "soft_used":
+                return cartItems[index].soft_used_price;
+            default:
+                return cartItems[index].soft_new_price;
+        }
+    }else{
+        switch(bookType){
+            case "hard_new":
+                return bookDetail.hard_new_price;
+            case "hard_used":
+                return bookDetail.hard_used_price;
+            case "soft_new":
+                return bookDetail.soft_new_price;
+            case "soft_used":
+                return bookDetail.soft_used_price;
+            default:
+                return bookDetail.soft_new_price;
+        }
+    }
+
+}
+
 // ============================================
 
 
@@ -118,26 +230,36 @@ function adjustBookName() {
     });
 }
 
-function addToCart(bookId) {
-    fetch("/carts/", {
+function addToCart(bookId, bookType, quantity) {
+    // console.log(`Adding to cart: bookId=${bookId}, bookType=${bookType}, quantity=${quantity}`);
+    fetch("/cart", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-            bookId: bookId,
+        body: JSON.stringify({ 
+            bookId: bookId, 
+            bookType: bookType,
+            quantity: quantity,
         }),
-        }).then(response => {
-        data = response;
-        console.log(data.status);
-        if (data.status === 200) {
-            console.log("Added to cart successfully");
-            alert("Added to cart successfully");
+    }).then(console.log(JSON.stringify({ 
+        bookId: bookId, 
+        bookType: bookType,
+        quantity: quantity,
+    })))
+    .then(response => {
+        // console.log(bookId, bookType, quantity);
+        console.log(response.status);
+        if (response.status === 200) {
+            console.log("Successfully added to cart.");
+            alert("Item added to cart successfully.");
         } else {
-            console.log("Failed to add to cart");
-            alert("Please login to add books to the cart");
-            window.location.href = `/login`;
+            console.log("Please login to add to cart.");
+            alert("Please login to add to cart.");
         }
+    }).catch(err => {
+        console.error(err);
+        alert("Unexpected error occurred. Please try again.😭");
     });
 }
 
@@ -183,7 +305,7 @@ $(document).ready(function() {
     $(".add-to-cart-btn").on("click", function(event) {
         event.preventDefault();
         const bookId = $(this).attr("data-book-id");
-        addToCart(bookId);
+        addToCart(bookId, "soft_new", 1);
     });
 
     // Sort by dropdown
@@ -246,6 +368,15 @@ if ($(".address-box").length > 0)
     $(".address-box")[0].classList.add("active");
 if ($(".map-container").length > 0)
     $(".map-container iframe").attr("src", "/map/0");
+
+function alertPopup(type, message) {
+    const alert = $(`<div class="alert alert-${type} fade show" role="alert">${message}</div>`);
+    $(".contact-us-container .alert-container").prepend(alert);
+    setTimeout(() => {
+        alert.alert("close");
+    }, 3000);
+}
+
 $(document).ready(function() {
     $(".address-box").on("click", function() {
         $(".address-box").removeClass("active");
@@ -257,6 +388,38 @@ $(document).ready(function() {
         $('html, body').animate({
             scrollTop: $(".map-container").offset().top - $(".navbar").height() - 30
         }, 150);
+    });
+
+    $(".contact-form-container form").on("submit", function(event) {
+        event.preventDefault();
+        console.log("submitting");
+        $(".contact-form-container #send-message-btn").attr("disabled", true);
+        $(".contact-form-container #send-message-btn").text("Sending...");
+        const formData = new FormData(this);
+        const data = {};
+        formData.forEach((value, key) => {
+            data[key] = value;
+        });
+        fetch("/sendEmail", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data),
+        }).then(response => response.json())
+        .then(response => {
+            if (response.message == "success") {
+                alertPopup("success", "Email sent successfully");
+                $(".contact-form-container form input").val("");
+                $(".contact-form-container form textarea").val("");
+            } else {
+                alertPopup("danger", "Failed to send email");
+            }
+        })
+        .finally (() => {
+            $(".contact-form-container #send-message-btn").attr("disabled", false);
+            $(".contact-form-container #send-message-btn").text("Send Message");
+        });
     });
 });
 // ===============================================
