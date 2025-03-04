@@ -1,0 +1,66 @@
+/**admin controls partial */
+$(".create-btn").click(function (e) {
+  e.preventDefault();
+  window.location.href = "/createBook";
+});
+/**Product List Page */
+$(".booklist-body").click(function (e) {
+  e.preventDefault();
+  window.location.href = "/BookDetail/" + e.target.closest(".booklist-body").id; //catch event anywhere inside this div except see-more-dropdown
+});
+$(".see-more-dropdown").click(function (e) {
+  e.stopPropagation(); //prevent event reaching its parent=> see above
+});
+
+/** For Bookdetail Page */
+$(document).ready(function () {
+  // Handle Edit Mode
+  $("#editBtn").click(function () {
+    $("#bookForm input, #bookForm textarea, #bookForm select").prop(
+      "disabled",
+      false
+    );
+    $("#editBtn").addClass("d-none");
+    $("#backBtn").addClass("d-none");
+    $("#deleteBtn").addClass("d-none");
+    $("#discountPercent").addClass("d-none"),
+      $("#saveBtn, #cancelBtn").removeClass("d-none");
+    $(".image-upload").removeClass("d-none");
+    $(".image").addClass("d-none");
+    $(".view-category").addClass("d-none");
+    $(".update-category").removeClass("d-none");
+  });
+
+  // Handle Cancel Edit
+  $("#cancelBtn").click(function () {
+    $("#bookForm input, #bookForm textarea, #bookForm select").prop(
+      "disabled",
+      true
+    );
+    $("#editBtn").removeClass("d-none");
+    $("#backBtn").removeClass("d-none");
+    $("#deleteBtn").removeClass("d-none");
+    $("#discountPercent").removeClass("d-none");
+    $("#saveBtn, #cancelBtn").addClass("d-none");
+    $(".image-upload").addClass("d-none");
+    $(".image").removeClass("d-none");
+    $(".view-category").removeClass("d-none");
+    $(".update-category").addClass("d-none");
+  });
+
+  // Handle Book of the Week Checkbox
+  $(".bookOftheWeek").change(function () {
+    $(this).val(this.checked ? "1" : "0");
+    console.log("IsChecked:", this.checked);
+    console.log("Value:", $(this).val());
+  });
+
+  $("#deleteBtn").click((e) => {
+    if (confirm("Are you sure you want to delete?")) {
+    } else {
+      e.preventDefault();
+    }
+  });
+});
+
+/** Book Post Form */

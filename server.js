@@ -1,15 +1,33 @@
-const express = require('express');
-const bodyParser = require('body-parser');
-const ejs = require('ejs');
-const layout = require('express-ejs-layouts');
-const productDetailsController = require('./controllers/productDetailsController');
-const cartController = require('./controllers/cartController');
+const express = require("express");
+const bodyParser = require("body-parser");
+const ejs = require("ejs");
+const layout = require("express-ejs-layouts");
+const productDetailsController = require("./controllers/productDetailsController");
+const cartController = require("./controllers/cartController");
 const contactController = require("./controllers/contactController");
 const userController = require("./controllers/userController");
 
 const app = express();
 const PORT = 3000;
 const productsController = require("./controllers/productsController");
+const adminController = require("./controllers/adminControllers");
+const path = require("path");
+const multer = require("multer");
+
+//For uploading images
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, "public/img/");
+  },
+  filename: (req, file, cb) => {
+    const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
+    const ext = path.extname(file.originalname);
+    const name = path.basename(file.originalname, ext);
+    cb(null, `${name}-${uniqueSuffix}${ext}`);
+  },
+});
+const upload = multer({ storage: storage });
+//---------------------------------------
 require("dotenv").config();
 const nodemailer = require("nodemailer");
 
@@ -41,37 +59,48 @@ app.listen(PORT, () => {
 });
 
 app.get("/", (req, res) => {
-  res.send("Hello World");
+  res.render("index", { title: "Home" });
+  //res.send("Hello World");
 });
 
 app.get("/", (req, res) => {
   res.render("products", { title: "Home" });
 });
-
 app.get("/login", (req, res) => {
   res.render("login", { title: "Login" });
 });
 
 app.get("/signup", (req, res) => {
-  res.render("signup", { title: "Sign Up"})
-})
-
-app.get("/backOffice", (req, res) => {
-  res.render("adminIndex", {
-    layout: "adminLayout",
-  });
+  res.render("signup", { title: "Sign Up" });
 });
 
 app.get("/products/:category?", productsController.getProducts);
-app.get('/productDetails/:id', productDetailsController.getBookDetails);
-app.get('/cart', cartController.getCartItems );
+app.get("/productDetails/:id", productDetailsController.getBookDetails);
+app.get("/cart", cartController.getCartItems);
 app.get("/contact", contactController.renderContact);
 app.get("/map/:id", contactController.renderMap);
 
+/**------------------------------ admin routes--------------------------------------- */
+
+app.get("/backOffice/:category?", adminController.listBooks);
+
+app.get("/BookDetail/:id", adminController.viewBookDetails);
+
+app.post(
+  "/updateBookDetail/:id",
+  upload.single("image_url"),
+  adminController.updateBookDetail
+);
+app.get("/createBook", adminController.getCreateBookPage);
+app.post("/createBook", upload.single("image_url"), adminController.createBook);
+app.get("/deleteBook/:id", adminController.deleteBook);
+/** ----------------------------------------------------------------- */
 //User Registration (POST)
 app.post("/registration", userController.registeUser);
 //Send Email (POST)
-app.post("/sendEmail", (req, res) => contactController.sendEmail(req, res, transporter));
-app.post('/cart', cartController.addToCart);
+app.post("/sendEmail", (req, res) =>
+  contactController.sendEmail(req, res, transporter)
+);
+app.post("/cart", cartController.addToCart);
 
-app.delete('/cart/:bookId/:bookType', cartController.deleteCartItem);
+app.delete("/cart/:bookId/:bookType", cartController.deleteCartItem);
