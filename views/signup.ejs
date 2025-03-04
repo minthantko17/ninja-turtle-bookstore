@@ -1,0 +1,30 @@
+<div class="container-fluid login-container">
+    <h2 class="login-head-title-box">Sign Up</h2>
+    <form id="login-form" class="login" action="/registration" method="post">
+        <div class="mb-3 login-inner-container">
+            <label for="loginEmail" class="form-label body-text-small">User Name</label>
+            <input type="text" class="form-control body-text-small" id="sign-up-user-name"
+            name="username" placeholder="Enter User Name" required>
+            <br>
+            <label for="loginEmail" class="form-label body-text-small">User Email</label>
+            <input type="email" class="form-control body-text-small" id="sign-up-email"
+            name="email" placeholder="Enter Your Email" required>
+            <br>
+            <label for="loginEmail" class="form-label body-text-small">User Password</label>
+            <input type="password" class="form-control body-text-small" id="sign-up-pw"
+            name="password" placeholder="Enter Your Password" required>
+            <br>
+            <label for="loginEmail" class="form-label body-text-small">Confirm Password</label>
+            <input type="password" class="form-control body-text-small" id="sign-up-re-pw"
+            name="re-password" placeholder="Re-enter Your Password" required>
+            <br>
+            
+            <button type="submit" class="btn sign-up-btn">Sign Up</button>
+            <hr>
+            <div class="no-account-text">
+                <label class="body-text-small">Already have an account?</label>
+                <a href="/login" class="forgot-password-text">Log In</a>
+            </div>
+        </div>
+    </form>
+</div>

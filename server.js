@@ -45,12 +45,16 @@ app.get("/", (req, res) => {
 });
 
 app.get("/", (req, res) => {
-  res.render("index", { title: "Home" });
+  res.render("products", { title: "Home" });
 });
 
 app.get("/login", (req, res) => {
   res.render("login", { title: "Login" });
 });
+
+app.get("/signup", (req, res) => {
+  res.render("signup", { title: "Sign Up"})
+})
 
 app.get("/backOffice", (req, res) => {
   res.render("adminIndex", {
