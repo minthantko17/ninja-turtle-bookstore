@@ -120,6 +120,7 @@ $(document).on('click', '.cart-book-delete-btn-container', function(event){
     }).then(response => {
         if(response.status === 200){
             $(`#cart-item-${bookId}-${bookType}`).remove();
+            $(`#line-id-${bookId}-${bookType}`).remove();
             console.log("Successfully deleted from cart.");
         }else{
             console.log("Failed to delete from cart.");
@@ -149,7 +150,10 @@ $(document).on('click', '.quantity-selector .quantity-selector-btn-minus', funct
     if(quantity > 1){
         quantity--;
         quantityWithIdType.text(quantity);
-        const discount=  cartItems? cartItems[index].discount : 0;
+        let discount = 0;
+        if(index!=="" && index!==undefined && index!==null){
+            discount=  cartItems? cartItems[index].discount : 0;
+        }
         updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity, discount);
     }
 });
@@ -167,7 +171,10 @@ $(document).on('click', '.quantity-selector .quantity-selector-btn-plus', functi
     }
     quantity++;
     quantityWithIdType.text(quantity);
-    const discount=  cartItems? cartItems[index].discount : 0;
+    let discount = 0;
+    if(index!=="" && index!==undefined && index!==null){
+        discount=  cartItems? cartItems[index].discount : 0;
+    }
     console.log("discount: "+discount);
     updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity, discount);
 });
