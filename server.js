@@ -6,6 +6,7 @@ const productDetailsController = require("./controllers/productDetailsController
 const cartController = require("./controllers/cartController");
 const contactController = require("./controllers/contactController");
 const userController = require("./controllers/userController");
+const adminCategoryController = require("./controllers/adminCategoryControllers");
 
 const app = express();
 const PORT = 3000;
@@ -13,6 +14,7 @@ const productsController = require("./controllers/productsController");
 const adminController = require("./controllers/adminControllers");
 const path = require("path");
 const multer = require("multer");
+const pathMiddleware = require("./middleware/adminMiddleware");
 
 //For uploading images
 const storage = multer.diskStorage({
@@ -44,6 +46,7 @@ app.use((req, res, next) => {
   res.locals.members = require("./public/members.json");
   next();
 });
+app.use(pathMiddleware.givePath);
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json());
@@ -99,6 +102,12 @@ app.post(
 app.get("/createBook", adminController.getCreateBookPage);
 app.post("/createBook", upload.single("image_url"), adminController.createBook);
 app.get("/deleteBook/:id", adminController.deleteBook);
+app.get("/adminCategory", adminCategoryController.listCategories);
+app.get("/categoryDetail/:id", adminCategoryController.viewCateforyDetails);
+app.get("/createCategory", adminCategoryController.getCreateCategoryPage);
+app.post("/createCategory", adminCategoryController.createCategory);
+app.get("/deleteCategory/:id", adminCategoryController.deleteCategory);
+app.post("/updateCategory/:id", adminCategoryController.updateCategory);
 /** ----------------------------------------------------------------- */
 //User Registration (POST)
 app.post("/registration", userController.registeUser);

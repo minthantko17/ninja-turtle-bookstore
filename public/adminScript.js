@@ -1,12 +1,32 @@
 /**admin controls partial */
 $(".create-btn").click(function (e) {
   e.preventDefault();
-  window.location.href = "/createBook";
+  window.location.href = "/" + $(".create-btn").attr("data-path");
+});
+
+/** offcanvas sidebar */
+$(document).ready(function () {
+  $("offcanvas-sidebar .nav-link").on("click", function () {
+    var sidebar = $(".offcanvas-sidebar");
+
+    if (sidebar.hasClass("show")) {
+      var bsOffcanvas = bootstrap.Offcanvas.getInstance(sidebar[0]);
+      if (bsOffcanvas) {
+        bsOffcanvas.hide();
+      }
+    }
+  });
 });
 /**Product List Page */
 $(".booklist-body").click(function (e) {
   e.preventDefault();
   window.location.href = "/BookDetail/" + e.target.closest(".booklist-body").id; //catch event anywhere inside this div except see-more-dropdown
+});
+
+$(".categorylist-body").click(function (e) {
+  e.preventDefault();
+  window.location.href =
+    "/categoryDetail/" + e.target.closest(".categorylist-body").id; //catch event anywhere inside this div except see-more-dropdown
 });
 $(".see-more-dropdown").click(function (e) {
   e.stopPropagation(); //prevent event reaching its parent=> see above
@@ -23,8 +43,9 @@ $(document).ready(function () {
     $("#editBtn").addClass("d-none");
     $("#backBtn").addClass("d-none");
     $("#deleteBtn").addClass("d-none");
-    $("#discountPercent").addClass("d-none"),
-      $("#saveBtn, #cancelBtn").removeClass("d-none");
+    $("#discountPercent").addClass("d-none");
+    $("#discountPercentHeader").addClass("d-none");
+    $("#saveBtn, #cancelBtn").removeClass("d-none");
     $(".image-upload").removeClass("d-none");
     $(".image").addClass("d-none");
     $(".view-category").addClass("d-none");
@@ -41,6 +62,7 @@ $(document).ready(function () {
     $("#backBtn").removeClass("d-none");
     $("#deleteBtn").removeClass("d-none");
     $("#discountPercent").removeClass("d-none");
+    $("#discountPercentHeader").removeClass("d-none");
     $("#saveBtn, #cancelBtn").addClass("d-none");
     $(".image-upload").addClass("d-none");
     $(".image").removeClass("d-none");
@@ -64,3 +86,32 @@ $(document).ready(function () {
 });
 
 /** Book Post Form */
+/**---------------- */
+
+/** Category Detail */
+$(document).ready(function () {
+  // Handle Edit Mode
+  $("#editCategoryBtn").click(function () {
+    $("#categoryForm input, #categoryForm textarea").prop("disabled", false);
+    $("#editCategoryBtn").addClass("d-none");
+    $("#backCategoryBtn").addClass("d-none");
+    $("#deleteCategoryBtn").addClass("d-none");
+    $("#saveCategoryBtn, #cancelCategoryBtn").removeClass("d-none");
+  });
+
+  // Handle Cancel Edit
+  $("#cancelCategoryBtn").click(function () {
+    $("#categoryForm input, #categoryForm textarea").prop("disabled", true);
+    $("#editCategoryBtn").removeClass("d-none");
+    $("#backCategoryBtn").removeClass("d-none");
+    $("#deleteCategoryBtn").removeClass("d-none");
+    $("#saveCategoryBtn, #cancelCategoryBtn").addClass("d-none");
+  });
+
+  $("#deleteCategoryBtn").click((e) => {
+    if (confirm("Are you sure you want to delete?")) {
+    } else {
+      e.preventDefault();
+    }
+  });
+});

@@ -83,12 +83,17 @@ a.nav-link {
   padding-left: 7%;
   margin-bottom: 40px;
 }
-
-.sidebar-ul li:hover {
-  background-color: #881818;
-  color: white;
+.sidebar-ul li a {
+  color: #881818;
 }
-.sidebar-ul li:hover svg path {
+.sidebar-ul li:hover,
+.sidebar-ul li.active {
+  background-color: #881818;
+  color: white !important;
+}
+
+.sidebar-ul li:hover svg path,
+.sidebar-ul li.active svg path {
   stroke: white;
 }
 
@@ -151,12 +156,12 @@ a.nav-link {
   min-width: 100px;
 }
 /* Test */
-a.nav-link:link,
+/* a.nav-link:link,
 a.nav-link:visited,
 a.nav-link.show,
 a.nav-link:active {
   color: #881818 !important;
-}
+} */
 
 a.nav-link:hover {
   color: white !important;
@@ -164,24 +169,28 @@ a.nav-link:hover {
 }
 
 /* adminIndex */
-.booklist-container {
+.booklist-container,
+.categorylist-container {
   background-color: white;
   min-height: 100vh;
 }
-.booklist-header {
+.booklist-header,
+.categorylist-header {
   padding: 15px 0px;
   padding-left: 4%;
   background-color: #d9d9d9;
 }
 
-.booklist-body {
+.booklist-body,
+.categorylist-body {
   box-sizing: border-box;
   height: 130px;
   padding: 15px 0px;
   padding-left: 4%;
 }
 
-.booklist-body:hover {
+.booklist-body:hover,
+.categorylist-body:hover {
   cursor: pointer;
   background-color: #d9d9d9;
 }
@@ -198,13 +207,15 @@ a.nav-link:hover {
 }
 
 /* BookDetailPage */
-.book-detail-btn {
+.book-detail-btn,
+.category-detail-btn {
   background-color: transparent;
   border: 1px solid #881818;
   color: #881818;
 }
 
-.book-detail-btn:hover {
+.book-detail-btn:hover,
+.category-detail-btn:hover {
   background-color: #881818;
   color: white;
 }
@@ -222,6 +233,11 @@ a.nav-link:hover {
   text-align: center;
   border-radius: 8px;
   margin-bottom: 15px;
+}
+
+/* Category Detail */
+.category-detail-container {
+  min-height: 100vh;
 }
 @media screen and (max-width: 991.98px) {
   a.nav-link:link,
