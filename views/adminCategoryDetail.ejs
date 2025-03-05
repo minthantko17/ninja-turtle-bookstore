@@ -1,0 +1,37 @@
+<% if (queryObj.success) { %>
+    <div class="alert alert-success">
+        <%= queryObj.success %>
+    </div>
+    <% } else if (queryObj.error ) { %>
+        <div class="alert alert-danger">
+            <%= queryObj.error %>
+        </div>
+        <% } %>
+            <div class="container mt-5 category-detail-container">
+                <h3>Category Details</h3>
+                <form id="categoryForm" action="/updateCategory/<%= category.category_id %>" method="post">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label class="form-label">Category Name</label>
+                                <input type="text" class="form-control" id="categoryName" name="category_name" required
+                                    disabled value="<%= category.name %>">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control" id="categoryDescription" rows="3" name="description"
+                                    required disabled><%= category.description %></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <a href="/adminCategory" id="backCategoryBtn" class="btn category-detail-btn">Back</a>
+                    <button type="button" class="btn category-detail-btn" id="editCategoryBtn">Edit</button>
+                    <button type="submit" class="btn category-detail-btn d-none" id="saveCategoryBtn">Save</button>
+                    <button type="button" class="btn category-detail-btn d-none" id="cancelCategoryBtn">Cancel</button>
+                    <a href="/deleteCategory/<%= category.category_id %>" id="deleteCategoryBtn"
+                        class="btn category-detail-btn">Delete</a>
+
+                </form>
+            </div>
