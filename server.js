@@ -41,6 +41,7 @@ const transporter = nodemailer.createTransport({
 
 app.use((req, res, next) => {
   res.locals.addresses = require("./public/addresses.json");
+  res.locals.members = require("./public/members.json");
   next();
 });
 

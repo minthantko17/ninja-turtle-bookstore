@@ -9,42 +9,17 @@
             Foundation Course term project. 
         </p>
         <div class="row">
-            <div class="col about-us-content-container">
-                <img src="../img/MT.jpg" alt="">
-                <h3>Min Thant Ko</h3>
-                <p>ID: 662115510</p>
-                <p>minthantko_m@cmu.ac.th</p>
-                <a href="mailto:minthantko_m@cmu.ac.th">
-                    <button class="send-msg-btn" type="button">Send Message</button>
-                </a>
-            </div>
-            <div class="col about-us-content-container">
-                <img src="../img/MT.jpg" alt="">
-                <h3>Phone Myat Ko Ko</h3>
-                <p>ID: 662115510</p>
-                <p>minthantko_m@cmu.ac.th</p>
-                <a href="mailto:minthantko_m@cmu.ac.th">
-                    <button class="send-msg-btn" type="button">Send Message</button>
-                </a>
-            </div>
-            <div class="col about-us-content-container">
-                <img src="../img/MT.jpg" alt="">
-                <h3>Saw Rory Yin</h3>
-                <p>ID: 662115510</p>
-                <p>minthantko_m@cmu.ac.th</p>
-                <a href="mailto:minthantko_m@cmu.ac.th">
-                    <button class="send-msg-btn" type="button">Send Message</button>
-                </a>
-            </div>
-            <div class="col about-us-content-container">
-                <img src="../img/MT.jpg" alt="">
-                <h3>Wai Yan Moe Lwin</h3>
-                <p>ID: 662115510</p>
-                <p>minthantko_m@cmu.ac.th</p>
-                <a href="mailto:minthantko_m@cmu.ac.th">
-                    <button class="send-msg-btn" type="button">Send Message</button>
-                </a>
-            </div>
+            <% members.forEach((member) => { %>
+                <div class="col about-us-content-container">
+                    <img src=<%= member.img %> alt="">
+                    <h3><%= member.name %></h3>
+                    <p>ID: <%= member.id %></p>
+                    <p> <%= member.mail %></p>
+                    <a href=<%= member.mailto %>>
+                        <button class="send-msg-btn" type="button">Send Message</button>
+                    </a>
+                </div>
+            <% }); %>
         </div>
     </div>
 </div>
