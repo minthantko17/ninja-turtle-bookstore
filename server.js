@@ -7,6 +7,10 @@ const cartController = require("./controllers/cartController");
 const contactController = require("./controllers/contactController");
 const userController = require("./controllers/userController");
 const adminCategoryController = require("./controllers/adminCategoryControllers");
+const adminAuthenController = require("./controllers/adminAuthenController");
+const session = require("express-session");
+const staffSession =
+  require("./controllers/adminAuthenController").staffSession;
 
 const app = express();
 const PORT = 3000;
@@ -49,6 +53,7 @@ app.use(pathMiddleware.givePath);
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json());
+app.use(staffSession);
 
 // set the view engine to EJS
 app.set("view engine", "ejs");
@@ -85,24 +90,72 @@ app.get("/map/:id", contactController.renderMap);
 
 /**------------------------------ admin routes--------------------------------------- */
 
-app.get("/backOffice/:category?", adminController.listBooks);
+app.get(
+  "/backOffice/:category?",
+  pathMiddleware.staffAuthentication,
+  adminController.listBooks
+);
 
-app.get("/BookDetail/:id", adminController.viewBookDetails);
+app.get(
+  "/BookDetail/:id",
+  pathMiddleware.staffAuthentication,
+  adminController.viewBookDetails
+);
 
 app.post(
   "/updateBookDetail/:id",
+  pathMiddleware.staffAuthentication,
   upload.single("image_url"),
   adminController.updateBookDetail
 );
-app.get("/createBook", adminController.getCreateBookPage);
-app.post("/createBook", upload.single("image_url"), adminController.createBook);
-app.get("/deleteBook/:id", adminController.deleteBook);
-app.get("/adminCategory", adminCategoryController.listCategories);
-app.get("/categoryDetail/:id", adminCategoryController.viewCateforyDetails);
-app.get("/createCategory", adminCategoryController.getCreateCategoryPage);
-app.post("/createCategory", adminCategoryController.createCategory);
-app.get("/deleteCategory/:id", adminCategoryController.deleteCategory);
-app.post("/updateCategory/:id", adminCategoryController.updateCategory);
+app.get(
+  "/createBook",
+  pathMiddleware.staffAuthentication,
+  adminController.getCreateBookPage
+);
+app.post(
+  "/createBook",
+  pathMiddleware.staffAuthentication,
+  upload.single("image_url"),
+  adminController.createBook
+);
+app.get(
+  "/deleteBook/:id",
+  pathMiddleware.staffAuthentication,
+  adminController.deleteBook
+);
+app.get(
+  "/adminCategory",
+  pathMiddleware.staffAuthentication,
+  adminCategoryController.listCategories
+);
+app.get(
+  "/categoryDetail/:id",
+  pathMiddleware.staffAuthentication,
+  adminCategoryController.viewCateforyDetails
+);
+app.get(
+  "/createCategory",
+  pathMiddleware.staffAuthentication,
+  adminCategoryController.getCreateCategoryPage
+);
+app.post(
+  "/createCategory",
+  pathMiddleware.staffAuthentication,
+  adminCategoryController.createCategory
+);
+app.get(
+  "/deleteCategory/:id",
+  pathMiddleware.staffAuthentication,
+  adminCategoryController.deleteCategory
+);
+app.post(
+  "/updateCategory/:id",
+  pathMiddleware.staffAuthentication,
+  adminCategoryController.updateCategory
+);
+app.get("/adminLogin", adminAuthenController.getLoginPage);
+app.post("/adminLogin", adminAuthenController.login);
 /** ----------------------------------------------------------------- */
 //User Registration (POST)
 app.post("/registration", userController.registeUser);
