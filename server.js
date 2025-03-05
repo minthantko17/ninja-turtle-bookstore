@@ -14,6 +14,7 @@ const productsController = require("./controllers/productsController");
 const adminController = require("./controllers/adminControllers");
 const path = require("path");
 const multer = require("multer");
+const pathMiddleware = require("./middleware/adminMiddleware");
 
 //For uploading images
 const storage = multer.diskStorage({
@@ -44,6 +45,7 @@ app.use((req, res, next) => {
   res.locals.addresses = require("./public/addresses.json");
   next();
 });
+app.use(pathMiddleware.givePath);
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json());

@@ -3,6 +3,20 @@ $(".create-btn").click(function (e) {
   e.preventDefault();
   window.location.href = "/" + $(".create-btn").attr("data-path");
 });
+
+/** offcanvas sidebar */
+$(document).ready(function () {
+  $("offcanvas-sidebar .nav-link").on("click", function () {
+    var sidebar = $(".offcanvas-sidebar");
+
+    if (sidebar.hasClass("show")) {
+      var bsOffcanvas = bootstrap.Offcanvas.getInstance(sidebar[0]);
+      if (bsOffcanvas) {
+        bsOffcanvas.hide();
+      }
+    }
+  });
+});
 /**Product List Page */
 $(".booklist-body").click(function (e) {
   e.preventDefault();
@@ -29,8 +43,9 @@ $(document).ready(function () {
     $("#editBtn").addClass("d-none");
     $("#backBtn").addClass("d-none");
     $("#deleteBtn").addClass("d-none");
-    $("#discountPercent").addClass("d-none"),
-      $("#saveBtn, #cancelBtn").removeClass("d-none");
+    $("#discountPercent").addClass("d-none");
+    $("#discountPercentHeader").addClass("d-none");
+    $("#saveBtn, #cancelBtn").removeClass("d-none");
     $(".image-upload").removeClass("d-none");
     $(".image").addClass("d-none");
     $(".view-category").addClass("d-none");
@@ -47,6 +62,7 @@ $(document).ready(function () {
     $("#backBtn").removeClass("d-none");
     $("#deleteBtn").removeClass("d-none");
     $("#discountPercent").removeClass("d-none");
+    $("#discountPercentHeader").removeClass("d-none");
     $("#saveBtn, #cancelBtn").addClass("d-none");
     $(".image-upload").addClass("d-none");
     $(".image").removeClass("d-none");

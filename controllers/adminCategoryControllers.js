@@ -17,6 +17,7 @@ async function listCategories(req, res) {
 
   res.render("adminCategory", {
     layout: "adminLayout",
+    headTitle: "BackOffice - Category",
     categories: categories,
     isList: true,
     title: "Categories",
@@ -39,6 +40,7 @@ async function viewCateforyDetails(req, res) {
   }
   res.render("adminCategoryDetail", {
     layout: "adminLayout",
+    headTitle: "BackOffice - Category Detail",
     isList: false,
     category: category,
     queryObj: req.query,
@@ -48,6 +50,7 @@ async function viewCateforyDetails(req, res) {
 async function getCreateCategoryPage(req, res) {
   res.render("adminCreateCategoryForm", {
     layout: "adminLayout",
+    headTitle: "BackOffice - Create Category Form",
     isList: false,
   });
 }

@@ -83,12 +83,17 @@ a.nav-link {
   padding-left: 7%;
   margin-bottom: 40px;
 }
-
-.sidebar-ul li:hover {
-  background-color: #881818;
-  color: white;
+.sidebar-ul li a {
+  color: #881818;
 }
-.sidebar-ul li:hover svg path {
+.sidebar-ul li:hover,
+.sidebar-ul li.active {
+  background-color: #881818;
+  color: white !important;
+}
+
+.sidebar-ul li:hover svg path,
+.sidebar-ul li.active svg path {
   stroke: white;
 }
 
@@ -151,12 +156,12 @@ a.nav-link {
   min-width: 100px;
 }
 /* Test */
-a.nav-link:link,
+/* a.nav-link:link,
 a.nav-link:visited,
 a.nav-link.show,
 a.nav-link:active {
   color: #881818 !important;
-}
+} */
 
 a.nav-link:hover {
   color: white !important;

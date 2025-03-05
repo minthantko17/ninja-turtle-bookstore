@@ -39,12 +39,14 @@ async function listBooks(req, res) {
 
   res.render("adminIndex", {
     layout: "adminLayout",
+    headTitle: "BackOffice - Books",
     books: finalBooks,
     categories: categories,
     isList: true,
     title: "Books",
     needFilter: true,
     createPath: "createBook",
+    categoryHeader: category ? category : null,
     successMessage: successMessage.length > 0 ? successMessage : null,
     errorMessage: errorMessage.length > 0 ? errorMessage : "",
     deleteMessage: deleteMessage.length > 0 ? deleteMessage : "",
@@ -74,6 +76,7 @@ async function viewBookDetails(req, res) {
 
   res.render("adminBookDetail", {
     layout: "adminLayout",
+    headTitle: "BackOffice - Book Detail",
     bookDetail: bookDetails,
     isList: false,
     showImage: true,
@@ -153,6 +156,7 @@ async function getCreateBookPage(req, res) {
   const categories = await markCategories([]);
   res.render("adminCreateBookForm", {
     layout: "adminLayout",
+    headTitle: "BackOffice - Create Book Form",
     isList: false,
     categories: categories,
   });
