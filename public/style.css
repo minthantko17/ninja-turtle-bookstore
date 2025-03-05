@@ -1011,3 +1011,53 @@ ul.pagination li .fa-ellipsis-h {
 }
 
 /* =============================================== */
+
+/* ------------ Profile ------------------------- */
+.profile-container {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.profile-container h1 {
+    margin: 20px 0;
+}
+
+.profile-container .profile-info {
+    width: 90%;
+    margin: 20px auto;
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.profile-info input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #000;
+    border-radius: 5px;
+}
+
+.profile-info .row {
+    margin: 10px 0;
+}
+
+.profile-info > .row {
+    margin: 20px 0;
+}
+
+.profile-info button {
+    height: 40px;
+    width: fit-content;
+    background-color: #881818;
+    color: white;
+    border-radius: 5px;
+    font-size: 20px;
+    align-items: center;
+}
+
+.profile-info button:hover {
+    background-color: white;
+    color: #881818;
+}
+
+/* ================================================ */

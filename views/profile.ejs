@@ -1,0 +1,65 @@
+<div class="container-fluid profile-container">
+    <h1>Profile</h1>
+
+    <form action="/profile/<%= uid %>" method="POST" class="profile-info">
+        <h2>Profile Information</h2>
+        <div class="row username">
+            <div class="col-12">
+                <label for="name">Username</label>
+                <input type="text" name="username" id="username" value="<%= userData.name %>" required>
+            </div>
+        </div>
+        <div class="row first-last-name">
+            <div class="col-12 col-lg-6">
+                <label for="first-name">First Name</label>
+                <input type="text" name="first_name" id="first-name" value="<%= userData.first_name %>">
+            </div>
+            <div class="col-12 col-lg-6">
+                <label for="last-name">Last Name</label>
+                <input type="text" name="last_name" id="last-name" value="<%= userData.last_name %>">
+            </div>
+        </div>
+        <div class="row contact">
+            <h3>Contact</h3>
+            <div class="col-12">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" value="<%= userData.email %>" required>
+            </div>
+            <div class="col-12">
+                <label for="phone">Phone</label>
+                <input type="text" name="phone" id="phone" value="<%= userData.phone %>">
+            </div>
+        </div>
+        <div class="row address">
+            <h3>Shipping Address</h3>
+            <div class="col-12">
+                <label for="address">Address</label>
+                <input type="text" name="address" id="address" value="<%= userData.address %>">
+            </div>
+            <div class="col-12 col-lg-6">
+                <label for="country">Country</label>
+                <input type="text" name="country" id="country" value="<%= userData.country %>">
+            </div>
+            <div class="col-12 col-lg-6">
+                <label for="province">State/Province</label>
+                <input type="text" name="province" id="province" value="<%= userData.province %>">
+            </div>
+            <div class="col-12 col-lg-6">
+                <label for="district">District</label>
+                <input type="text" name="district" id="district" value="<%= userData.district %>">
+            </div>
+            <div class="col-12 col-lg-6">
+                <label for="subdistrict">Subdistrict</label>
+                <input type="text" name="subdistrict" id="subdistrict" value="<%= userData.subdistrict %>">
+            </div>
+            <div class="col-12 col-lg-6">
+                <label for="postcode">Postcode</label>
+                <input type="text" name="postcode" id="postcode" value="<%= userData.postcode %>">
+            </div>
+        </div>
+
+        <div class="col-12">
+            <button type="submit" class="button2">Save</button>
+        </div>
+    </form>
+</div>
