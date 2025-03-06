@@ -4,6 +4,7 @@ const Staff = new staffModel();
 const givePath = (req, res, next) => {
   res.locals.currentPage = req.path;
   res.locals.isStaffLogin = false;
+  res.locals.isStaffAuthenticated = req.session?.isStaffAuthenticated || false;
   next();
 };
 

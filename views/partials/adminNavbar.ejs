@@ -12,7 +12,11 @@
         </form>
         <ul class="navbar-nav ms-auto d-flex flex-row d-lg-none">
             <li class="nav-item p-2">
-                <a class="nav-link" href="/login"><img src="/img/Profile.svg" alt="Profile"></a>
+                <% if (isStaffAuthenticated) { %>
+                    <a href="/adminLogout" class="nav-link" style="color: white !important;">Log Out</a>
+                    <% } %>
+
+
             </li>
 
         </ul>
@@ -26,8 +30,19 @@
         <div class="collapse navbar-collapse">
 
             <ul class="navbar-nav d-none d-lg-flex ms-auto">
-                <li class="nav-item p-2">
-                    <a class="nav-link" href="/login"><img src="/img/Profile.svg" alt="Profile"></a>
+                <li class="nav-item p-2 me-4">
+                    <div class="dropdown ">
+                        <button class="btn  border-0 " type="button" id="dropdownMenuButton" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <img src="/img/Profile.svg" alt="Profile">
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                            <li><a class="dropdown-item" href="/adminLogout">Log out</a>
+                            </li>
+
+                        </ul>
+                    </div>
+
                 </li>
                 <!-- <li class="nav-item"><a class="nav-link" href="#">Home</a></li> -->
                 <!-- <li class="nav-item"><a class="nav-link " href="#">About</a></li>

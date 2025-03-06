@@ -53,8 +53,18 @@ async function login(req, res) {
     return res.status(500).send("Internal Error");
   }
 }
+
+async function logout(req, res) {
+  req.session.destroy((err) => {
+    if (err) {
+      return res.status(500).send("Internal Error");
+    }
+    return res.redirect("/adminLogin");
+  });
+}
 module.exports = {
   getLoginPage,
   login,
   staffSession,
+  logout,
 };

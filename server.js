@@ -49,11 +49,12 @@ app.use((req, res, next) => {
   res.locals.addresses = require("./public/addresses.json");
   next();
 });
-app.use(pathMiddleware.givePath);
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(staffSession);
+
+app.use(pathMiddleware.givePath);
 
 // set the view engine to EJS
 app.set("view engine", "ejs");
@@ -156,6 +157,7 @@ app.post(
 );
 app.get("/adminLogin", adminAuthenController.getLoginPage);
 app.post("/adminLogin", adminAuthenController.login);
+app.get("/adminLogout", adminAuthenController.logout);
 /** ----------------------------------------------------------------- */
 //User Registration (POST)
 app.post("/registration", userController.registeUser);
