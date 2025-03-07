@@ -5,7 +5,8 @@
                 <%= title %>
             </h2>
         </div>
-        <div class="create-btn col-6 col-md-2 d-flex justify-content-md-end justify-content-start">
+        <div class="create-btn col-6 col-md-2 d-flex justify-content-md-end justify-content-start"
+            data-path="<%= createPath %>">
             <button class="custom-btn createBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
                     xmlns="http://www.w3.org/2000/svg">
                     <rect width="24" height="24" stroke="none" />
@@ -13,29 +14,32 @@
                 </svg><span>Create
                     New</span></button>
         </div>
-        <div class="filter-btn dropdown col-6 col-md-2 d-flex justify-content-start justify-content-md-end">
-            <button class="custom-btn  " type="button" id="dropdownMenuButton" data-bs-toggle="dropdown"
-                aria-expanded="false">
-                <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="24.5784" height="24.5784" transform="translate(0.710693 0.735352)" fill="none" />
-                    <path
-                        d="M15.048 13.0245V21.0944C15.089 21.4017 14.9866 21.7294 14.7511 21.9444C14.6563 22.0394 14.5438 22.1147 14.4199 22.1661C14.296 22.2175 14.1632 22.2439 14.0291 22.2439C13.8949 22.2439 13.7621 22.2175 13.6382 22.1661C13.5144 22.1147 13.4018 22.0394 13.3071 21.9444L11.2486 19.886C11.137 19.7768 11.0521 19.6432 11.0006 19.4958C10.9491 19.3483 10.9323 19.191 10.9516 19.036V13.0245H10.9209L5.0221 5.46666C4.8558 5.25317 4.78076 4.98252 4.81338 4.71387C4.846 4.44522 4.98363 4.20041 5.1962 4.03292C5.39078 3.88955 5.60584 3.80762 5.83114 3.80762H20.1685C20.3938 3.80762 20.6089 3.88955 20.8035 4.03292C21.0161 4.20041 21.1537 4.44522 21.1863 4.71387C21.2189 4.98252 21.1439 5.25317 20.9776 5.46666L15.0788 13.0245H15.048Z"
-                        fill="#881818" />
-                </svg>
-                <span>Filter</span></button>
-            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                <li><a class="dropdown-item" href="/backOffice">
-                        All products
-                    </a>
-                </li>
-                <% categories.forEach(element=> { %>
-                    <li><a class="dropdown-item" href="/backOffice/<%= element.name %>">
-                            <%= element.name %>
+        <% if (needFilter==true) { %>
+            <div class="filter-btn dropdown col-6 col-md-2 d-flex justify-content-start justify-content-md-end">
+                <button class="custom-btn  " type="button" id="dropdownMenuButton" data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="24.5784" height="24.5784" transform="translate(0.710693 0.735352)" fill="none" />
+                        <path
+                            d="M15.048 13.0245V21.0944C15.089 21.4017 14.9866 21.7294 14.7511 21.9444C14.6563 22.0394 14.5438 22.1147 14.4199 22.1661C14.296 22.2175 14.1632 22.2439 14.0291 22.2439C13.8949 22.2439 13.7621 22.2175 13.6382 22.1661C13.5144 22.1147 13.4018 22.0394 13.3071 21.9444L11.2486 19.886C11.137 19.7768 11.0521 19.6432 11.0006 19.4958C10.9491 19.3483 10.9323 19.191 10.9516 19.036V13.0245H10.9209L5.0221 5.46666C4.8558 5.25317 4.78076 4.98252 4.81338 4.71387C4.846 4.44522 4.98363 4.20041 5.1962 4.03292C5.39078 3.88955 5.60584 3.80762 5.83114 3.80762H20.1685C20.3938 3.80762 20.6089 3.88955 20.8035 4.03292C21.0161 4.20041 21.1537 4.44522 21.1863 4.71387C21.2189 4.98252 21.1439 5.25317 20.9776 5.46666L15.0788 13.0245H15.048Z"
+                            fill="#881818" />
+                    </svg>
+                    <span>Filter</span></button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                    <li><a class="dropdown-item" href="/backOffice">
+                            All products
                         </a>
                     </li>
+                    <% categories.forEach(element=> { %>
+                        <li><a class="dropdown-item" href="/backOffice/<%= element.name %>">
+                                <%= element.name %>
+                            </a>
+                        </li>
 
-                    <% }) %>
-            </ul>
-        </div>
+                        <% }) %>
+                </ul>
+            </div>
+
+            <% } %>
     </div>
 </div>
