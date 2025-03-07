@@ -102,5 +102,6 @@ app.post("/sendEmail", (req, res) =>
   contactController.sendEmail(req, res, transporter)
 );
 app.post("/cart", cartController.addToCart);
+app.post('/updateCart', cartController.updateCart);
 
 app.delete("/cart/:bookId/:bookType", cartController.deleteCartItem);

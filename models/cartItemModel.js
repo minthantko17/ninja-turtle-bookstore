@@ -38,6 +38,17 @@ class CartItemModel extends BaseModel {
     return result; 
   }
 
+  async updateCartItem(data){
+    const query='UPDATE cartItems SET quantity=? WHERE user_id=? AND book_id=? AND book_type=?;';
+    const result = await this.executeQuery(query, [
+      data.quantity,
+      data.user_id,
+      data.book_id,
+      data.book_type
+    ]);
+    return result;
+  }
+
 }
 
 module.exports = CartItemModel;

@@ -62,3 +62,20 @@ exports.deleteCartItem=async(req, res)=>{
     }
 
 }
+
+//update cart items according to quantity change -- for all cart items from cartlist
+exports.updateCart=async(req, res)=>{
+    try{
+        const userId=1;
+        const cartItem=new CartItemModel();
+        const cartItems=req.body.updatedCartItems;
+        for(let item of cartItems){
+            item.user_id=userId;
+            await cartItem.updateCartItem(item);
+        }
+        res.status(200).send("Cart updated successfully");      
+    }catch(err){
+        console.error(err);
+        res.status(500).send("Error updating cart");
+    }
+}

@@ -177,6 +177,35 @@ $(document).on('click', '.cart-book-delete-btn-container', function(event){
 })
 
 
+window.addEventListener('beforeunload', function (e){
+    // e.preventDefault();
+    if (this.window.location.pathname === "/cart") {
+        console.log("beforeunload event triggered");
+        updatedCartItems=[];
+        $('.cart-list-item').each(function(i){  //data- are inserted in delete button sepeartely
+            const bookId= $(this).data("bookid");
+            const bookType= $(this).data("booktype");
+            const quantity= parseInt($(`#quantity-${bookId}-${bookType}`).text());
+            updatedCartItems.push({
+                book_id: bookId,
+                book_type: bookType,
+                quantity: quantity
+            })
+        })
+        fetch('/updateCart', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({updatedCartItems: updatedCartItems})
+        }).then(response => {
+            console.log("Cart updated successfully");
+        }).catch(err => {
+            console.error(err);
+        });
+    }
+})
+
 
 // ============================================
 
