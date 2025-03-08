@@ -371,7 +371,7 @@ if ($(".map-container").length > 0)
 
 function alertPopup(type, message) {
     const alert = $(`<div class="alert alert-${type} fade show" role="alert">${message}</div>`);
-    $(".contact-us-container .alert-container").prepend(alert);
+    $(".alert-container").prepend(alert);
     setTimeout(() => {
         alert.alert("close");
     }, 3000);
@@ -441,12 +441,47 @@ $(document).ready(function() {
             $("#sign-up-pw").val("");
             $("#sign-up-re-pw").val("");
         }
-    })
-})
+    });
+});
 
 // ===============================================
 
 // --------------- Profile Page ---------------
+$(document).ready(function() {
+    $(".change-password-button").on("click", function(e) {
+        $("div.change-password").removeClass("d-none");
+        $(this).addClass("d-none");
+    });
+    $(".password-cancel-button").on("click", function(e) {
+        $("div.change-password").addClass("d-none");
+        $(".change-password-button").removeClass("d-none");
+    });
+    setTimeout(() => {
+        $("#profile-saved-alert").alert("close");
+    }, 3000);
+    $(".password-save-button").on("click", function(e) {
+        e.preventDefault();
+        const pw = $("#newpassword").val();
+        const repw = $("#confirmpassword").val();
+        const oldpw = $("#oldpassword").val();
 
+        fetch(`/changePassword/${window.location.pathname.split("/")[2]}`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ newpassword: pw, confirmpassword: repw, oldpassword: oldpw }),
+        }).then(response => response.json())
+        .then(response => {
+            if (response.password_success) {
+                alertPopup("success", "Password changed successfully");
+                $("div.change-password").addClass("d-none");
+                $(".change-password-button").removeClass("d-none");
+            } else {
+                alertPopup("danger", response.password_msg);
+            }
+        });
+    });
+});
 
 // ============================================

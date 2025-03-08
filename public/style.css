@@ -1018,11 +1018,11 @@ ul.pagination li .fa-ellipsis-h {
     margin: 0 auto;
 }
 
-.profile-container h1 {
+.profile-container h1, .profile-container h2 {
     margin: 20px 0;
 }
 
-.profile-container .profile-info {
+.profile-container .profile-info, .profile-container .change-password-form {
     width: 90%;
     margin: 20px auto;
     background-color: white;
@@ -1030,22 +1030,22 @@ ul.pagination li .fa-ellipsis-h {
     padding: 20px;
 }
 
-.profile-info input {
+.profile-info input, .change-password-form input {
     width: 100%;
     padding: 10px;
     border: 1px solid #000;
     border-radius: 5px;
 }
 
-.profile-info .row {
+.profile-info .row, .change-password-form .row {
     margin: 10px 0;
 }
 
-.profile-info > .row {
+.profile-info > .row, .change-password-form > .row {
     margin: 20px 0;
 }
 
-.profile-info button {
+.profile-info button, .change-password-form button {
     height: 40px;
     width: fit-content;
     background-color: #881818;
@@ -1053,9 +1053,10 @@ ul.pagination li .fa-ellipsis-h {
     border-radius: 5px;
     font-size: 20px;
     align-items: center;
+    margin: 30px;
 }
 
-.profile-info button:hover {
+.profile-info button:hover, .change-password-form button:hover {
     background-color: white;
     color: #881818;
 }

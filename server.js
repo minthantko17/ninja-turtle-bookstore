@@ -114,5 +114,6 @@ app.post("/sendEmail", (req, res) =>
 );
 app.post("/cart", cartController.addToCart);
 app.post("/profile/:id", profileController.updateProfile);
+app.post("/changePassword/:id", profileController.changePassword);
 
 app.delete("/cart/:bookId/:bookType", cartController.deleteCartItem);

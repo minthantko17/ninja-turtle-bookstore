@@ -3,63 +3,88 @@
 
     <form action="/profile/<%= uid %>" method="POST" class="profile-info">
         <h2>Profile Information</h2>
+        <% if (savedUserData) { %>
+            <div id="profile-saved-alert" class="alert alert-success fade show">Profile Saved Successfully</div>
+        <% } %>
         <div class="row username">
             <div class="col-12">
                 <label for="name">Username</label>
-                <input type="text" name="username" id="username" value="<%= userData.name %>" required>
+                <input type="text" name="username" id="username" class="form-control" value="<%= userData.name %>" required>
             </div>
         </div>
         <div class="row first-last-name">
             <div class="col-12 col-lg-6">
                 <label for="first-name">First Name</label>
-                <input type="text" name="first_name" id="first-name" value="<%= userData.first_name %>">
+                <input type="text" name="first_name" id="first-name" class="form-control" value="<%= userData.first_name %>">
             </div>
             <div class="col-12 col-lg-6">
                 <label for="last-name">Last Name</label>
-                <input type="text" name="last_name" id="last-name" value="<%= userData.last_name %>">
+                <input type="text" name="last_name" id="last-name" class="form-control" value="<%= userData.last_name %>">
             </div>
         </div>
         <div class="row contact">
             <h3>Contact</h3>
             <div class="col-12">
                 <label for="email">Email</label>
-                <input type="email" name="email" id="email" value="<%= userData.email %>" required>
+                <input type="email" name="email" id="email" class="form-control" value="<%= userData.email %>" required>
             </div>
             <div class="col-12">
                 <label for="phone">Phone</label>
-                <input type="text" name="phone" id="phone" value="<%= userData.phone %>">
+                <input type="text" name="phone" id="phone" class="form-control" value="<%= userData.phone %>">
             </div>
         </div>
         <div class="row address">
             <h3>Shipping Address</h3>
             <div class="col-12">
                 <label for="address">Address</label>
-                <input type="text" name="address" id="address" value="<%= userData.address %>">
+                <input type="text" name="address" id="address" class="form-control" value="<%= userData.address %>">
             </div>
             <div class="col-12 col-lg-6">
                 <label for="country">Country</label>
-                <input type="text" name="country" id="country" value="<%= userData.country %>">
+                <input type="text" name="country" id="country" class="form-control" value="<%= userData.country %>">
             </div>
             <div class="col-12 col-lg-6">
                 <label for="province">State/Province</label>
-                <input type="text" name="province" id="province" value="<%= userData.province %>">
+                <input type="text" name="province" id="province" class="form-control" value="<%= userData.province %>">
             </div>
             <div class="col-12 col-lg-6">
                 <label for="district">District</label>
-                <input type="text" name="district" id="district" value="<%= userData.district %>">
+                <input type="text" name="district" id="district" class="form-control" value="<%= userData.district %>">
             </div>
             <div class="col-12 col-lg-6">
                 <label for="subdistrict">Subdistrict</label>
-                <input type="text" name="subdistrict" id="subdistrict" value="<%= userData.subdistrict %>">
+                <input type="text" name="subdistrict" id="subdistrict" class="form-control" value="<%= userData.subdistrict %>">
             </div>
             <div class="col-12 col-lg-6">
                 <label for="postcode">Postcode</label>
-                <input type="text" name="postcode" id="postcode" value="<%= userData.postcode %>">
+                <input type="text" name="postcode" id="postcode" class="form-control" value="<%= userData.postcode %>">
             </div>
         </div>
 
         <div class="col-12">
-            <button type="submit" class="button2">Save</button>
+            <button type="submit" class="button2 save-profile-info">Save</button>
+        </div>
+    </form>
+
+        <hr class="line">
+    <form action="/changePassword/<%= uid %>" method="POST" class="change-password-form">
+        <h2>Change Password</h2>
+        <div class="alert-container"></div>
+        <button type="button" class="button2 change-password-button">Change Password</button>
+        <div class="row change-password d-none">
+            <label for="newpassword">New Password</label>
+            <input type="password" name="newpassword" id="newpassword" class="form-control" required>
+
+            <label for="confirmpassword">Confirm Password</label>
+            <input type="password" name="confirmpassword" id="confirmpassword" class="form-control" required>
+
+            <label for="oldpassword">Old Password</label>
+            <input type="password" name="oldpassword" id="oldpassword" class="form-control" required>
+
+            <div>
+                <button type="button" class="button2 password-cancel-button">Cancel</button>
+                <button type="submit" class="button2 password-save-button">Save</button>
+            </div>
         </div>
     </form>
 </div>
