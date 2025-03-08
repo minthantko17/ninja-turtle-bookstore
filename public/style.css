@@ -183,6 +183,32 @@ h3{
     
 }
 
+.recommended-books-section,
+.new-releases-section,
+.best-seller-section{
+    display: block;
+    margin: auto;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    overflow-x: auto;
+}
+
+.recommended-books-list,
+.new-releases-list,
+.best-seller-books-list{
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 10px;
+    padding: 10px;
+    overflow-x: auto;
+}
+
+.book-item{
+    min-width: 200px;
+}
+
 /* welcome section */
 .welcome-section{
     display: block;

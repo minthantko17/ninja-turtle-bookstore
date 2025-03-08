@@ -29,7 +29,9 @@
     <section class="recommended-books-section color-primary">
         <h2 class="recommended-books-text">RECOMMENDED BOOKS</h2>
         <div class="recommended-books-list">
-            
+        <% recommendedBooks.forEach((book)=>{ %>
+            <%- include('partials/bookCard', {book: book}) %>
+        <% }) %>
         </div>
     </section>
 
@@ -75,7 +77,9 @@
     <section class="new-releases-section color-primary">
         <h2 class="new-releases-text">New Releases</h2>
         <div class="new-releases-list">
-            <!-- need to edit here -->
+        <% newReleases.forEach((book)=>{ %>
+            <%- include('partials/bookCard', {book: book}) %>
+        <% }) %>
         </div>
     </section>
 
@@ -84,7 +88,9 @@
     <section class="best-seller-section color-primary">
         <h2 class="best-seller-text">Best Sellers</h2>
         <div class="best-seller-books-list">
-            <!-- need to edit here -->
+        <% bestSellers.forEach((book)=>{ %>
+            <%- include('partials/bookCard', {book: book}) %>
+        <% }) %>
         </div>
     </section>
 
