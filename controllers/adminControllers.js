@@ -15,6 +15,15 @@ async function listBooks(req, res) {
   const successMessage = req.query.success || "";
   const errorMessage = req.query.error || "";
   const deleteMessage = req.query.delete || "";
+  /** Pagination */
+  const page = req.query.page || 1;
+  const limit = 15;
+  const offset = (page - 1) * limit;
+
+  /** Total pages */
+  let totalBooks = 0;
+  let totalPages = 0;
+
   let books = [];
   let finalBooks = [];
   let categories = [];
@@ -32,6 +41,9 @@ async function listBooks(req, res) {
 
     //add multiple categories (if any)
     finalBooks = await addCategoriesToAllBooks(books);
+    totalBooks = finalBooks.length;
+    totalPages = Math.ceil(totalBooks / limit);
+    finalBooks = finalBooks.slice(offset, offset + limit);
   } catch (err) {
     console.log(err);
     return res.status(500).send("Internal Error.");
@@ -51,6 +63,9 @@ async function listBooks(req, res) {
     errorMessage: errorMessage.length > 0 ? errorMessage : "",
     deleteMessage: deleteMessage.length > 0 ? deleteMessage : "",
     searchTitle: searchTerm ? "Search results" : null,
+    originalUrl: req.originalUrl,
+    currentPageNo: page,
+    totalPages: totalPages,
   });
 }
 
