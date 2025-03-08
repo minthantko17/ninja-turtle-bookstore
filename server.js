@@ -15,6 +15,7 @@ const User = new userModel();
 const userController = require("./controllers/userController");
 const adminCategoryController = require("./controllers/adminCategoryControllers");
 const profileController = require("./controllers/profileController");
+const db = require("./models/dbConn").dbconnect;
 
 const app = express();
 const PORT = 3000;
@@ -94,7 +95,7 @@ passport.use(
       const email = emails[0].value;
 
       // Check if user exists
-      User.executeQuery(
+      db.query(
         "SELECT * FROM users WHERE google_id = ?",
         [id],
         (err, results) => {
@@ -103,7 +104,7 @@ passport.use(
             return done(null, results[0]);
           } else {
             // Insert new user
-            User.executeQuery(
+            db.query(
               "INSERT INTO users (google_id, name, email, password) VALUES (?, ?, ?, 'null')",
               [id, displayName, email],
               (err, result) => {
@@ -124,7 +125,7 @@ passport.serializeUser((user, done) => {
 });
 
 passport.deserializeUser((id, done) => {
-  User.executeQuery("SELECT * FROM users WHERE id = ?", [id], (err, results) => {
+  db.query("SELECT * FROM users WHERE id = ?", [id], (err, results) => {
     if (err) return done(err);
     done(null, results[0]);
   });

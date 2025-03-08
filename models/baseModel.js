@@ -7,9 +7,15 @@ class BaseModel {
     this.tableName = tableName;
   }
 
-  executeQuery(query, params, callback) {
+  executeQuery(query, params) {
     return new Promise((resolve, reject) => {
-      pool.query(query, params, callback);
+      pool.query(query, params, (error, results) => {
+        if (error) {
+          reject(error);
+        } else {
+          resolve(results);
+        }
+      });
     });
   }
 
