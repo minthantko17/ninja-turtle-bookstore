@@ -111,6 +111,7 @@ app.get("/createCategory", adminCategoryController.getCreateCategoryPage);
 app.post("/createCategory", adminCategoryController.createCategory);
 app.get("/deleteCategory/:id", adminCategoryController.deleteCategory);
 app.post("/updateCategory/:id", adminCategoryController.updateCategory);
+app.post("/adminBookBulkDelete", adminController.bulkDelete);
 /** ----------------------------------------------------------------- */
 //User Registration (POST)
 app.post("/registration", userController.registeUser);
@@ -121,6 +122,6 @@ app.post("/sendEmail", (req, res) =>
 app.post("/cart", cartController.addToCart);
 app.post("/profile/:id", profileController.updateProfile);
 app.post("/changePassword/:id", profileController.changePassword);
-app.post('/updateCart', cartController.updateCart);
+app.post("/updateCart", cartController.updateCart);
 
 app.delete("/cart/:bookId/:bookType", cartController.deleteCartItem);

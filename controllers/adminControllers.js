@@ -253,6 +253,28 @@ async function deleteBook(req, res) {
   res.redirect(`/backOffice?delete=${deleteMessage}`);
 }
 
+async function bulkDelete(req, res) {
+  const bookIds = req.body.bookIds;
+  let deleteMessage = "";
+  let errorMessage = "";
+  if (bookIds && bookIds.length > 0) {
+    try {
+      const result = await Book.bulkDelete(bookIds, "book_");
+      console.log(result);
+      deleteMessage = `Successfully deleted bookIds:${bookIds}.`;
+    } catch (err) {
+      console.log(err);
+      errorMessage = "Error in deleting books.";
+    }
+  } else {
+    errorMessage = "No books selected to delete.";
+  }
+  console.log("Bulk delete ids:", bookIds);
+  return res.redirect(
+    `/backOffice?delete=${deleteMessage}&error=${errorMessage}`
+  );
+}
+
 module.exports = {
   listBooks,
   viewBookDetails,
@@ -260,6 +282,7 @@ module.exports = {
   deleteBook,
   getCreateBookPage,
   createBook,
+  bulkDelete,
 };
 
 //Helper functions
