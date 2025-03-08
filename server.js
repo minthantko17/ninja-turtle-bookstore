@@ -63,8 +63,10 @@ passport.use(
       clientID: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
       callbackURL: process.env.CALLBACK_URL,
+      
     },
     (accessToken, refreshToken, profile, done) => {
+      console.log("Google Profile received", profile);
       const { id, displayName, emails} = profile;
       const email = emails[0].value;
 
@@ -78,8 +80,8 @@ passport.use(
             return done(null, results[0]);
           } else {
             // Insert new user
-            db.query(
-              "INSERT INTO users (google_id, name, email) VALUES (?, ?, ?)",
+            User.executeQuery(
+              "INSERT INTO users (google_id, name, email, password) VALUES (?, ?, ?, 'null')",
               [id, displayName, email],
               (err, result) => {
                 if (err) return done(err);
@@ -99,19 +101,21 @@ passport.serializeUser((user, done) => {
 });
 
 passport.deserializeUser((id, done) => {
-  db.query("SELECT * FROM users WHERE id = ?", [id], (err, results) => {
+  User.executeQuery("SELECT * FROM users WHERE id = ?", [id], (err, results) => {
     if (err) return done(err);
     done(null, results[0]);
   });
 });
 
 // Google Auth Routes
-app.get("/auth/google", passport.authenticate("google", { scope: ["profile", "email"] }));
+app.get("/auth/google",
+  passport.authenticate("google", { scope: ["profile", "email"] }));
 
 app.get(
   "/auth/google/callback",
   passport.authenticate("google", { failureRedirect: "/login" }),
   (req, res) => {
+    console.log("Authentication complete");
     res.redirect("/products");
   }
 );
