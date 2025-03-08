@@ -94,4 +94,40 @@
 
                                                         <hr>
                                                         <% }) %>
+
+                                                            <div class="pagination">
+                                                                <% if (currentPageNo> 1) { %>
+                                                                    <a href="<%= 
+            originalUrl.includes('page=') 
+                ? originalUrl.replace(/([?&])page=\d+/, '$1page=' + (currentPageNo - 1))
+                : originalUrl + (originalUrl.includes('?') ? '&' : '?') + 'page=' + (currentPageNo - 1)
+        %>">Previous</a>
+                                                                    <% } %>
+
+                                                                        <% for (let i=1; i <=totalPages; i++) { %>
+                                                                            <% if (i==currentPageNo) { %>
+                                                                                <span class="active">
+                                                                                    <%= i %>
+                                                                                </span>
+                                                                                <% } else { %>
+                                                                                    <a href="<%= 
+                originalUrl.includes('page=') 
+                    ? originalUrl.replace(/([?&])page=\d+/, '$1page=' + i)
+                    : originalUrl + (originalUrl.includes('?') ? '&' : '?') + 'page=' + i
+            %>">
+                                                                                        <%= i %>
+                                                                                    </a>
+                                                                                    <% } %>
+                                                                                        <% } %>
+
+                                                                                            <% if (currentPageNo <
+                                                                                                totalPages) { %>
+                                                                                                <a href="<%= 
+            originalUrl.includes('page=') 
+                ? originalUrl.replace(/([?&])page=\d+/, '$1page=' + (parseInt(currentPageNo) + 1))
+                : originalUrl + (originalUrl.includes('?') ? '&' : '?') + 'page=' + (parseInt(currentPageNo) + 1)
+        %>">Next</a>
+                                                                                                <% } %>
+                                                            </div>
+
                                         </div>

@@ -205,6 +205,36 @@ a.nav-link:hover {
   padding-left: 0;
   padding-right: 0;
 }
+.pagination {
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  padding-bottom: 20px;
+}
+
+.pagination a,
+.pagination span {
+  display: inline-block;
+  padding: 8px 12px;
+  margin: 0 4px;
+  text-decoration: none;
+  color: #881818;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+.pagination a:hover {
+  background-color: #881818;
+  color: white;
+}
+
+.pagination .active {
+  background-color: #881818;
+  color: white;
+  font-weight: bold;
+}
 
 /* BookDetailPage */
 .book-detail-btn,

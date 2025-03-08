@@ -68,6 +68,7 @@ $(document).ready(function () {
     $(".image").removeClass("d-none");
     $(".view-category").removeClass("d-none");
     $(".update-category").addClass("d-none");
+    window.location.reload();
   });
 
   // Handle Book of the Week Checkbox
@@ -106,6 +107,7 @@ $(document).ready(function () {
     $("#backCategoryBtn").removeClass("d-none");
     $("#deleteCategoryBtn").removeClass("d-none");
     $("#saveCategoryBtn, #cancelCategoryBtn").addClass("d-none");
+    window.location.reload();
   });
 
   $("#deleteCategoryBtn").click((e) => {
