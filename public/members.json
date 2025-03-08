@@ -1,0 +1,30 @@
+[
+    {
+        "name": "Min Thant Ko",
+        "id": "662115510",
+        "mail": "minthantko_m@cmu.ac.th",
+        "img": "../img/MT.jpg",
+        "mailto": "mailto:minthantko_m@cmu.ac.th"
+    },
+    {
+        "name": "Phone Myat Ko Ko",
+        "id": "662115512",
+        "mail": "phonemyatkoko@cmu.ac.th",
+        "img": "../img/PM.jpg",
+        "mailto": "mailto:phonemyatkoko@cmu.ac.th"
+    },
+    {
+        "name": "Saw Rory Yin",
+        "id": "662115515",
+        "mail": "sawrory_yin@cmu.ac.th",
+        "img": "../img/RY.JPG",
+        "mailto": "mailto:sawrory_yin@cmu.ac.th"
+    },
+    {
+        "name": "Wai Yan Moe Lwin",
+        "id": "662115516",
+        "mail": "waiyanmoelwin_w@cmu.ac.th",
+        "img": "../img/WY.JPG",
+        "mailto": "mailto:waiyanmoelwin_w@cmu.ac.thh"
+    }
+]

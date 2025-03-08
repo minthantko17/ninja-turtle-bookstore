@@ -44,6 +44,7 @@ const transporter = nodemailer.createTransport({
 
 app.use((req, res, next) => {
   res.locals.addresses = require("./public/addresses.json");
+  res.locals.members = require("./public/members.json");
   next();
 });
 app.use(pathMiddleware.givePath);
@@ -76,6 +77,10 @@ app.get("/login", (req, res) => {
 
 app.get("/signup", (req, res) => {
   res.render("signup", { title: "Sign Up" });
+});
+
+app.get("/aboutUs", (req, res) => {
+  res.render("aboutUs", { title: "About Us" });
 });
 
 app.get("/products/:category?", productsController.getProducts);
@@ -115,5 +120,6 @@ app.post("/sendEmail", (req, res) =>
 app.post("/cart", cartController.addToCart);
 app.post("/profile/:id", profileController.updateProfile);
 app.post("/changePassword/:id", profileController.changePassword);
+app.post('/updateCart', cartController.updateCart);
 
 app.delete("/cart/:bookId/:bookType", cartController.deleteCartItem);
