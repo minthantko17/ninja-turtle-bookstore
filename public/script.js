@@ -3,6 +3,7 @@ $(document).ready(function() {
     if($('.home-container').length>0){
         console.log("home page loaded");
 
+        // Book of the week functions
         $(".book-of-the-week-add-to-cart").on("click", function(event) {
             const bookOfTheWeekBookId= $(this).data("bookid");
             addToCart(bookOfTheWeekBookId, "soft_new", 1);
@@ -18,6 +19,32 @@ $(document).ready(function() {
                 description.css('height','210px');
                 bookOfTheWeekReadMoreBtn.text('Read More');
             }
+        });
+
+        // redirect to respective category page
+        $('#home-category-familyAndChildren').on("click",function(){
+            window.location.href=`./products/family&children`;
+        });
+        $('#home-category-education').on("click",function(){
+            window.location.href=`./products/education`;
+        }); 
+        $('#home-category-romance').on("click",function(){
+            window.location.href=`./products/romance`;
+        });
+        $('#home-category-mystery').on("click",function(){
+            window.location.href=`./products/mystery`;
+        });
+        $('#home-category-horror').on("click",function(){
+            window.location.href=`./products/horror`;
+        });
+        $('#home-category-history').on("click",function(){
+            window.location.href=`./products/history`;
+        });
+        $('#home-category-health').on("click",function(){
+            window.location.href=`./products/health`;
+        });
+        $('#home-category-comedy').on("click",function(){
+            window.location.href=`./products/comedy`;
         });
 
     }
