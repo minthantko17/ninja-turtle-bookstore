@@ -37,7 +37,7 @@ class BaseModel {
     const placeholders = values.map(() => "?").join(", "); // Generate ?, ?, ? based on number of values
 
     const query = `INSERT INTO ${this.tableName} (${keys}) VALUES (${placeholders})`;
-    console.log(query);
+    // console.log(query);
     const result = await this.executeQuery(query, values);
 
     return result.insertId; // Returns the inserted row ID
@@ -53,7 +53,6 @@ class BaseModel {
 
     placeholder = placeholder.slice(0, placeholder.length - 1);
     const query = `UPDATE ${this.tableName} SET ${placeholder} WHERE  ${idPreFix}id= ?`;
-    console.log(query);
     const result = await this.executeQuery(query, [...values, id]);
     return result.affectedRows;
   }
@@ -62,6 +61,52 @@ class BaseModel {
     const query = `DELETE FROM ${this.tableName} WHERE ${idPreFix}id = ?`;
     const result = await this.executeQuery(query, [id]);
     return result.affectedRows;
+  }
+
+  async insertMultipleRows(data) {
+    const tableName = this.tableName;
+    // Validate inputs
+    if (!tableName || typeof tableName !== "string") {
+      throw new Error("Table name must be a non-empty string");
+    }
+    if (!Array.isArray(data) || data.length === 0) {
+      throw new Error("Data must be a non-empty array of objects");
+    }
+
+    // Get column names from the first object in the data array
+    const columns = Object.keys(data[0]);
+    if (columns.length === 0) {
+      throw new Error("Data objects must have at least one key");
+    }
+
+    // Prepare the query
+    // Example: INSERT INTO table (col1, col2) VALUES ($1, $2), ($3, $4), ...
+    const columnString = columns.join(", "); // e.g., "col1, col2"
+    const placeholders = [];
+    const values = [];
+
+    // Generate placeholders for each row
+    data.forEach((row, rowIndex) => {
+      const startIndex = rowIndex * columns.length + 1; // $1, $2, ... for each row
+      const rowPlaceholders = columns.map(() => "?"); // e.g., $1, $2
+      placeholders.push(`(${rowPlaceholders.join(", ")})`); // e.g., ($1, $2)
+
+      // Add values for this row
+      columns.forEach((column) => {
+        values.push(row[column]);
+      });
+    });
+
+    const placeholderString = placeholders.join(", "); // e.g., "($1, $2), ($3, $4)"
+    const query = `INSERT INTO ${tableName} (${columnString}) VALUES ${placeholderString}`;
+
+    try {
+      await this.executeQuery(query, values);
+      // console.log(`${data.length} rows inserted into ${tableName}`);
+    } catch (err) {
+      console.error("Error inserting rows:", err);
+      throw err; // Re-throw the error for the caller to handle
+    }
   }
 }
 

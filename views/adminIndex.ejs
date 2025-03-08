@@ -1,3 +1,133 @@
-<h3>
-    This is admin index page
-</h3>
+<% if (successMessage) { %>
+    <div class="alert alert-success create-book-alert" role="alert">
+        <%= successMessage %>
+    </div>
+    <% } %>
+
+        <% if (errorMessage) { %>
+            <div class="alert alert-danger create-book-alert" role="alert">
+                <%= errorMessage %>
+            </div>
+
+            <% } %>
+
+                <% if (deleteMessage) { %>
+                    <div class="alert alert-success create-book-alert" role="alert">
+                        <%= deleteMessage %>
+                    </div>
+                    <% } %>
+                        <% if (searchTitle) { %>
+                            <h2>
+                                <%= searchTitle %>
+                            </h2>
+                            <% } %>
+                                <% if (categoryHeader) { %>
+                                    <h2>
+                                        <%= categoryHeader %>
+                                    </h2>
+                                    <% } %>
+
+                                        <div class="container-fluid booklist-container">
+                                            <div class="booklist-header row">
+                                                <div class="select-all col-3 col-md-1">
+                                                    <input type="checkbox" name="" id="">
+                                                </div>
+                                                <div class="id-header col-2 d-md-block d-none">
+                                                    ID
+                                                </div>
+                                                <div class="name-header col-6 col-md-4">
+                                                    Name
+                                                </div>
+                                                <div class="category-header col-2 d-md-block d-none">
+                                                    Category
+                                                </div>
+                                                <div class="options col-3 text-center">
+
+
+                                                </div>
+                                            </div>
+                                            <hr class="opacity-0 mt-0">
+                                            <% if (books.length==0) { %>
+                                                <h2>Books not found</h2>
+                                                <% } %>
+                                                    <% books.forEach(book=> { %>
+
+                                                        <div class="booklist-body row d-flex align-content-center"
+                                                            id="<%= book.book_id %>">
+                                                            <div class="select-book col-3 col-md-1">
+                                                                <input type="checkbox" name="" id="">
+                                                            </div>
+                                                            <div class="book-id col-2 d-md-block d-none">
+                                                                <%= book.book_id %>
+                                                            </div>
+                                                            <div class="book-title col-6 col-md-4">
+                                                                <%= book.title %>
+                                                            </div>
+                                                            <div class="book-category col-3 d-md-block d-none">
+                                                                <% book.categories.forEach(element=> { %>
+                                                                    <li>
+                                                                        <%= element %>
+                                                                    </li>
+                                                                    <% }) %>
+                                                            </div>
+                                                            <div class="options col-2 text-center">
+                                                                <div class="dropdown see-more-dropdown">
+                                                                    <button class="btn btn-light border-0 three-dot-btn"
+                                                                        type="button" id="dropdownMenuButton"
+                                                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                                                        &#x22EF; <!-- Horizontal Ellipsis -->
+                                                                    </button>
+                                                                    <ul class="dropdown-menu"
+                                                                        aria-labelledby="dropdownMenuButton">
+                                                                        <li><a class="dropdown-item"
+                                                                                href="/BookDetail/<%= book.book_id %>">View</a>
+                                                                        </li>
+                                                                        <li><a class="dropdown-item dropDeleteBtn"
+                                                                                id="<%= book.book_id %>"
+                                                                                onclick="return confirm('Are you sure you want to delete this?');"
+                                                                                href="/deleteBook/<%= book.book_id %>">Delete</a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <hr>
+                                                        <% }) %>
+
+                                                            <div class="pagination">
+                                                                <% if (currentPageNo> 1) { %>
+                                                                    <a href="<%= 
+            originalUrl.includes('page=') 
+                ? originalUrl.replace(/([?&])page=\d+/, '$1page=' + (currentPageNo - 1))
+                : originalUrl + (originalUrl.includes('?') ? '&' : '?') + 'page=' + (currentPageNo - 1)
+        %>">Previous</a>
+                                                                    <% } %>
+
+                                                                        <% for (let i=1; i <=totalPages; i++) { %>
+                                                                            <% if (i==currentPageNo) { %>
+                                                                                <span class="active">
+                                                                                    <%= i %>
+                                                                                </span>
+                                                                                <% } else { %>
+                                                                                    <a href="<%= 
+                originalUrl.includes('page=') 
+                    ? originalUrl.replace(/([?&])page=\d+/, '$1page=' + i)
+                    : originalUrl + (originalUrl.includes('?') ? '&' : '?') + 'page=' + i
+            %>">
+                                                                                        <%= i %>
+                                                                                    </a>
+                                                                                    <% } %>
+                                                                                        <% } %>
+
+                                                                                            <% if (currentPageNo <
+                                                                                                totalPages) { %>
+                                                                                                <a href="<%= 
+            originalUrl.includes('page=') 
+                ? originalUrl.replace(/([?&])page=\d+/, '$1page=' + (parseInt(currentPageNo) + 1))
+                : originalUrl + (originalUrl.includes('?') ? '&' : '?') + 'page=' + (parseInt(currentPageNo) + 1)
+        %>">Next</a>
+                                                                                                <% } %>
+                                                            </div>
+
+                                        </div>

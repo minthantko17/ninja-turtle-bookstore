@@ -1,0 +1,24 @@
+<div class="container mt-5 category-detail-container">
+    <h3>Add New Category</h3>
+    <form id="categoryForm" action="/createCategory" method="post">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="mb-3">
+                    <label class="form-label">Category Name</label>
+                    <input type="text" class="form-control" id="categoryName" name="category_name" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" id="categoryDescription" rows="3" name="description"
+                        required></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <a href="/adminCategory" id="backCategoryBtn" class="btn category-detail-btn">Back</a>
+        <button type="submit" class="btn category-detail-btn " id="saveCategoryBtn">Create</button>
+
+
+    </form>
+</div>

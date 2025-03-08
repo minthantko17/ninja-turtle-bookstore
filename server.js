@@ -1,9 +1,9 @@
-const express = require('express');
-const bodyParser = require('body-parser');
-const ejs = require('ejs');
-const layout = require('express-ejs-layouts');
-const productDetailsController = require('./controllers/productDetailsController');
-const cartController = require('./controllers/cartController');
+const express = require("express");
+const bodyParser = require("body-parser");
+const ejs = require("ejs");
+const layout = require("express-ejs-layouts");
+const productDetailsController = require("./controllers/productDetailsController");
+const cartController = require("./controllers/cartController");
 const contactController = require("./controllers/contactController");
 const session = require("express-session");
 const mysqlStore = require("express-mysql-session")(session);
@@ -13,6 +13,8 @@ require("dotenv").config();
 const userModel = require("./models/userModel");
 const User = new userModel();
 const userController = require("./controllers/userController");
+const adminCategoryController = require("./controllers/adminCategoryControllers");
+const profileController = require("./controllers/profileController");
 
 const app = express();
 const PORT = 3000;
@@ -20,6 +22,25 @@ const productsController = require("./controllers/productsController");
 const options = require('./models/dbConn').dbconfig;
 const sessionStore = new mysqlStore(options);
 const authen = require('./controllers/authen');
+const adminController = require("./controllers/adminControllers");
+const path = require("path");
+const multer = require("multer");
+const pathMiddleware = require("./middleware/adminMiddleware");
+
+//For uploading images
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, "public/img/");
+  },
+  filename: (req, file, cb) => {
+    const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
+    const ext = path.extname(file.originalname);
+    const name = path.basename(file.originalname, ext);
+    cb(null, `${name}-${uniqueSuffix}${ext}`);
+  },
+});
+const upload = multer({ storage: storage });
+//---------------------------------------
 require("dotenv").config();
 const nodemailer = require("nodemailer");
 
@@ -33,8 +54,10 @@ const transporter = nodemailer.createTransport({
 
 app.use((req, res, next) => {
   res.locals.addresses = require("./public/addresses.json");
+  res.locals.members = require("./public/members.json");
   next();
 });
+app.use(pathMiddleware.givePath);
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json());
@@ -132,33 +155,33 @@ app.listen(PORT, () => {
 });
 
 app.get("/", (req, res) => {
-  res.send("Hello World");
+  res.render("index", { title: "Home" });
+  //res.send("Hello World");
 });
 
 app.get("/", (req, res) => {
   res.render("products", { title: "Home" });
 });
-
 app.get("/login", (req, res) => {
   const message = req.query.msg;
   res.render("login", { title: "Login", message: message});
 })
 
 app.get("/signup", (req, res) => {
-  res.render("signup", { title: "Sign Up"})
-})
+  res.render("signup", { title: "Sign Up" });
+});
 
-app.get("/backOffice", (req, res) => {
-  res.render("adminIndex", {
-    layout: "adminLayout",
-  });
+app.get("/aboutUs", (req, res) => {
+  res.render("aboutUs", { title: "About Us" });
 });
 
 app.get("/products/:category?", productsController.getProducts);
-app.get('/productDetails/:id', productDetailsController.getBookDetails);
-app.get('/cart', cartController.getCartItems );
+app.get("/productDetails/:id", productDetailsController.getBookDetails);
+app.get("/cart", cartController.getCartItems);
 app.get("/contact", contactController.renderContact);
 app.get("/map/:id", contactController.renderMap);
+app.post("/search", productsController.searchProducts);
+app.get("/profile/:id", profileController.render);
 
 app.post("/login", async (req, res) => {
   try {
@@ -171,10 +194,36 @@ app.post("/login", async (req, res) => {
   }
 });
 
+/**------------------------------ admin routes--------------------------------------- */
+
+app.get("/backOffice/:category?", adminController.listBooks);
+
+app.get("/BookDetail/:id", adminController.viewBookDetails);
+
+app.post(
+  "/updateBookDetail/:id",
+  upload.single("image_url"),
+  adminController.updateBookDetail
+);
+app.get("/createBook", adminController.getCreateBookPage);
+app.post("/createBook", upload.single("image_url"), adminController.createBook);
+app.get("/deleteBook/:id", adminController.deleteBook);
+app.get("/adminCategory", adminCategoryController.listCategories);
+app.get("/categoryDetail/:id", adminCategoryController.viewCateforyDetails);
+app.get("/createCategory", adminCategoryController.getCreateCategoryPage);
+app.post("/createCategory", adminCategoryController.createCategory);
+app.get("/deleteCategory/:id", adminCategoryController.deleteCategory);
+app.post("/updateCategory/:id", adminCategoryController.updateCategory);
+/** ----------------------------------------------------------------- */
 //User Registration (POST)
 app.post("/registration", userController.registeUser);
 //Send Email (POST)
-app.post("/sendEmail", (req, res) => contactController.sendEmail(req, res, transporter));
-app.post('/cart', cartController.addToCart);
+app.post("/sendEmail", (req, res) =>
+  contactController.sendEmail(req, res, transporter)
+);
+app.post("/cart", cartController.addToCart);
+app.post("/profile/:id", profileController.updateProfile);
+app.post("/changePassword/:id", profileController.changePassword);
+app.post('/updateCart', cartController.updateCart);
 
-app.delete('/cart/:bookId/:bookType', cartController.deleteCartItem);
+app.delete("/cart/:bookId/:bookType", cartController.deleteCartItem);

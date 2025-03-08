@@ -1,0 +1,216 @@
+<% if (updateSuccess) { %>
+    <div class="alert alert-success">
+        <%= updateSuccess %>
+    </div>
+    <% } else if (updateError) { %>
+        <div class="alert alert-danger">
+            <%= updateError %>
+        </div>
+        <% } %>
+
+
+            <div class="container mt-5">
+                <h3>Book Detail</h3>
+                <form id="bookForm" action="/updateBookDetail/<%= bookDetail.book_id %>" method="post"
+                    enctype="multipart/form-data">
+                    <div class="row">
+                        <!-- Left Column (Main Info) -->
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Book Title</label>
+                                <input type="text" class="form-control" id="title" name="title"
+                                    value="<%= bookDetail.title %>" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Author</label>
+                                <input type="text" class="form-control" id="author" name="author"
+                                    value="<%= bookDetail.author %>" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Stock</label>
+                                <input type="number" class="form-control" id="stock" name="stock"
+                                    value="<%= bookDetail.stock %>" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">ISBN</label>
+                                <input type="text" class="form-control" id="isbn" name="isbn"
+                                    value="<%= bookDetail.isbn %>" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Dimension</label>
+                                <input type="text" class="form-control" id="dimension" name="dimension"
+                                    value="<%= bookDetail.dimension %>" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Language</label>
+                                <input type="text" class="form-control" id="language" name="language"
+                                    value="<%= bookDetail.languages %>" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Publisher</label>
+                                <input type="text" class="form-control" id="publisher" name="publisher"
+                                    value="<%= bookDetail.publisher %>" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Publication Date</label>
+                                <input type="date" class="form-control" id="publicationDate" name="publication_date"
+                                    value="<%= bookDetail.publication_date %>" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Category</label>
+                                <select class="form-select view-category" id="category" name="" multiple disabled>
+                                    <% bookDetail.categories.forEach(element=> { %>
+                                        <option value="">
+                                            <%= element %>
+                                        </option>
+
+                                        <% }) %>
+                                </select>
+
+                                <!-- For Update Part -->
+                                <select class="form-select update-category d-none" id="category" name="categories"
+                                    multiple disabled>
+                                    <% categories.forEach(element=> { %>
+                                        <% if (element.marked==true) { %>
+                                            <option value="<%= element.category_id %>" selected>
+                                                <%= element.name %>
+                                            </option>
+                                            <% } else { %>
+                                                <option value="<%= element.category_id %>">
+                                                    <%= element.name %>
+                                                </option>
+                                                <% } %>
+
+                                                    <% }) %>
+                                </select>
+
+                            </div>
+                        </div>
+
+                        <!-- Right Column (Pricing & Extras) -->
+                        <div class="col-md-6">
+
+                            <div class="mb-3">
+                                <label class="form-label">Softcover - New Book Price ($)</label>
+                                <input type="number" class="form-control" id="softNewPrice" name="soft_new_price"
+                                    value="<%= bookDetail.soft_new_price %>" disabled step="0.01" min="0">
+                                <% if (bookDetail.discount) { %>
+                                    <div class="show-discounted-price">
+                                        <div class="disounted-price-header">
+                                            Dicounted Price For Softcover -New Book Price
+                                        </div>
+                                        <div class="disounted-price-value">
+                                            <%= (parseFloat(bookDetail.soft_new_price) -
+                                                parseFloat(bookDetail.soft_new_price )*
+                                                bookDetail.discount/100.0).toFixed(2) %> $
+                                        </div>
+                                    </div>
+                                    <hr class="mt-0">
+                                    <% } %>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Softcover - Used Book Price ($)</label>
+                                <input type="number" class="form-control" id="softUsedPrice" name="soft_used_price"
+                                    value="<%= bookDetail.soft_used_price %>" disabled step="0.01" min="0">
+                                <% if (bookDetail.discount) { %>
+                                    <div class="show-discounted-price">
+                                        <div class="disounted-price-header">
+                                            Dicounted Price For Softcover - Used Book Price
+                                        </div>
+                                        <div class="disounted-price-value">
+                                            <%= (parseFloat(bookDetail.soft_used_price) -
+                                                parseFloat(bookDetail.soft_used_price )*
+                                                bookDetail.discount/100.0).toFixed(2) %> $
+                                        </div>
+                                    </div>
+                                    <hr class="mt-0">
+                                    <% } %>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Hardcover - New Book Price ($)</label>
+                                <input type="number" class="form-control" id="hardNewPrice" name="hard_new_price"
+                                    value="<%= bookDetail.hard_new_price %>" disabled step="0.01" min="0">
+                                <% if (bookDetail.discount) { %>
+                                    <div class="show-discounted-price">
+                                        <div class="disounted-price-header">
+                                            Dicounted Price For Hardcover -New Book Price
+                                        </div>
+                                        <div class="disounted-price-value">
+                                            <%= (parseFloat(bookDetail.hard_new_price) -
+                                                parseFloat(bookDetail.hard_new_price )*
+                                                bookDetail.discount/100.0).toFixed(2) %> $
+                                        </div>
+                                    </div>
+                                    <hr class="mt-0">
+
+
+                                    <% } %>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Hardcover - Used Book Price ($)</label>
+                                <input type="number" class="form-control" id="hardUsedPrice" name="hard_used_price"
+                                    value="<%= bookDetail.hard_used_price %>" disabled step="0.01" min="0">
+                                <% if (bookDetail.discount) { %>
+                                    <div class="show-discounted-price">
+                                        <div class="disounted-price-header">
+                                            Dicounted Price For Hardcover - Used Book Price
+                                        </div>
+                                        <div class="disounted-price-value">
+                                            <%= (parseFloat(bookDetail.hard_used_price) -
+                                                parseFloat(bookDetail.hard_used_price )*
+                                                bookDetail.discount/100.0).toFixed(2) %> $
+                                        </div>
+                                    </div>
+                                    <hr class="mt-0">
+
+
+                                    <% } %>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" id="discountPercentHeader">Discount Percent</label>
+                                <input type="text" class="form-control" id="discountPercent" name="discount"
+                                    value="<%= bookDetail.discount?bookDetail.discount:0 %>" disabled>
+                            </div>
+                            <div class="form-check mb-3">
+                                <% if (bookDetail.bookOftheWeek) { %>
+                                    <div class="book-week-highlight">
+                                        🌟 <strong>This is the Book of the Week!</strong> 🌟
+                                    </div>
+                                    <% } %>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="description" rows="10" disabled
+                            name="description"><%= bookDetail.descriptions %></textarea>
+                    </div>
+
+
+                    <div class="mb-3">
+                        <label class="form-label">Book Cover</label>
+
+
+                        <input type="file" class="form-control image-upload d-none" id="imageInput" accept="image/*"
+                            name="image_url" disabled>
+
+
+
+                        <br>
+                        <img id="imagePreview" src='/img/<%= bookDetail.image_url %>' class="img-thumbnail image mt-2"
+                            width="150">
+
+                    </div>
+
+                    <a href="/backOffice" id="backBtn" class="btn book-detail-btn">Back</a>
+
+                    <button type="button" id="editBtn" class="btn book-detail-btn">Edit</button>
+                    <button type="submit" id="saveBtn" class="btn book-detail-btn d-none">Save</button>
+                    <button type="button" id="cancelBtn" class="btn book-detail-btn d-none">Cancel</button>
+                    <a href="/deleteBook/<%= bookDetail.book_id %>" id="deleteBtn" class="btn book-detail-btn">Delete
+                    </a>
+                </form>
+            </div>
