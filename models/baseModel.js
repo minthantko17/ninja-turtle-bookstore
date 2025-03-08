@@ -114,6 +114,18 @@ class BaseModel {
       throw err; // Re-throw the error for the caller to handle
     }
   }
+
+  async bulkDelete(ids, idPreFix = "") {
+    const placeholders = ids.map(() => "?").join(", ");
+    try {
+      await this.executeQuery(
+        `DELETE FROM ${this.tableName} WHERE ${idPreFix}id IN (${placeholders})`,
+        ids
+      );
+    } catch (err) {
+      throw err;
+    }
+  }
 }
 
 module.exports = BaseModel;

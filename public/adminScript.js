@@ -32,6 +32,85 @@ $(".see-more-dropdown").click(function (e) {
   e.stopPropagation(); //prevent event reaching its parent=> see above
 });
 
+//Bulk Delete
+$(document).ready(function () {
+  function getSelectedIds() {
+    return $(".select-item:checked")
+      .map(function () {
+        return $(this).val();
+      })
+      .get();
+  }
+
+  function updateDeleteButton() {
+    $("#deleteButtonContainer").toggle(getSelectedIds().length > 0);
+  }
+
+  $(".select-all-items").change(function () {
+    $(".select-item").prop("checked", this.checked);
+    updateDeleteButton();
+  });
+  $(".select-item").click((e) => {
+    e.stopPropagation();
+  });
+  $(".select-item").change(updateDeleteButton);
+
+  $(".bulk-delete-btn").click(function () {
+    const selectedIds = getSelectedIds();
+    console.log("Selected Ids:", selectedIds); //debug
+    if (selectedIds.length === 0) {
+      alert("Please select at least one book to delete.");
+      return;
+    }
+
+    if (
+      !confirm(`Are you sure you want to delete ${selectedIds.length} book(s)?`)
+    )
+      return;
+
+    $.ajax({
+      url: "/adminBookBulkDelete",
+      type: "POST",
+      contentType: "application/json",
+      data: JSON.stringify({ bookIds: selectedIds }),
+      success: function (response) {
+        alert("Selected books deleted successfully.");
+        window.location.href = "/backOffice";
+      },
+      error: function () {
+        alert("Failed to delete books.");
+      },
+    });
+  });
+  $(".bulk-delete-btn-category").click(function () {
+    const selectedIds = getSelectedIds();
+    console.log("Selected Ids:", selectedIds); //debug
+    if (selectedIds.length === 0) {
+      alert("Please select at least one book to delete.");
+      return;
+    }
+
+    if (
+      !confirm(`Are you sure you want to delete ${selectedIds.length} book(s)?`)
+    )
+      return;
+
+    $.ajax({
+      url: "/adminCategoryBulkDelete",
+      type: "POST",
+      contentType: "application/json",
+      data: JSON.stringify({ categoryIds: selectedIds }),
+      success: function (response) {
+        alert("Selected categories deleted successfully.");
+        window.location.href = "/adminCategory";
+      },
+      error: function () {
+        alert("Failed to delete categories.");
+      },
+    });
+  });
+});
+
 /** For Bookdetail Page */
 $(document).ready(function () {
   // Handle Edit Mode
