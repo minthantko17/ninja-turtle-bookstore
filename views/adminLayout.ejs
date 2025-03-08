@@ -17,17 +17,24 @@
 <body>
     <%- include('./partials/adminNavbar') %>
         <div class="container-fluid mx-0 px-0 main-content">
-            <div class="custom-row">
-                <%- include('./partials/adminSidebar') %>
-                    <div class="custom-col-9  custom-col-lg-12 main">
-                        <% if (isList) { %>
-                            <%- include('./partials/adminControl') %>
-                                <% } %>
 
-                                    <%- body %>
-                    </div>
-            </div>
+            <% if (isStaffLogin) { %>
+                <%- body %>
+                    <% } else { %>
+                        <div class="custom-row">
+                            <%- include('./partials/adminSidebar') %>
+                                <div class="custom-col-9  custom-col-lg-12 main">
+                                    <% if (isList) { %>
+                                        <%- include('./partials/adminControl') %>
+                                            <% } %>
+
+                                                <%- body %>
+                                </div>
+                        </div>
+                        <% } %>
+
         </div>
+
 
 
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>

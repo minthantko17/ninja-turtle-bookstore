@@ -2,7 +2,7 @@ const express = require("express");
 const bodyParser = require("body-parser");
 const ejs = require("ejs");
 const layout = require("express-ejs-layouts");
-const indexController = require("./controllers/indexController")
+const indexController = require("./controllers/indexController");
 const productDetailsController = require("./controllers/productDetailsController");
 const cartController = require("./controllers/cartController");
 const contactController = require("./controllers/contactController");
@@ -15,15 +15,16 @@ const userModel = require("./models/userModel");
 const User = new userModel();
 const userController = require("./controllers/userController");
 const adminCategoryController = require("./controllers/adminCategoryControllers");
+const adminAuthenController = require("./controllers/adminAuthenController");
 const profileController = require("./controllers/profileController");
 const db = require("./models/dbConn").dbconnect;
 
 const app = express();
 const PORT = 3000;
 const productsController = require("./controllers/productsController");
-const options = require('./models/dbConn').dbconfig;
+const options = require("./models/dbConn").dbconfig;
 const sessionStore = new mysqlStore(options);
-const authen = require('./controllers/authen');
+const authen = require("./controllers/authen");
 const adminController = require("./controllers/adminControllers");
 const path = require("path");
 const multer = require("multer");
@@ -59,16 +60,18 @@ app.use((req, res, next) => {
   res.locals.members = require("./public/members.json");
   next();
 });
-app.use(pathMiddleware.givePath);
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json());
+//app.use(staffSession);
+
+app.use(pathMiddleware.givePath);
 
 app.use(
   session({
     store: sessionStore,
     secret: "jklfsodifjsktnwjasdp465dd",
-    resave: true,
+    resave: false,
     saveUninitialized: true,
     cookie: { maxAge: 3600000 },
     sameSite: true,
@@ -88,11 +91,10 @@ passport.use(
       clientID: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
       callbackURL: process.env.CALLBACK_URL,
-      
     },
     (accessToken, refreshToken, profile, done) => {
       console.log("Google Profile received", profile);
-      const { id, displayName, emails} = profile;
+      const { id, displayName, emails } = profile;
       const email = emails[0].value;
 
       // Check if user exists
@@ -110,7 +112,12 @@ passport.use(
               [id, displayName, email],
               (err, result) => {
                 if (err) return done(err);
-                return done(null, { id: result.insertId, google_id: id, name: displayName, email });
+                return done(null, {
+                  id: result.insertId,
+                  google_id: id,
+                  name: displayName,
+                  email,
+                });
               }
             );
           }
@@ -133,8 +140,10 @@ passport.deserializeUser((id, done) => {
 });
 
 // Google Auth Routes
-app.get("/auth/google",
-  passport.authenticate("google", { scope: ["profile", "email"] }));
+app.get(
+  "/auth/google",
+  passport.authenticate("google", { scope: ["profile", "email"] })
+);
 
 app.get(
   "/auth/google/callback",
@@ -163,8 +172,8 @@ app.get("/", (req, res) => {
 });
 app.get("/login", (req, res) => {
   const message = req.query.msg;
-  res.render("login", { title: "Login", message: message});
-})
+  res.render("login", { title: "Login", message: message });
+});
 
 app.get("/signup", (req, res) => {
   res.render("signup", { title: "Sign Up" });
@@ -195,24 +204,74 @@ app.post("/login", async (req, res) => {
 
 /**------------------------------ admin routes--------------------------------------- */
 
-app.get("/backOffice/:category?", adminController.listBooks);
+app.get(
+  "/backOffice/:category?",
+  pathMiddleware.staffAuthentication,
+  adminController.listBooks
+);
 
-app.get("/BookDetail/:id", adminController.viewBookDetails);
+app.get(
+  "/BookDetail/:id",
+  pathMiddleware.staffAuthentication,
+  adminController.viewBookDetails
+);
 
 app.post(
   "/updateBookDetail/:id",
+  pathMiddleware.staffAuthentication,
   upload.single("image_url"),
   adminController.updateBookDetail
 );
-app.get("/createBook", adminController.getCreateBookPage);
-app.post("/createBook", upload.single("image_url"), adminController.createBook);
-app.get("/deleteBook/:id", adminController.deleteBook);
-app.get("/adminCategory", adminCategoryController.listCategories);
-app.get("/categoryDetail/:id", adminCategoryController.viewCateforyDetails);
-app.get("/createCategory", adminCategoryController.getCreateCategoryPage);
-app.post("/createCategory", adminCategoryController.createCategory);
-app.get("/deleteCategory/:id", adminCategoryController.deleteCategory);
-app.post("/updateCategory/:id", adminCategoryController.updateCategory);
+app.get(
+  "/createBook",
+  pathMiddleware.staffAuthentication,
+  adminController.getCreateBookPage
+);
+app.post(
+  "/createBook",
+  pathMiddleware.staffAuthentication,
+  upload.single("image_url"),
+  adminController.createBook
+);
+app.get(
+  "/deleteBook/:id",
+  pathMiddleware.staffAuthentication,
+  adminController.deleteBook
+);
+app.get(
+  "/adminCategory",
+  pathMiddleware.staffAuthentication,
+  adminCategoryController.listCategories
+);
+app.get(
+  "/categoryDetail/:id",
+  pathMiddleware.staffAuthentication,
+  adminCategoryController.viewCateforyDetails
+);
+app.get(
+  "/createCategory",
+  pathMiddleware.staffAuthentication,
+  adminCategoryController.getCreateCategoryPage
+);
+app.post(
+  "/createCategory",
+  pathMiddleware.staffAuthentication,
+  adminCategoryController.createCategory
+);
+app.get(
+  "/deleteCategory/:id",
+  pathMiddleware.staffAuthentication,
+  adminCategoryController.deleteCategory
+);
+app.post(
+  "/updateCategory/:id",
+  pathMiddleware.staffAuthentication,
+  adminCategoryController.updateCategory
+);
+app.get("/adminLogin", adminAuthenController.getLoginPage);
+app.post("/adminLogin", adminAuthenController.login);
+app.get("/adminLogout", adminAuthenController.logout);
+
 app.post("/adminBookBulkDelete", adminController.bulkDelete);
 app.post("/adminCategoryBulkDelete", adminCategoryController.bulkDelete);
 /** ----------------------------------------------------------------- */
