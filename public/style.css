@@ -230,6 +230,10 @@ h3{
     /* margin: auto; */
 }
 
+/* .book-of-the-week-description .book-name{
+    overflow: hidden;
+} */
+
 .book-of-the-week-description{
     height: fit-content;
     padding: 40px;
@@ -238,7 +242,7 @@ h3{
     color: white;
 }
 
-.book-of-the-week-description .book-description{
+.book-of-the-week-description .book-of-the-week-book-description{
     width: 100%;
     height: 210px;
     margin-top: 20px;
