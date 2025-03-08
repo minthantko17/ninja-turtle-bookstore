@@ -16,9 +16,6 @@ const User = new userModel();
 const userController = require("./controllers/userController");
 const adminCategoryController = require("./controllers/adminCategoryControllers");
 const adminAuthenController = require("./controllers/adminAuthenController");
-const session = require("express-session");
-const staffSession =
-  require("./controllers/adminAuthenController").staffSession;
 const profileController = require("./controllers/profileController");
 const db = require("./models/dbConn").dbconnect;
 
@@ -74,7 +71,7 @@ app.use(
   session({
     store: sessionStore,
     secret: "jklfsodifjsktnwjasdp465dd",
-    resave: true,
+    resave: false,
     saveUninitialized: true,
     cookie: { maxAge: 3600000 },
     sameSite: true,
