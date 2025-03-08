@@ -87,6 +87,7 @@ app.get("/productDetails/:id", productDetailsController.getBookDetails);
 app.get("/cart", cartController.getCartItems);
 app.get("/contact", contactController.renderContact);
 app.get("/map/:id", contactController.renderMap);
+app.post("/search", productsController.searchProducts);
 
 /**------------------------------ admin routes--------------------------------------- */
 
