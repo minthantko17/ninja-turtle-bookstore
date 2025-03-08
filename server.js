@@ -2,6 +2,7 @@ const express = require("express");
 const bodyParser = require("body-parser");
 const ejs = require("ejs");
 const layout = require("express-ejs-layouts");
+const indexController = require("./controllers/indexController")
 const productDetailsController = require("./controllers/productDetailsController");
 const cartController = require("./controllers/cartController");
 const contactController = require("./controllers/contactController");
@@ -155,10 +156,7 @@ app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
 
-app.get("/", (req, res) => {
-  res.render("index", { title: "Home" });
-  //res.send("Hello World");
-});
+app.get("/", indexController.getHomePageDetails);
 
 app.get("/", (req, res) => {
   res.render("products", { title: "Home" });

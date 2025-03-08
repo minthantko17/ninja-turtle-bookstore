@@ -1,0 +1,16 @@
+<div class="book-item d-flex flex-column">
+    <img class="book-image" src="../img/<%= book.image_url %>" alt="" width="auto" height="200px">
+    <div class="book-info mb-auto">
+        <hr class="line" style="margin: 10px auto;">
+        <h4 class="book-name"><%= book.title %></h4>
+        <p class="body-text-mini author">Author: <%= book.author %></p>
+    </div>
+    <div class="book-price mt-auto">
+        <span class="price-purchase body-text-small color-primary"><%= book.discounted_price %></span>
+        <span class="price-original body-text-mini d-<%= book.discount_display %>"><%= book.soft_new_price %></span>
+        <button class="button2 add-to-cart-btn" data-book-id="<%= book.book_id %>">Add to Cart</button>
+        <div class="d-flex justify-content-center">
+            <a href="/productDetails/<%= book.book_id %>" class="view-details body-text-mini">View Details</a>
+        </div>
+    </div>
+</div>
