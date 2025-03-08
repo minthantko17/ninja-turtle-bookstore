@@ -15,6 +15,15 @@ async function listBooks(req, res) {
   const successMessage = req.query.success || "";
   const errorMessage = req.query.error || "";
   const deleteMessage = req.query.delete || "";
+  /** Pagination */
+  const page = req.query.page || 1;
+  const limit = 15;
+  const offset = (page - 1) * limit;
+
+  /** Total pages */
+  let totalBooks = 0;
+  let totalPages = 0;
+
   let books = [];
   let finalBooks = [];
   let categories = [];
@@ -32,6 +41,9 @@ async function listBooks(req, res) {
 
     //add multiple categories (if any)
     finalBooks = await addCategoriesToAllBooks(books);
+    totalBooks = finalBooks.length;
+    totalPages = Math.ceil(totalBooks / limit);
+    finalBooks = finalBooks.slice(offset, offset + limit);
   } catch (err) {
     console.log(err);
     return res.status(500).send("Internal Error.");
@@ -51,6 +63,9 @@ async function listBooks(req, res) {
     errorMessage: errorMessage.length > 0 ? errorMessage : "",
     deleteMessage: deleteMessage.length > 0 ? deleteMessage : "",
     searchTitle: searchTerm ? "Search results" : null,
+    originalUrl: req.originalUrl,
+    currentPageNo: page,
+    totalPages: totalPages,
   });
 }
 
@@ -238,6 +253,28 @@ async function deleteBook(req, res) {
   res.redirect(`/backOffice?delete=${deleteMessage}`);
 }
 
+async function bulkDelete(req, res) {
+  const bookIds = req.body.bookIds;
+  let deleteMessage = "";
+  let errorMessage = "";
+  if (bookIds && bookIds.length > 0) {
+    try {
+      const result = await Book.bulkDelete(bookIds, "book_");
+      console.log(result);
+      deleteMessage = `Successfully deleted bookIds:${bookIds}.`;
+    } catch (err) {
+      console.log(err);
+      errorMessage = "Error in deleting books.";
+    }
+  } else {
+    errorMessage = "No books selected to delete.";
+  }
+  console.log("Bulk delete ids:", bookIds);
+  return res.redirect(
+    `/backOffice?delete=${deleteMessage}&error=${errorMessage}`
+  );
+}
+
 module.exports = {
   listBooks,
   viewBookDetails,
@@ -245,6 +282,7 @@ module.exports = {
   deleteBook,
   getCreateBookPage,
   createBook,
+  bulkDelete,
 };
 
 //Helper functions

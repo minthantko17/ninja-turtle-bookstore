@@ -16,12 +16,15 @@
                     </div>
                     <% } %>
 
-
+                        <div class="bulk-delete-btn-container " id="deleteButtonContainer" style="display: none;">
+                            <button class="btn btn-danger bulk-delete-btn-category" id="bulkDeleteBtn">Delete
+                                Selected categories </button>
+                        </div>
 
                         <div class="container-fluid categorylist-container">
                             <div class="categorylist-header row">
                                 <div class="select-all col-3 col-md-1">
-                                    <input type="checkbox" name="" id="">
+                                    <input type="checkbox" name="" id="" class="select-all-items">
                                 </div>
                                 <div class="id-header col-2 d-md-block d-none">
                                     ID
@@ -46,7 +49,8 @@
                                         <div class="categorylist-body row d-flex align-content-center"
                                             id="<%= category.category_id %>">
                                             <div class="select-book col-3 col-md-1">
-                                                <input type="checkbox" name="" id="">
+                                                <input type="checkbox" name="bookIds" id="" class="select-item"
+                                                    value="<%= category.category_id %>">
                                             </div>
                                             <div class="category-id col-2 d-md-block d-none">
                                                 <%= category.category_id %>

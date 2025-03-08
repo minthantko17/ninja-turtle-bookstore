@@ -1,7 +1,7 @@
 <div class="container-fluid login-container">
     <h2 class="login-head-title-box">Login</h2>
     <div class="google-btn-box">
-        <button class="google-btn body-text-small">
+        <button onclick="window.location.href = '/auth/google' " class="google-btn body-text-small">
             <img src="https://img.icons8.com/color/48/000000/google-logo.png" alt="Google Logo">
             <span>Continue with Google</span>
         </button>
@@ -9,6 +9,11 @@
     <hr>
     <form id="login-form" class="login" action="/login" method="post">
         <div class="mb-3 login-inner-container">
+            <% if (message) { %>
+                <div class="alert alert-danger" role="alert">
+                    <%= message %>
+                  </div>
+            <% } %>
             <label for="loginEmail" class="form-label body-text-small">User Email</label>
             <input type="loginEmail" class="form-control body-text-small" id="login-email"
             name="loginEmail" placeholder="Enter Your Email" required>

@@ -2,19 +2,32 @@ const express = require("express");
 const bodyParser = require("body-parser");
 const ejs = require("ejs");
 const layout = require("express-ejs-layouts");
+const indexController = require("./controllers/indexController");
 const productDetailsController = require("./controllers/productDetailsController");
 const cartController = require("./controllers/cartController");
 const contactController = require("./controllers/contactController");
+const session = require("express-session");
+const mysqlStore = require("express-mysql-session")(session);
+const passport = require("passport");
+const GoogleStrategy = require("passport-google-oauth20").Strategy;
+require("dotenv").config();
+const userModel = require("./models/userModel");
+const User = new userModel();
 const userController = require("./controllers/userController");
 const adminCategoryController = require("./controllers/adminCategoryControllers");
 const adminAuthenController = require("./controllers/adminAuthenController");
 const session = require("express-session");
 const staffSession =
   require("./controllers/adminAuthenController").staffSession;
+const profileController = require("./controllers/profileController");
+const db = require("./models/dbConn").dbconnect;
 
 const app = express();
 const PORT = 3000;
 const productsController = require("./controllers/productsController");
+const options = require("./models/dbConn").dbconfig;
+const sessionStore = new mysqlStore(options);
+const authen = require("./controllers/authen");
 const adminController = require("./controllers/adminControllers");
 const path = require("path");
 const multer = require("multer");
@@ -47,14 +60,102 @@ const transporter = nodemailer.createTransport({
 
 app.use((req, res, next) => {
   res.locals.addresses = require("./public/addresses.json");
+  res.locals.members = require("./public/members.json");
   next();
 });
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json());
-app.use(staffSession);
+//app.use(staffSession);
 
 app.use(pathMiddleware.givePath);
+
+app.use(
+  session({
+    store: sessionStore,
+    secret: "jklfsodifjsktnwjasdp465dd",
+    resave: true,
+    saveUninitialized: true,
+    cookie: { maxAge: 3600000 },
+    sameSite: true,
+    httpOnly: true,
+    secure: false,
+  })
+);
+
+// Initialize Passport
+app.use(passport.initialize());
+app.use(passport.session());
+
+// Passport Google Strategy
+passport.use(
+  new GoogleStrategy(
+    {
+      clientID: process.env.GOOGLE_CLIENT_ID,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+      callbackURL: process.env.CALLBACK_URL,
+    },
+    (accessToken, refreshToken, profile, done) => {
+      console.log("Google Profile received", profile);
+      const { id, displayName, emails } = profile;
+      const email = emails[0].value;
+
+      // Check if user exists
+      db.query(
+        "SELECT * FROM users WHERE google_id = ?",
+        [id],
+        (err, results) => {
+          if (err) return done(err);
+          if (results.length > 0) {
+            return done(null, results[0]);
+          } else {
+            // Insert new user
+            db.query(
+              "INSERT INTO users (google_id, name, email, password) VALUES (?, ?, ?, 'null')",
+              [id, displayName, email],
+              (err, result) => {
+                if (err) return done(err);
+                return done(null, {
+                  id: result.insertId,
+                  google_id: id,
+                  name: displayName,
+                  email,
+                });
+              }
+            );
+          }
+        }
+      );
+    }
+  )
+);
+
+// Serialize & Deserialize User
+passport.serializeUser((user, done) => {
+  done(null, user.id);
+});
+
+passport.deserializeUser((id, done) => {
+  db.query("SELECT * FROM users WHERE id = ?", [id], (err, results) => {
+    if (err) return done(err);
+    done(null, results[0]);
+  });
+});
+
+// Google Auth Routes
+app.get(
+  "/auth/google",
+  passport.authenticate("google", { scope: ["profile", "email"] })
+);
+
+app.get(
+  "/auth/google/callback",
+  passport.authenticate("google", { failureRedirect: "/login" }),
+  (req, res) => {
+    console.log("Authentication complete");
+    res.redirect("/products");
+  }
+);
 
 // set the view engine to EJS
 app.set("view engine", "ejs");
@@ -67,20 +168,22 @@ app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
 
-app.get("/", (req, res) => {
-  res.render("index", { title: "Home" });
-  //res.send("Hello World");
-});
+app.get("/", indexController.getHomePageDetails);
 
 app.get("/", (req, res) => {
   res.render("products", { title: "Home" });
 });
 app.get("/login", (req, res) => {
-  res.render("login", { title: "Login" });
+  const message = req.query.msg;
+  res.render("login", { title: "Login", message: message });
 });
 
 app.get("/signup", (req, res) => {
   res.render("signup", { title: "Sign Up" });
+});
+
+app.get("/aboutUs", (req, res) => {
+  res.render("aboutUs", { title: "About Us" });
 });
 
 app.get("/products/:category?", productsController.getProducts);
@@ -88,6 +191,19 @@ app.get("/productDetails/:id", productDetailsController.getBookDetails);
 app.get("/cart", cartController.getCartItems);
 app.get("/contact", contactController.renderContact);
 app.get("/map/:id", contactController.renderMap);
+app.post("/search", productsController.searchProducts);
+app.get("/profile/:id", profileController.render);
+
+app.post("/login", async (req, res) => {
+  try {
+    const { loginEmail, loginPw } = req.body;
+    await authen.userLogin(req, res, loginEmail, loginPw);
+
+    res.redirect("/products");
+  } catch (error) {
+    res.status(401).redirect("/login?msg=Invalid Email or Password");
+  }
+});
 
 /**------------------------------ admin routes--------------------------------------- */
 
@@ -158,6 +274,9 @@ app.post(
 app.get("/adminLogin", adminAuthenController.getLoginPage);
 app.post("/adminLogin", adminAuthenController.login);
 app.get("/adminLogout", adminAuthenController.logout);
+
+app.post("/adminBookBulkDelete", adminController.bulkDelete);
+app.post("/adminCategoryBulkDelete", adminCategoryController.bulkDelete);
 /** ----------------------------------------------------------------- */
 //User Registration (POST)
 app.post("/registration", userController.registeUser);
@@ -166,5 +285,8 @@ app.post("/sendEmail", (req, res) =>
   contactController.sendEmail(req, res, transporter)
 );
 app.post("/cart", cartController.addToCart);
+app.post("/profile/:id", profileController.updateProfile);
+app.post("/changePassword/:id", profileController.changePassword);
+app.post("/updateCart", cartController.updateCart);
 
 app.delete("/cart/:bookId/:bookType", cartController.deleteCartItem);
