@@ -144,6 +144,76 @@ h3{
 /* ========================================== */
 
 
+
+/* ----------------HOME PAGE-------------------- */
+.home-container{
+    display: block;
+    margin: auto;
+    width: 90%;
+}
+
+#carouselAutoplay,
+#bottom-carouselAutoplay{
+    margin-top: 20px;
+}
+
+#carouselAutoplay .carousel-item img{
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+}
+
+#bottom-carouselAutoplay .carousel-item img{
+    width: 100%;
+    height: 600px;
+    min-height: 600px;
+    max-height: 600px;
+    object-fit: cover;
+}
+
+@media screen and (max-width: 512px) {
+    #carouselAutoplay .carousel-item img{
+        height: 250px;
+    }
+    #bottom-carouselAutoplay .carousel-item img{
+        height: 300px;
+        min-height: 300px;
+        max-height: 400px;
+    }
+    
+}
+
+/* welcome section */
+.welcome-section{
+    display: block;
+    margin: auto;
+    margin-top: 50px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* visit us */
+.visit-our-shop-section{
+    display: block;
+    margin: auto;
+    height: auto;
+    margin-top: 50px;
+    margin-bottom: 100px;
+}
+
+.visit-our-shop-text{
+    margin: auto;
+    text-align: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+
+
+/* =============================================== */
+
+
+
 /* ----------PRODUCT DETAILS ---------- */
 /* use 'pdp-' for product details page's inner class */
 .productDetails-container{
