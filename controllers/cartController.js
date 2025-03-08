@@ -2,7 +2,7 @@ const CartItemModel = require('../models/cartItemModel');
 const DiscountModel = require('../models/discountModel');
 
 exports.getCartItems=async(req, res)=>{
-    const userId= 1; //need to change this to retrieve from session
+    const userId= req.session.userId; //need to change this to retrieve from session
     const cartItem= new CartItemModel();
     const discount= new DiscountModel();
 
@@ -25,7 +25,8 @@ exports.getCartItems=async(req, res)=>{
 }
 
 exports.addToCart = async(req, res) => {
-    const userId=1; //need to change this to retrieve from session
+    const userId=req.session.userId; //need to change this to retrieve from session
+    console.log("user id: "+userId);
     const bookId=req.body.bookId;
     const bookType=req.body.bookType;
     const quantity=req.body.quantity;
@@ -46,7 +47,7 @@ exports.addToCart = async(req, res) => {
 };
 
 exports.deleteCartItem=async(req, res)=>{
-    const userId=1;
+    const userId=req.session.userId;
     const {bookId, bookType}=req.params;
     try{
         const cartItem=new CartItemModel();
@@ -66,7 +67,7 @@ exports.deleteCartItem=async(req, res)=>{
 //update cart items according to quantity change -- for all cart items from cartlist
 exports.updateCart=async(req, res)=>{
     try{
-        const userId=1;
+        const userId=req.session.userId;
         const cartItem=new CartItemModel();
         const cartItems=req.body.updatedCartItems;
         for(let item of cartItems){
