@@ -1060,6 +1060,56 @@ ul.pagination li .fa-ellipsis-h {
 
 /* =============================================== */
 
+/* ------------ Profile ------------------------- */
+.profile-container {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.profile-container h1, .profile-container h2 {
+    margin: 20px 0;
+}
+
+.profile-container .profile-info, .profile-container .change-password-form {
+    width: 90%;
+    margin: 20px auto;
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.profile-info input, .change-password-form input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #000;
+    border-radius: 5px;
+}
+
+.profile-info .row, .change-password-form .row {
+    margin: 10px 0;
+}
+
+.profile-info > .row, .change-password-form > .row {
+    margin: 20px 0;
+}
+
+.profile-info button, .change-password-form button {
+    height: 40px;
+    width: fit-content;
+    background-color: #881818;
+    color: white;
+    border-radius: 5px;
+    font-size: 20px;
+    align-items: center;
+    margin: 30px;
+}
+
+.profile-info button:hover, .change-password-form button:hover {
+    background-color: white;
+    color: #881818;
+}
+
+/* ================================================ */
 /* -------------- Login Page---------------- */
     .about-us-container{
         width: 80%;

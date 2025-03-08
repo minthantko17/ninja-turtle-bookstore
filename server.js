@@ -7,6 +7,7 @@ const cartController = require("./controllers/cartController");
 const contactController = require("./controllers/contactController");
 const userController = require("./controllers/userController");
 const adminCategoryController = require("./controllers/adminCategoryControllers");
+const profileController = require("./controllers/profileController");
 
 const app = express();
 const PORT = 3000;
@@ -88,6 +89,7 @@ app.get("/cart", cartController.getCartItems);
 app.get("/contact", contactController.renderContact);
 app.get("/map/:id", contactController.renderMap);
 app.post("/search", productsController.searchProducts);
+app.get("/profile/:id", profileController.render);
 
 /**------------------------------ admin routes--------------------------------------- */
 
@@ -117,6 +119,8 @@ app.post("/sendEmail", (req, res) =>
   contactController.sendEmail(req, res, transporter)
 );
 app.post("/cart", cartController.addToCart);
+app.post("/profile/:id", profileController.updateProfile);
+app.post("/changePassword/:id", profileController.changePassword);
 app.post('/updateCart', cartController.updateCart);
 
 app.delete("/cart/:bookId/:bookType", cartController.deleteCartItem);
