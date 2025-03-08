@@ -252,7 +252,7 @@ h3{
     /* why transition not working :") */
 }
 
-.read-more-btn{
+.book-of-the-week-read-more-btn{
     display: inline-block;
     margin: auto;
     text-decoration: underline;
@@ -269,7 +269,12 @@ h3{
     margin-bottom: 20px;
 }
 
-.book-of-the-week-button-container .view-details{
+.book-of-the-week-button-container a{
+    text-decoration: none;
+    color:white;
+}
+
+.book-of-the-week-button-container .book-of-the-week-view-details{
     background-color: transparent;
     color: white;
     border: 1px solid white;
@@ -277,7 +282,7 @@ h3{
     user-select: none;
 }
 
-.book-of-the-week-button-container .add-to-cart{
+.book-of-the-week-button-container .book-of-the-week-add-to-cart{
     background-color: #fff;
     color: #881818;
     border: 1px solid #881818;

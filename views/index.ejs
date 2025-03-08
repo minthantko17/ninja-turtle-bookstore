@@ -52,15 +52,17 @@
                     <%= bookOfTheWeek.descriptions %>
                 </span>
             </div>
-            <div class="read-more-btn">
+            <div class="book-of-the-week-read-more-btn">
                 Read More
             </div>
 
             <div class="book-of-the-week-button-container">
-                <div class="button1 view-details">
-                    View Details
-                </div>
-                <div class="button1 add-to-cart">
+                <a href="/productDetails/<%= bookOfTheWeek.book_id %>">
+                    <div class="button1 book-of-the-week-view-details">
+                        View Details
+                    </div>
+                </a>
+                <div class="button1 book-of-the-week-add-to-cart" data-bookid="<%= bookOfTheWeek.book_id %>">
                     Add To Cart
                 </div>
             </div>

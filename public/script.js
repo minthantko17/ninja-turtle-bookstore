@@ -1,3 +1,31 @@
+// ----------------Index Page----------------
+$(document).ready(function() {
+    if($('.home-container').length>0){
+        console.log("home page loaded");
+
+        $(".book-of-the-week-add-to-cart").on("click", function(event) {
+            const bookOfTheWeekBookId= $(this).data("bookid");
+            addToCart(bookOfTheWeekBookId, "soft_new", 1);
+        });
+
+        const bookOfTheWeekReadMoreBtn=$('.home-container .book-of-the-week-read-more-btn');
+        bookOfTheWeekReadMoreBtn.on('click',function(){
+            const description=$('.home-container .book-of-the-week-book-description');
+            if(description.height()===210){
+                description.css('height','auto');
+                bookOfTheWeekReadMoreBtn.text('Read Less');
+            }else{
+                description.css('height','210px');
+                bookOfTheWeekReadMoreBtn.text('Read More');
+            }
+        });
+
+    }
+});
+
+// ==========================================
+
+
 // ==============PRODUCT DETAILS-==============
 const bookCoverItems= $(".productDetails-container .pdp-cover-item");
 const bookConditionChoices= $(".productDetails-container .pdp-condition-item");
