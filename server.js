@@ -112,6 +112,7 @@ app.post("/createCategory", adminCategoryController.createCategory);
 app.get("/deleteCategory/:id", adminCategoryController.deleteCategory);
 app.post("/updateCategory/:id", adminCategoryController.updateCategory);
 app.post("/adminBookBulkDelete", adminController.bulkDelete);
+app.post("/adminCategoryBulkDelete", adminCategoryController.bulkDelete);
 /** ----------------------------------------------------------------- */
 //User Registration (POST)
 app.post("/registration", userController.registeUser);

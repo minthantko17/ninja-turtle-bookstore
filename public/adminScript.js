@@ -75,10 +75,37 @@ $(document).ready(function () {
       data: JSON.stringify({ bookIds: selectedIds }),
       success: function (response) {
         alert("Selected books deleted successfully.");
-        location.reload();
+        window.location.href = "/backOffice";
       },
       error: function () {
         alert("Failed to delete books.");
+      },
+    });
+  });
+  $(".bulk-delete-btn-category").click(function () {
+    const selectedIds = getSelectedIds();
+    console.log("Selected Ids:", selectedIds); //debug
+    if (selectedIds.length === 0) {
+      alert("Please select at least one book to delete.");
+      return;
+    }
+
+    if (
+      !confirm(`Are you sure you want to delete ${selectedIds.length} book(s)?`)
+    )
+      return;
+
+    $.ajax({
+      url: "/adminCategoryBulkDelete",
+      type: "POST",
+      contentType: "application/json",
+      data: JSON.stringify({ categoryIds: selectedIds }),
+      success: function (response) {
+        alert("Selected categories deleted successfully.");
+        window.location.href = "/adminCategory";
+      },
+      error: function () {
+        alert("Failed to delete categories.");
       },
     });
   });

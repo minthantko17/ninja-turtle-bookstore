@@ -114,6 +114,27 @@ async function deleteCategory(req, res) {
     `/adminCategory?delete=${deleteMessage}&deleteError=${deleteError}`
   );
 }
+async function bulkDelete(req, res) {
+  const catIds = req.body.categoryIds;
+  let deleteMessage = "";
+  let errorMessage = "";
+  if (catIds && catIds.length > 0) {
+    try {
+      const result = await Category.bulkDelete(catIds, "category_");
+      console.log(result);
+      deleteMessage = `Successfully deleted bookIds:${catIds}.`;
+    } catch (err) {
+      console.log(err);
+      errorMessage = "Error in deleting books.";
+    }
+  } else {
+    errorMessage = "No books selected to delete.";
+  }
+  console.log("Bulk delete ids:", catIds);
+  return res.redirect(
+    `/adminCategory?delete=${deleteMessage}&error=${errorMessage}`
+  );
+}
 module.exports = {
   listCategories,
   viewCateforyDetails,
@@ -121,4 +142,5 @@ module.exports = {
   createCategory,
   updateCategory,
   deleteCategory,
+  bulkDelete,
 };
