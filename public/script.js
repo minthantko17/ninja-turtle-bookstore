@@ -626,6 +626,16 @@ $(document).ready(function() {
             }
         });
     });
+
+    $("button.logout").on("click", function(e) {
+        fetch("/logout", {
+            method: "GET",
+        }).then(response => {
+            if (response.status === 200) {
+                window.location.href = "/";
+            }
+        });
+    });
 });
 
 // ============================================
