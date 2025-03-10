@@ -27,10 +27,16 @@
                                     </h2>
                                     <% } %>
 
+                                        <div class="bulk-delete-btn-container " id="deleteButtonContainer"
+                                            style="display: none;">
+                                            <button class="btn btn-danger bulk-delete-btn" id="bulkDeleteBtn">Delete
+                                                Selected Books </button>
+                                        </div>
+
                                         <div class="container-fluid booklist-container">
                                             <div class="booklist-header row">
-                                                <div class="select-all col-3 col-md-1">
-                                                    <input type="checkbox" name="" id="">
+                                                <div class="select-all-items col-3 col-md-1">
+                                                    <input type="checkbox" name="" id="" class="select-all-items">
                                                 </div>
                                                 <div class="id-header col-2 d-md-block d-none">
                                                     ID
@@ -54,8 +60,9 @@
 
                                                         <div class="booklist-body row d-flex align-content-center"
                                                             id="<%= book.book_id %>">
-                                                            <div class="select-book col-3 col-md-1">
-                                                                <input type="checkbox" name="" id="">
+                                                            <div class=" col-3 col-md-1">
+                                                                <input type="checkbox" name="bookIds" id=""
+                                                                    class="select-item" value="<%= book.book_id %>">
                                                             </div>
                                                             <div class="book-id col-2 d-md-block d-none">
                                                                 <%= book.book_id %>
