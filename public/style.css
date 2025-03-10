@@ -1337,11 +1337,11 @@ ul.pagination li .fa-ellipsis-h {
     margin: 0 auto;
 }
 
-.profile-container h1, .profile-container h2 {
+.profile-container h1, .profile-container h2, .logout-container h2 {
     margin: 20px 0;
 }
 
-.profile-container .profile-info, .profile-container .change-password-form {
+.profile-container .profile-info, .profile-container .change-password-form, .logout-container {
     width: 90%;
     margin: 20px auto;
     background-color: white;
@@ -1364,7 +1364,7 @@ ul.pagination li .fa-ellipsis-h {
     margin: 20px 0;
 }
 
-.profile-info button, .change-password-form button {
+.profile-container button {
     height: 40px;
     width: fit-content;
     background-color: #881818;
@@ -1375,7 +1375,7 @@ ul.pagination li .fa-ellipsis-h {
     margin: 30px;
 }
 
-.profile-info button:hover, .change-password-form button:hover {
+.profile-container button:hover {
     background-color: white;
     color: #881818;
 }
