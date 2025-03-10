@@ -3,23 +3,17 @@ const BookModel = require("../models/bookModel");
 const bookModel = new BookModel();
 const discountModel = new DiscountModel();
 
-const getTitle = (category) => {
-    switch (category) {
-        case "family&children": return "Family & Children";
-        case "education": return "Education";
-        case "romance": return "Romance";
-        case "mystery": return "Mystery";
-        case "horror": return "Horror";
-        case "history": return "History";
-        case "health": return "Health";
-        case "comedy": return "Comedy";
-        case "": return "All Products";
+const getTitle = (category, categories) => {
+    let title = categories[category];
+    if (!title) {
+        title = "All Products";
     }
+    return title;
 };
 
-const selectSideMenu = (category) => {
+const selectSideMenu = (category, categories) => {
     const selected = {};
-    const keys = ["allProducts", "categories", "family&children", "education", "romance", "mystery", "horror", "history", "health", "comedy"];
+    const keys = Object.keys(categories);
     keys.forEach((key) => {
         selected[key] = key === category ? "selected" : "";
     });
@@ -32,17 +26,7 @@ const selectSideMenu = (category) => {
     return selected;
 };
 
-const getBooks = async (category) => {
-    const categories = {
-        "family&children": "FamilyAndChildren",
-        "education": "Education",
-        "romance": "Romance",
-        "mystery": "Mystery",
-        "horror": "Horror",
-        "history": "History",
-        "health": "Health",
-        "comedy": "Comedy",
-    };
+const getBooks = async (category, categories) => {
     let books;
     if (category === "") {
         books = await bookModel.findAll();
@@ -123,14 +107,14 @@ const getProducts = async (req, res) => {
         category = "";
     if (!page)
         page = 1;
-    const title = getTitle(category);
-    const selected = selectSideMenu(category);
+    const title = getTitle(category, res.locals.categories);
+    const selected = selectSideMenu(category, res.locals.categories);
     let books;
     if (search) {
         const searchTerm = search.toLowerCase();
         books = await bookModel.search({ searchTerm });
     } else {
-        books = await getBooks(category);
+        books = await getBooks(category, res.locals.categories);
     }
     const booksPerPage = 12;
     const lastPage = Math.ceil(books.length / booksPerPage);
