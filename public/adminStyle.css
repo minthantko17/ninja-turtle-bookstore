@@ -303,6 +303,9 @@ a.nav-link:hover {
   background-color: #bd3737 !important;
   color: white !important;
 }
+
+/* Create Discount Form */
+
 @media screen and (max-width: 991.98px) {
   a.nav-link:link,
   a.nav-link:visited,

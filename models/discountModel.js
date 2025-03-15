@@ -18,6 +18,12 @@ class DiscountModel extends BaseModel {
   async delete(id) {
     return super.delete(id, "discount_");
   }
+  async deleteByBookId(bookId) {
+    return this.executeQuery(
+      `DELETE FROM ${this.tableName} WHERE book_id = ?`,
+      [bookId]
+    );
+  }
 }
 
 module.exports = DiscountModel;

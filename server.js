@@ -18,6 +18,7 @@ const adminCategoryController = require("./controllers/adminCategoryControllers"
 const adminAuthenController = require("./controllers/adminAuthenController");
 const profileController = require("./controllers/profileController");
 const db = require("./models/dbConn").dbconnect;
+const adminDiscountController = require("./controllers/adminDiscountController");
 
 const app = express();
 const PORT = 3000;
@@ -267,6 +268,17 @@ app.post(
   "/updateCategory/:id",
   pathMiddleware.staffAuthentication,
   adminCategoryController.updateCategory
+);
+
+app.get(
+  "/adminCreateDiscount",
+  pathMiddleware.staffAuthentication,
+  adminDiscountController.getCreateDiscountForm
+);
+app.post(
+  "/adminCreateDiscount",
+  pathMiddleware.staffAuthentication,
+  adminDiscountController.createDiscount
 );
 app.get("/adminLogin", adminAuthenController.getLoginPage);
 app.post("/adminLogin", adminAuthenController.login);
