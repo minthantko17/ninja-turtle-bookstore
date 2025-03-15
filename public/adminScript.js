@@ -28,6 +28,12 @@ $(".categorylist-body").click(function (e) {
   window.location.href =
     "/categoryDetail/" + e.target.closest(".categorylist-body").id; //catch event anywhere inside this div except see-more-dropdown
 });
+$(".discountlist-body").click(function (e) {
+  e.preventDefault();
+  window.location.href =
+    "/adminDiscountDetail/" + e.target.closest(".discountlist-body").id; //catch event anywhere inside this div except see-more-dropdown
+});
+
 $(".see-more-dropdown").click(function (e) {
   e.stopPropagation(); //prevent event reaching its parent=> see above
 });
@@ -106,6 +112,33 @@ $(document).ready(function () {
       },
       error: function () {
         alert("Failed to delete categories.");
+      },
+    });
+  });
+  $(".bulk-delete-btn-discount").click(function () {
+    const selectedIds = getSelectedIds();
+    console.log("Selected Ids:", selectedIds); //debug
+    if (selectedIds.length === 0) {
+      alert("Please select at least one book to delete.");
+      return;
+    }
+
+    if (
+      !confirm(`Are you sure you want to delete ${selectedIds.length} book(s)?`)
+    )
+      return;
+
+    $.ajax({
+      url: "/adminDiscountBulkDelete",
+      type: "POST",
+      contentType: "application/json",
+      data: JSON.stringify({ discountIds: selectedIds }),
+      success: function (response) {
+        alert("Selected discounts deleted successfully.");
+        window.location.href = "/adminDiscounts";
+      },
+      error: function () {
+        alert("Failed to delete discounts.");
       },
     });
   });
@@ -190,6 +223,36 @@ $(document).ready(function () {
   });
 
   $("#deleteCategoryBtn").click((e) => {
+    if (confirm("Are you sure you want to delete?")) {
+    } else {
+      e.preventDefault();
+    }
+  });
+});
+
+/** Discount Detail Page */
+$(document).ready(function () {
+  // Handle Edit Mode
+  $("#editDiscountBtn").click(function () {
+    $("#discountForm input").prop("disabled", false);
+    $("#bookTitle").prop("disabled", true);
+    $("#editDiscountBtn").addClass("d-none");
+    $("#backDiscountBtn").addClass("d-none");
+    $("#deleteDiscountBtn").addClass("d-none");
+    $("#saveDiscountBtn, #cancelDiscountBtn").removeClass("d-none");
+  });
+
+  // Handle Cancel Edit
+  $("#cancelDiscountBtn").click(function () {
+    $("#discountForm input").prop("disabled", true);
+    $("#editDiscountBtn").removeClass("d-none");
+    $("#backDiscountBtn").removeClass("d-none");
+    $("#deleteDiscountBtn").removeClass("d-none");
+    $("#saveDiscountBtn, #cancelDiscountBtn").addClass("d-none");
+    window.location.reload();
+  });
+
+  $("#deleteDiscountBtn").click((e) => {
     if (confirm("Are you sure you want to delete?")) {
     } else {
       e.preventDefault();

@@ -170,19 +170,22 @@ a.nav-link:hover {
 
 /* adminIndex */
 .booklist-container,
-.categorylist-container {
+.categorylist-container,
+.discountlist-container {
   background-color: white;
   min-height: 100vh;
 }
 .booklist-header,
-.categorylist-header {
+.categorylist-header,
+.discountlist-header {
   padding: 15px 0px;
   padding-left: 4%;
   background-color: #d9d9d9;
 }
 
 .booklist-body,
-.categorylist-body {
+.categorylist-body,
+.discountlist-body {
   box-sizing: border-box;
   height: 130px;
   padding: 15px 0px;
@@ -190,7 +193,8 @@ a.nav-link:hover {
 }
 
 .booklist-body:hover,
-.categorylist-body:hover {
+.categorylist-body:hover,
+.discountlist-body:hover {
   cursor: pointer;
   background-color: #d9d9d9;
 }
@@ -238,14 +242,16 @@ a.nav-link:hover {
 
 /* BookDetailPage */
 .book-detail-btn,
-.category-detail-btn {
+.category-detail-btn,
+.discount-detail-btn {
   background-color: transparent;
   border: 1px solid #881818;
   color: #881818;
 }
 
 .book-detail-btn:hover,
-.category-detail-btn:hover {
+.category-detail-btn:hover,
+.discount-detail-btn:hover {
   background-color: #881818;
   color: white;
 }
@@ -266,7 +272,8 @@ a.nav-link:hover {
 }
 
 /* Category Detail */
-.category-detail-container {
+.category-detail-container,
+.discount-detail-container {
   min-height: 100vh;
 }
 

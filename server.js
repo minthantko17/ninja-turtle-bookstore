@@ -280,12 +280,47 @@ app.post(
   pathMiddleware.staffAuthentication,
   adminDiscountController.createDiscount
 );
+
+app.get(
+  "/adminDiscounts",
+  pathMiddleware.staffAuthentication,
+  adminDiscountController.listDiscounts
+);
+
+app.get(
+  "/adminDiscountDetail/:id",
+  pathMiddleware.staffAuthentication,
+  adminDiscountController.discountDetails
+);
+app.post(
+  "/adminUpdateDiscount/:id",
+  pathMiddleware.staffAuthentication,
+  adminDiscountController.updateDiscount
+);
+app.get(
+  "/adminDeleteDiscount/:id",
+  pathMiddleware.staffAuthentication,
+  adminDiscountController.deleteDiscount
+);
 app.get("/adminLogin", adminAuthenController.getLoginPage);
 app.post("/adminLogin", adminAuthenController.login);
 app.get("/adminLogout", adminAuthenController.logout);
 
-app.post("/adminBookBulkDelete", adminController.bulkDelete);
-app.post("/adminCategoryBulkDelete", adminCategoryController.bulkDelete);
+app.post(
+  "/adminBookBulkDelete",
+  pathMiddleware.staffAuthentication,
+  adminController.bulkDelete
+);
+app.post(
+  "/adminCategoryBulkDelete",
+  pathMiddleware.staffAuthentication,
+  adminCategoryController.bulkDelete
+);
+app.post(
+  "/adminDiscountBulkDelete",
+  pathMiddleware.staffAuthentication,
+  adminDiscountController.bulkDelete
+);
 /** ----------------------------------------------------------------- */
 //User Registration (POST)
 app.post("/registration", userController.registeUser);
