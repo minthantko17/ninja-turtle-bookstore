@@ -66,8 +66,6 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json());
 //app.use(staffSession);
 
-app.use(pathMiddleware.givePath);
-
 app.use(
   session({
     store: sessionStore,
@@ -80,7 +78,7 @@ app.use(
     secure: false,
   })
 );
-
+app.use(pathMiddleware.givePath);
 // Initialize Passport
 app.use(passport.initialize());
 app.use(passport.session());

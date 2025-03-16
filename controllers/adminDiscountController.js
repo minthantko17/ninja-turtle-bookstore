@@ -41,22 +41,27 @@ async function getCreateDiscountForm(req, res) {
 
 async function createDiscount(req, res) {
   const { book_id, discount_percentage, start_date, end_date } = req.body;
+  let errorMessage = "";
+  let successMessage = "";
   try {
     const book = await Book.findById(book_id);
     if (book && book.length > 0) {
       await Discount.deleteByBookId(book_id);
     }
-    await Discount.create({
+    const resultId = await Discount.create({
       book_id,
       discount_percentage,
       start_date,
       end_date,
     });
-    res.redirect("/backOffice");
+    successMessage = `Successfully added discount ID:${resultId}`;
   } catch (err) {
     console.log(err);
-    return res.status(500).send("Internal Error");
+    errorMessage = "Fields cannot be empty.";
   }
+  res.redirect(
+    `/adminDiscounts?success=${successMessage}&error=${errorMessage}`
+  );
 }
 
 async function discountDetails(req, res) {
