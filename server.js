@@ -18,6 +18,8 @@ const adminCategoryController = require("./controllers/adminCategoryControllers"
 const adminAuthenController = require("./controllers/adminAuthenController");
 const profileController = require("./controllers/profileController");
 const db = require("./models/dbConn").dbconnect;
+const categoriesModel = require("./models/categoryModel");
+const Categories = new categoriesModel();
 
 const app = express();
 const PORT = 3000;
@@ -55,6 +57,17 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+app.use(async (req, res, next) => {
+  res.locals.addresses = require("./public/addresses.json");
+  res.locals.members = require("./public/members.json");
+  const categories = await Categories.findAll();
+  res.locals.categories = {};
+  categories.forEach((category) => {
+    const categoryKey = category.name.replace(" ", "").toLowerCase();
+    res.locals.categories[categoryKey] = category.name;
+  });
+  next();
+});
 
 app.use(pathMiddleware.givePath);
 
