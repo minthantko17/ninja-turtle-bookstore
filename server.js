@@ -69,6 +69,8 @@ app.use(async (req, res, next) => {
   next();
 });
 
+app.use(pathMiddleware.givePath);
+
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json());
 //app.use(staffSession);
@@ -147,6 +149,12 @@ passport.deserializeUser((id, done) => {
   });
 });
 
+app.use((req, res, next) => {
+  res.locals.addresses = require("./public/addresses.json");
+  res.locals.members = require("./public/members.json");
+  next();
+});
+
 // Google Auth Routes
 app.get(
   "/auth/google",
@@ -179,8 +187,12 @@ app.get("/", (req, res) => {
   res.render("products", { title: "Home" });
 });
 app.get("/login", (req, res) => {
+  if (req.session.authenticated) {
+    res.redirect("/profile/" + req.session.userId);
+    return;
+  };
   const message = req.query.msg;
-  res.render("login", { title: "Login", message: message });
+  res.render("login", { title: "Login", message: message});
 });
 
 app.get("/signup", (req, res) => {
@@ -193,11 +205,20 @@ app.get("/aboutUs", (req, res) => {
 
 app.get("/products/:category?", productsController.getProducts);
 app.get("/productDetails/:id", productDetailsController.getBookDetails);
-app.get("/cart", cartController.getCartItems);
+app.get("/cart", authen.authentication, cartController.getCartItems);
 app.get("/contact", contactController.renderContact);
 app.get("/map/:id", contactController.renderMap);
 app.post("/search", productsController.searchProducts);
-app.get("/profile/:id", profileController.render);
+app.get("/profile/:id", authen.authentication, profileController.render);
+app.get("/logout", (req, res) => {
+  req.session.destroy((err) => {
+    if (err) {
+      return res.status(500).send("Error logging out");
+    }
+  });
+  res.clearCookie("connect.sid");
+  return res.status(200).send("Logged out");
+});
 
 app.post("/login", async (req, res) => {
   try {
@@ -289,9 +310,9 @@ app.post("/registration", userController.registeUser);
 app.post("/sendEmail", (req, res) =>
   contactController.sendEmail(req, res, transporter)
 );
-app.post("/cart", cartController.addToCart);
-app.post("/profile/:id", profileController.updateProfile);
-app.post("/changePassword/:id", profileController.changePassword);
-app.post("/updateCart", cartController.updateCart);
+app.post("/cart", authen.authentication, cartController.addToCart);
+app.post("/profile/:id", authen.authentication, profileController.updateProfile);
+app.post("/changePassword/:id", authen.authentication, profileController.changePassword);
+app.post('/updateCart', authen.authentication, cartController.updateCart);
 
 app.delete("/cart/:bookId/:bookType", cartController.deleteCartItem);

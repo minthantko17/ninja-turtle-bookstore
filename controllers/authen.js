@@ -37,7 +37,7 @@ exports.userLogin = userLogin;
 
 
 module.exports.authentication = async (req, res, next) => {
-    console.log("Session in authentication: ", req.sessionID);
+    console.log("Session in authentication: ", req.sessionID, req.session.authenticated, req.session.userId);
  
     try {
         // Check if user exists in the database
