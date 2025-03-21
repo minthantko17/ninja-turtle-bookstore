@@ -1,0 +1,25 @@
+<div class="container-fluid about-us-container">
+    <h1>About Us</h1>
+    <div class="about-us-box">
+        <p class="body-text-medium">Welcome to <b>Ninja Turtles Bookstore</b>, a heaven for book lovers and curious 
+            minds. We offer a carefully curated selection of classics, bestsellers, and 
+            hidden gems across all genres.
+        </p>
+        <p class="disclaimer-text">Disclaimer: This website was created as part of the SE 262: Frontend and Web Development 
+            Foundation Course term project. 
+        </p>
+        <div class="row">
+            <% members.forEach((member) => { %>
+                <div class="col about-us-content-container">
+                    <img src=<%= member.img %> alt="">
+                    <h3><%= member.name %></h3>
+                    <p>ID: <%= member.id %></p>
+                    <p> <%= member.mail %></p>
+                    <a href=<%= member.mailto %>>
+                        <button class="send-msg-btn" type="button">Send Message</button>
+                    </a>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+</div>

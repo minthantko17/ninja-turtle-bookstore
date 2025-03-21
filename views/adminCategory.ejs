@@ -1,0 +1,87 @@
+<% if (successMessage) { %>
+    <div class="alert alert-success create-book-alert" role="alert">
+        <%= successMessage %>
+    </div>
+    <% } %>
+
+        <% if (errorMessage) { %>
+            <div class="alert alert-danger create-book-alert" role="alert">
+                <%= errorMessage %>
+            </div>
+
+            <% } %>
+                <% if (queryObj.delete) { %>
+                    <div class="alert alert-success create-book-alert" role="alert">
+                        <%= queryObj.delete %>
+                    </div>
+                    <% } %>
+
+                        <div class="bulk-delete-btn-container " id="deleteButtonContainer" style="display: none;">
+                            <button class="btn btn-danger bulk-delete-btn-category" id="bulkDeleteBtn">Delete
+                                Selected categories </button>
+                        </div>
+
+                        <div class="container-fluid categorylist-container">
+                            <div class="categorylist-header row">
+                                <div class="select-all col-3 col-md-1">
+                                    <input type="checkbox" name="" id="" class="select-all-items">
+                                </div>
+                                <div class="id-header col-2 d-md-block d-none">
+                                    ID
+                                </div>
+                                <div class="name-header col-6 col-md-3">
+                                    Category Name
+                                </div>
+                                <div class="description-header col-4 d-md-block d-none">
+                                    Description
+                                </div>
+                                <div class="options col-3 text-center">
+
+
+                                </div>
+                            </div>
+                            <hr class="opacity-0 mt-0">
+                            <% if (categories.length==0) { %>
+                                <h2>Category not found</h2>
+                                <% } %>
+                                    <% categories.forEach(category=> { %>
+
+                                        <div class="categorylist-body row d-flex align-content-center"
+                                            id="<%= category.category_id %>">
+                                            <div class="select-book col-3 col-md-1">
+                                                <input type="checkbox" name="bookIds" id="" class="select-item"
+                                                    value="<%= category.category_id %>">
+                                            </div>
+                                            <div class="category-id col-2 d-md-block d-none">
+                                                <%= category.category_id %>
+                                            </div>
+                                            <div class="category-name col-6 col-md-3">
+                                                <%= category.name %>
+                                            </div>
+                                            <div class="category-description col-4 d-md-block d-none">
+                                                <%= category.description %>
+                                            </div>
+                                            <div class="options col-2 text-center">
+                                                <div class="dropdown see-more-dropdown">
+                                                    <button class="btn btn-light border-0 three-dot-btn" type="button"
+                                                        id="dropdownMenuButton" data-bs-toggle="dropdown"
+                                                        aria-expanded="false">
+                                                        &#x22EF; <!-- Horizontal Ellipsis -->
+                                                    </button>
+                                                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                        <li><a class="dropdown-item"
+                                                                href="/categoryDetail/<%= category.category_id %>">View</a>
+                                                        </li>
+                                                        <li><a class="dropdown-item dropDeleteBtn"
+                                                                id="<%= category.category_id %>"
+                                                                onclick="return confirm('Are you sure you want to delete this?');"
+                                                                href="/deleteCategory/<%= category.category_id %>">Delete</a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <hr>
+                                        <% }) %>
+                        </div>

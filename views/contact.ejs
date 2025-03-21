@@ -41,4 +41,38 @@
             </iframe>
         </div>
     </div>
+
+    <div class="contact-form-container">
+        <h2>Contact Us</h2>
+        <div class="alert-container"></div>
+        <form id="contact-form" action="/sendEmail" method="POST">
+            <div class="form-group">
+                <div class="row mb-3">
+                    <label for="name" class="col-sm-2 col-form-label">Name:</label>
+                    <div class="col-sm-10">
+                        <input type="text" id="name" name="name" class="form-control" placeholder="Name" required>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label for="email" class="col-sm-2 col-form-label">Email:</label>
+                    <div class="col-sm-10">
+                        <input type="email" id="email" name="email" class="form-control" placeholder="address@example.com" required>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label for="subject" class="col-sm-2 col-form-label">Subject:</label>
+                    <div class="col-sm-10">
+                        <input type="text" id="subject" name="subject" class="form-control" placeholder="Subject" required>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label for="message" class="col-sm-2 col-form-label">Message:</label>
+                    <div class="col-sm-10">
+                        <textarea id="message" name="message" class="form-control" placeholder="Message" required></textarea>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="button1" id="send-message-btn">Send Message</button>
+        </form>
+    </div>
 </div>

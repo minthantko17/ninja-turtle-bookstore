@@ -118,13 +118,20 @@ const getProducts = async (req, res) => {
     let { category } = req.params;
     const sortby = req.query.sort;
     let page = req.query.page;
+    const search = req.query.search;
     if (!category)
         category = "";
     if (!page)
         page = 1;
     const title = getTitle(category);
     const selected = selectSideMenu(category);
-    const books = await getBooks(category);
+    let books;
+    if (search) {
+        const searchTerm = search.toLowerCase();
+        books = await bookModel.search({ searchTerm });
+    } else {
+        books = await getBooks(category);
+    }
     const booksPerPage = 12;
     const lastPage = Math.ceil(books.length / booksPerPage);
     const neighborPages = getNeightborPages(page, lastPage);
@@ -132,7 +139,7 @@ const getProducts = async (req, res) => {
     sortBooks(sortby, books);
     const selectedBooks = books.slice((page - 1) * booksPerPage, page * booksPerPage);
     res.render("products", {
-        title: title,
+        title: search ? `Search Results for "${search}"` : title,
         selected: selected,
         books: selectedBooks,
         sortbyTitle: getSortByTitle(sortby),
@@ -142,6 +149,12 @@ const getProducts = async (req, res) => {
     });
 };
 
+const searchProducts = async (req, res) => {
+    const search = req.body.search;
+    res.redirect(`/products?search=${search}`);
+};
+
 module.exports = {
     getProducts,
+    searchProducts,
 };

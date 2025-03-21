@@ -1,4 +1,8 @@
-<div class="container-fluid cart-container row">
+<script>
+    const cartItems= <%- JSON.stringify(cartItems)%>;
+</script>
+
+<div class="container-fluid cart-container row" id="cart-page">
     <h1 class="color-primary col-12">CART</h1>
 
     <div class="cart-list-container col-12 col-md-8 col-lg-8">
@@ -13,8 +17,44 @@
             </div>
 
             <div class="cart-list-body row">
+                <!-- require loop -->
+                 <% cartItems.forEach((element, index) => { %>
+                    <%- include('partials/cartItem',{cartItem: element, index: index}) %>
+                 <% }); %>
             </div>
 
         </div>
     </div>
+
+    <div class="cart-summary-container col-12 col-md-4 col-lg-4">
+        <div class="order-summary-box">
+            <div class="order-summary-header h3">Order Summary</div>
+            <div class="order-summary-body">
+                <div class="order-summary-row body-text-small">
+                    <span>Subtotal</span>
+                    <span id="order-summary-subtotal-price">$ 0.00</span>
+                </div>
+                <div class="order-summary-row body-text-small">
+                    <span>Discount</span>
+                    <span id="order-summary-discount-price">$ 0.00</span>
+                </div>
+                <div class="line"></div>
+                <div class="order-summary-row body-text-medium">
+                    <span>Total</span>
+                    <span id="order-summary-total-price">$ 0.00</span>
+                </div>
+
+                <div class="button1 checkout-btn"> Checkout </div>
+                <div class="button1 continue-shopping-btn">Continue Shopping</div>
+                
+
+                
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
+
+
