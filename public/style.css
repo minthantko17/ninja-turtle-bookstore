@@ -822,6 +822,11 @@ h3{
     background-color: #A52A2A;
 }
 
+.cart-quantity-subtotal-container{
+    height: auto;
+    align-self: center;
+}
+
 @media screen and (max-width: 992px) {
     .cart-container{
         width: 95%;
@@ -853,13 +858,33 @@ h3{
         padding: 2px;
     }
     .cart-container .cart-book-image img{
-        height: 50px;
+        height: 60px;
     }
     .cart-container .cart-quantity-selector-btn-container{
         /* order: 2; */
     }
     .cart-container .cart-book-subtotal{
         /* order:1; */
+    }
+
+    .cart-quantity-subtotal-container .row {
+        display: flex;
+        flex-direction: column-reverse;
+        justify-content: center;
+    }
+
+    .cart-container .quantity-selector-btn{
+        width: 100px;
+    }
+    .cart-container .quantity-selector-btn-minus,
+    .cart-container .quantity-selector-btn-plus{
+        width: 25px;
+    }
+    .cart-container .quantity-selector-btn-number{
+        width: 50px;
+    }
+    .cart-book-subtotal{
+        line-height: 0px;
     }
 }
 
@@ -1384,7 +1409,7 @@ ul.pagination li .fa-ellipsis-h {
     h2 {
         font-size: 24px;
     }
-    .body-text-small {
+    .login-container .body-text-small {
         font-size: 12px;
     }
     .google-btn-box {
