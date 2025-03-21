@@ -91,7 +91,7 @@ h3{
 .button1{
     display: inline-block;
     width: fit-content;
-    min-width: 170px;
+    min-width: 160px;
     height: 50px;
     border: 1px solid black;
     border-radius: 50px;
@@ -492,7 +492,7 @@ h3{
 
 .pdp-choice-buttons, .pdp-condition-buttons{
     display: inline-flex;
-    width: 350px;
+    width: 65%;
     justify-content: space-evenly;
 }
 
@@ -552,12 +552,17 @@ h3{
     display: flex;
     justify-content:space-evenly;
     margin-top: 40px;
+    flex-wrap: wrap;
 }
 
 .pdp-action-buttons .button1,
 .pdp-action-buttons .button2{
     background-color: #881818;
     color: white;
+    flex: 0.3;
+    text-align: center;
+    /* padding: 10px; */
+    margin: 5px;
 }
 
 .pdp-book-description{
@@ -576,9 +581,12 @@ h3{
 }
 
 @media screen and (max-width: 992px) {
+    .productDetails-container{
+        width: 90%;
+    }
     .pdp-choice-buttons, .pdp-condition-buttons{
-        display:flex;
-        width: 100%;
+        /* display:flex; */
+        width: 60%;
         justify-content: space-around;
     }
     .pdp-product-selections{
@@ -594,6 +602,26 @@ h3{
         margin: auto;
     }
 }
+
+@media screen and (max-width: 576px) {
+    .pdp-choice-buttons, .pdp-condition-buttons{
+        display:flex;
+        width: 100%;
+    }
+    .productDetails-container{
+        width: 95%;
+    }
+    .pdp-action-buttons {
+        flex-direction: column; 
+        align-items: center; 
+    }
+    .pdp-action-buttons .button1,
+    .pdp-action-buttons .button2 {
+        flex: 1;
+        width: 90%;
+    }
+}
+
 /* ================================================== */
 
 
@@ -1337,11 +1365,11 @@ ul.pagination li .fa-ellipsis-h {
     margin: 0 auto;
 }
 
-.profile-container h1, .profile-container h2 {
+.profile-container h1, .profile-container h2, .logout-container h2 {
     margin: 20px 0;
 }
 
-.profile-container .profile-info, .profile-container .change-password-form {
+.profile-container .profile-info, .profile-container .change-password-form, .logout-container {
     width: 90%;
     margin: 20px auto;
     background-color: white;
@@ -1364,7 +1392,7 @@ ul.pagination li .fa-ellipsis-h {
     margin: 20px 0;
 }
 
-.profile-info button, .change-password-form button {
+.profile-container button {
     height: 40px;
     width: fit-content;
     background-color: #881818;
@@ -1375,7 +1403,7 @@ ul.pagination li .fa-ellipsis-h {
     margin: 30px;
 }
 
-.profile-info button:hover, .change-password-form button:hover {
+.profile-container button:hover {
     background-color: white;
     color: #881818;
 }
