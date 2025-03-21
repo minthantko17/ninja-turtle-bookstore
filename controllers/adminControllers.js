@@ -83,9 +83,9 @@ async function viewBookDetails(req, res) {
   //modify date format
   const dateStr = bookDetails.publication_date + "";
   const date = new Date(dateStr);
-  const formattedDate = `${date.getUTCFullYear()}-${(date.getUTCMonth() + 1)
+  const formattedDate = `${date.getFullYear()}-${(date.getMonth() + 1)
     .toString()
-    .padStart(2, "0")}-${date.getUTCDate().toString().padStart(2, "0")}`;
+    .padStart(2, "0")}-${date.getDate().toString().padStart(2, "0")}`;
   bookDetails.publication_date = formattedDate;
   // console.log(bookDetails);
 

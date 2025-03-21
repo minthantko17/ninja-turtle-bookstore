@@ -40,7 +40,7 @@ async function getCreateDiscountForm(req, res) {
 }
 
 async function createDiscount(req, res) {
-  const { book_id, discount_percentage, start_date, end_date } = req.body;
+  let { book_id, discount_percentage, start_date, end_date } = req.body;
   let errorMessage = "";
   let successMessage = "";
   try {
@@ -48,6 +48,8 @@ async function createDiscount(req, res) {
     if (book && book.length > 0) {
       await Discount.deleteByBookId(book_id);
     }
+    start_date = changeInsertDateFormat(start_date);
+    end_date = changeInsertDateFormat(end_date);
     const resultId = await Discount.create({
       book_id,
       discount_percentage,
@@ -168,10 +170,21 @@ async function discountsWithBookName() {
 function changeDateFormat(dateString) {
   const dateStr = dateString + "";
   const date = new Date(dateStr);
-  const formattedDate = `${date.getUTCFullYear()}-${(date.getUTCMonth() + 1)
+  const formattedDate = `${date.getFullYear()}-${(date.getMonth() + 1)
     .toString()
-    .padStart(2, "0")}-${date.getUTCDate().toString().padStart(2, "0")}`;
+    .padStart(2, "0")}-${date.getDate().toString().padStart(2, "0")}`;
+
+  console.log("Unprocess date:" + dateStr);
+  console.log("Processed Date:" + formattedDate);
   return formattedDate;
+}
+
+function changeInsertDateFormat(dateString) {
+  console.log("Normal date string:" + dateString);
+  const date = new Date(dateString); // Convert string to Date
+  const utcDate = date.toISOString().split("T")[0];
+  console.log("Processed datestring:" + utcDate);
+  return utcDate;
 }
 
 module.exports = {
