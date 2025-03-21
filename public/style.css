@@ -822,6 +822,47 @@ h3{
     background-color: #A52A2A;
 }
 
+@media screen and (max-width: 992px) {
+    .cart-container{
+        width: 95%;
+    }
+}
+
+/* @media screen and (max-width: 769px){
+
+} */
+
+@media screen and (max-width: 576px) {
+    .cart-container{
+        width: 100%;
+        padding: 0;
+    }
+    .cart-container .h3{
+        font-size: 18px;
+    }
+    #cart-list-header-quantity{
+        display: none;
+    }
+    #cart-list-header-subtotal{
+        /* margin: 0; */
+        padding: 0;
+    }
+    
+    .cart-container .checkbox,
+    .cart-container .cart-book-image{
+        padding: 2px;
+    }
+    .cart-container .cart-book-image img{
+        height: 50px;
+    }
+    .cart-container .cart-quantity-selector-btn-container{
+        /* order: 2; */
+    }
+    .cart-container .cart-book-subtotal{
+        /* order:1; */
+    }
+}
+
 
 /* ================================================= */
 
