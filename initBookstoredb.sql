@@ -1,3 +1,5 @@
+GRANT ALL PRIVILEGES ON bookstoredb.* TO 'ninjaturtle'@'%';
+FLUSH PRIVILEGES;
 CREATE DATABASE if not exists bookstoredb;
 use bookstoredb;
 
@@ -42,7 +44,7 @@ CREATE TABLE if not exists users (
     name VARCHAR(100) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
-    google_id VARCHAR(255) NOT NULL,
+    google_id VARCHAR(255) NULL,
     first_name VARCHAR(255) NULL,
     last_name VARCHAR(255) NULL,
 	address varchar(255) NULL,
@@ -90,7 +92,7 @@ CREATE TABLE staff (
     updated_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
------------------------------------------------------------------
+
 INSERT INTO categories (name, description)
 VALUES 
     ('Comedy', 'Books that are humorous and entertaining'),
@@ -101,7 +103,7 @@ VALUES
     ('Horror', 'Books that evoke fear and suspense'),
     ('Mystery', 'Books focused on crime, investigations, and puzzles'),
     ('Romance', 'Books about love and relationships');
-----------------------------------------------------
+
 
 -- insert comedy books
 INSERT INTO books (title, author, stock, descriptions, image_url, page_count, isbn, dimension, languages, publisher, publication_date, soft_new_price, soft_used_price, hard_new_price, hard_used_price)
@@ -127,7 +129,7 @@ VALUES
 ('My Family and Other Animals', 'Gerald Durrell', 10, 'My Family and Other Animals is a comedic memoir that recounts Gerald Durrell’s childhood experiences on the Greek island of Corfu in the 1930s. Durrell, a budding naturalist, vividly describes the island’s rich wildlife, eccentric locals, and, most importantly, his wildly unconventional family. His mother is a well-meaning but slightly oblivious widow, his eldest brother, Larry, is a pompous intellectual, and his siblings are equally peculiar in their own ways. The book is filled with humorous anecdotes, from encounters with exotic animals to chaotic family disputes. Durrell’s witty and descriptive prose brings Corfu to life, making it feel like a paradise teeming with absurdity and wonder. The novel is not just a hilarious family portrait but also a celebration of nature and curiosity, offering a delightful mix of humor and nostalgia.', 'animal.jpg', 320, '9780142004418', '8.0 x 5.2 x 0.9 in', 'English', 'Penguin Books', '2004-08-31', 11.99, 7.99, 18.99, 14.49),
 
 ('The Princess Bride', 'William Goldman', 10, 
-'The Princess Bride is a whimsical fantasy novel that blends adventure, romance, and comedy in a story filled with memorable characters and quotable lines. It follows the tale of Westley, a young farm boy turned dashing hero, who must rescue his true love, Princess Buttercup, from an unwanted marriage to Prince Humperdinck. Along the way, they are pursued by a host of colorful villains, including the intelligent Sicilian, Vizzini, the giant Fezzik, and the skilled swordsman Inigo Montoya, who seeks revenge for his father’s murder. Goldman\'s masterful narration, filled with humor, satire, and twists, makes this a classic that has been beloved by readers and adapted into a cult-hit film.', 
+'The Princess Bride is a whimsical fantasy novel that blends adventure, romance, and comedy in a story filled with memorable characters and quotable lines. It follows the tale of Westley, a young farm boy turned dashing hero, who must rescue his true love, Princess Buttercup, from an unwanted marriage to Prince Humperdinck. Along the way, they are pursued by a host of colorful villains, including the intelligent Sicilian, Vizzini, the giant Fezzik, and the skilled swordsman Inigo Montoya, who seeks revenge for his father’s murder. Goldman’s masterful narration, filled with humor, satire, and twists, makes this a classic that has been beloved by readers and adapted into a cult-hit film.', 
 'Princess.jpg', 400, '9780156035219', '8.0 x 5.3 x 1.2 in', 'English', 'Harcourt', '2003-02-04', 13.99, 9.99, 21.99, 16.99),
 ('The Unlikely Pilgrimage of Harold Fry', 'Rachel Joyce', 8, 
 'Harold Fry, a retired Englishman, embarks on a spontaneous journey across the country to visit an old friend, Queenie, who is dying in a hospice. This quirky, touching, and darkly humorous novel takes us through Harold’s strange and enlightening pilgrimage, revealing the complexities of his past, his relationship with his wife Maureen, and the absurdity of life’s little moments. What starts as a ridiculous notion soon turns into a soul-searching journey that changes Harold—and everyone around him—in unexpected ways. Joyce’s witty yet tender storytelling touches on themes of redemption, love, and second chances, all while maintaining a comedic edge.', 
@@ -147,20 +149,20 @@ VALUES
  
  INSERT INTO books (title, author, stock, descriptions, image_url, page_count, isbn, dimension, languages, publisher, publication_date, soft_new_price, soft_used_price, hard_new_price, hard_used_price)
 VALUES
-('Charlotte\'s Web', 'E.B. White', 10, 
-'Charlotte\'s Web is a heartwarming story about a young girl named Fern and her pet pig, Wilbur. When Wilbur is sold to a nearby farm, Fern is heartbroken, but Wilbur soon makes a new friend in Charlotte, a wise and kind-hearted spider who lives in the barn. Charlotte is determined to save Wilbur from the slaughterhouse, and she uses her web to write messages that attract attention and create a miracle. The themes of friendship, loyalty, and the cycle of life are explored in a way that resonates with both children and adults. It’s a timeless story about compassion, selflessness, and the bonds of love.', 
+('Charlotte’s Web', 'E.B. White', 10, 
+'Charlotte’s Web is a heartwarming story about a young girl named Fern and her pet pig, Wilbur. When Wilbur is sold to a nearby farm, Fern is heartbroken, but Wilbur soon makes a new friend in Charlotte, a wise and kind-hearted spider who lives in the barn. Charlotte is determined to save Wilbur from the slaughterhouse, and she uses her web to write messages that attract attention and create a miracle. The themes of friendship, loyalty, and the cycle of life are explored in a way that resonates with both children and adults. It’s a timeless story about compassion, selflessness, and the bonds of love.', 
 'charlottesweb.jpg', 192, '9780064400558', '7.5 x 5.3 x 0.6 in', 'English', 'HarperCollins', '1952-10-15', 6.99, 4.99, 12.99, 9.99),
 ('The Lion, the Witch and the Wardrobe', 'C.S. Lewis', 12, 
-'The Lion, the Witch and the Wardrobe is the first book in C.S. Lewis\'s beloved Narnia series. It tells the story of four children—Peter, Susan, Edmund, and Lucy—who are sent to the countryside during World War II. There, they discover a magical wardrobe that leads to the land of Narnia, a world ruled by the evil White Witch. With the help of the noble lion Aslan, the children embark on an adventure to free Narnia from the Witch’s rule. Themes of bravery, sacrifice, and good vs. evil resonate throughout the story, making it an unforgettable read for young and old alike.', 
+'The Lion, the Witch and the Wardrobe is the first book in C.S. Lewis’s beloved Narnia series. It tells the story of four children—Peter, Susan, Edmund, and Lucy—who are sent to the countryside during World War II. There, they discover a magical wardrobe that leads to the land of Narnia, a world ruled by the evil White Witch. With the help of the noble lion Aslan, the children embark on an adventure to free Narnia from the Witch’s rule. Themes of bravery, sacrifice, and good vs. evil resonate throughout the story, making it an unforgettable read for young and old alike.', 
 'lionwitchwardrobe.jpg', 208, '9780064471046', '7.8 x 5.3 x 0.6 in', 'English', 'HarperCollins', '1950-10-16', 7.99, 5.99, 14.99, 11.99),
 ('Winnie-the-Pooh', 'A.A. Milne', 15, 
-'Winnie-the-Pooh is a classic children\'s book that tells the adventures of a lovable bear and his friends in the Hundred Acre Wood. The story introduces readers to Pooh, Piglet, Eeyore, Tigger, and Christopher Robin, who share in adventures that explore friendship, kindness, and the simple joys of life. The book is filled with gentle humor and timeless wisdom, making it a favorite of both children and adults. A.A. Milne’s charming storytelling and E.H. Shepard’s delightful illustrations bring this magical world to life, offering a perfect escape for readers of all ages.', 
+'Winnie-the-Pooh is a classic children’s book that tells the adventures of a lovable bear and his friends in the Hundred Acre Wood. The story introduces readers to Pooh, Piglet, Eeyore, Tigger, and Christopher Robin, who share in adventures that explore friendship, kindness, and the simple joys of life. The book is filled with gentle humor and timeless wisdom, making it a favorite of both children and adults. A.A. Milne’s charming storytelling and E.H. Shepard’s delightful illustrations bring this magical world to life, offering a perfect escape for readers of all ages.', 
 'winniethepooh.jpg', 160, '9780525457232', '7.5 x 5.0 x 0.5 in', 'English', 'Dutton Books', '1926-10-14', 8.99, 6.99, 13.99, 10.99),
 ('Matilda', 'Roald Dahl', 18, 
 'Matilda is a brilliant young girl with a love for reading, but she is constantly mistreated by her neglectful parents and cruel headmistress, Miss Trunchbull. Despite her challenging circumstances, Matilda discovers she has extraordinary telekinetic powers. She befriends her kind teacher Miss Honey, and together they confront Miss Trunchbull to bring justice and happiness to their school. This beloved story by Roald Dahl celebrates the power of kindness, intelligence, and the importance of standing up for what is right. With its whimsical humor and clever characters, Matilda has become a cherished classic for children and families.', 
 'matilda.jpg', 240, '9780142410370', '7.7 x 5.1 x 0.7 in', 'English', 'Puffin Books', '1988-09-01', 9.99, 7.99, 15.99, 12.99),
-('Harry Potter and the Sorcerer\'s Stone', 'J.K. Rowling', 20, 
-'Harry Potter and the Sorcerer\'s Stone is the magical start to the globally famous Harry Potter series. The book introduces Harry, an ordinary boy who discovers on his 11th birthday that he is a wizard. He attends Hogwarts School of Witchcraft and Wizardry, where he makes new friends and uncovers dark secrets surrounding his past. Throughout his first year at Hogwarts, Harry faces challenges, learns about friendship, and comes to terms with his identity. With elements of magic, mystery, and adventure, this book has captivated readers of all ages, making Harry Potter an enduring cultural phenomenon.', 
+('Harry Potter and the Sorcerer’s Stone', 'J.K. Rowling', 20, 
+'Harry Potter and the Sorcerer’s Stone is the magical start to the globally famous Harry Potter series. The book introduces Harry, an ordinary boy who discovers on his 11th birthday that he is a wizard. He attends Hogwarts School of Witchcraft and Wizardry, where he makes new friends and uncovers dark secrets surrounding his past. Throughout his first year at Hogwarts, Harry faces challenges, learns about friendship, and comes to terms with his identity. With elements of magic, mystery, and adventure, this book has captivated readers of all ages, making Harry Potter an enduring cultural phenomenon.', 
 'harrypotter1.jpg', 320, '9780590353427', '8.0 x 5.3 x 0.9 in', 'English', 'Scholastic', '1997-09-01', 12.99, 9.99, 19.99, 15.99),
 
 ('The Very Hungry Caterpillar', 'Eric Carle', 15, 
@@ -189,10 +191,10 @@ VALUES
 
 ('The Gruffalo', 'Julia Donaldson', 15,
 'The Gruffalo is an imaginative rhyming tale about a clever mouse who outsmarts various predators by inventing stories about a terrifying creature called the Gruffalo—only to discover that this creature is real! As the mouse navigates encounters with foxes who want to eat him along with owls and snakes—and eventually meets up with none other than Gruffalo himself—the story unfolds into an exciting adventure filled with humor where wit triumphs over fearsome challenges faced along this journey! Julia Donaldson’s engaging storytelling combined with Axel Scheffler’s delightful illustrations creates an unforgettable reading experience perfect for young audiences looking for fun-filled narratives packed full of excitement while imparting valuable lessons on courage amidst adversity—making it one delightful read parents can enjoy sharing together too!', 
-'gruffalo.jpg', 32,'9780142403877','9.4 x 6.2 x 0.3','English','Macmillan Children\'s Books','1999-01-01',8.49,6.49,13.99,10.49),
+'gruffalo.jpg', 32,'9780142403877','9.4 x 6.2 x 0.3','English','Macmillan Children’s Books','1999-01-01',8.49,6.49,13.99,10.49),
 
-('Oh, The Places You\'ll Go!', 'Dr. Seuss', 22,
-'Oh! The Places You\'ll Go! is an inspiring book written by Dr.Seuss that encourages children (and adults!) alike to explore life’s many opportunities while facing challenges head-on with confidence & resilience throughout their journey! It begins by acknowledging how life can be unpredictable—filled with ups & downs—but reassures readers they have what it takes within themselves no matter where they end up going next—from exciting adventures abroad or simply navigating everyday obstacles at home; every page offers wisdom wrapped up within whimsical rhymes accompanied by vibrant illustrations showcasing colorful landscapes inviting exploration ahead! This beloved classic resonates deeply especially during milestone moments like graduations or new beginnings making it perfect gift choice celebrating growth & potential found within each individual—a true testament reminding us all we hold power over our destinies!', 
+('Oh, The Places You’ll Go!', 'Dr. Seuss', 22,
+'Oh! The Places You’ll Go! is an inspiring book written by Dr.Seuss that encourages children (and adults!) alike to explore life’s many opportunities while facing challenges head-on with confidence & resilience throughout their journey! It begins by acknowledging how life can be unpredictable—filled with ups & downs—but reassures readers they have what it takes within themselves no matter where they end up going next—from exciting adventures abroad or simply navigating everyday obstacles at home; every page offers wisdom wrapped up within whimsical rhymes accompanied by vibrant illustrations showcasing colorful landscapes inviting exploration ahead! This beloved classic resonates deeply especially during milestone moments like graduations or new beginnings making it perfect gift choice celebrating growth & potential found within each individual—a true testament reminding us all we hold power over our destinies!', 
 'placesyoullgo.jpg',56,'9780679805274','9.1x 6.1x 0.4','English','Random House Books for Young Readers','1990-02-03',11.99,8.49,17.99,14.49),
 
 ('The Cat in the Hat', 'Dr.Seuss',30,
