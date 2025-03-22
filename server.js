@@ -166,6 +166,8 @@ app.get(
   passport.authenticate("google", { failureRedirect: "/login" }),
   (req, res) => {
     console.log("Authentication complete");
+    req.session.authenticated = true;
+    req.session.userId = req.user.id;
     res.redirect("/products");
   }
 );

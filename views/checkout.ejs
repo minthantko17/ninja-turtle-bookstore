@@ -10,11 +10,11 @@
                 <div class="row">   
                     <div class="col mb-3 user-input-box">
                         <label for="" class="form-label body-text-small">First Name<span class="color-primary"> *</span></label>
-                        <input type="text" class="form-control body-text-small" id="shippingFirstName" name="shippingFirstName" placeholder="Your Name">
+                        <input type="text" class="form-control body-text-small" id="shippingFirstName" name="shippingFirstName" placeholder="Your Name" value="<%= userData.first_name %>">
                     </div>
                     <div class="col mb-3 user-input-box">
                         <label for="" class="form-label body-text-small">Last Name<span class="color-primary"> *</span></label>
-                        <input type="text" class="form-control body-text-small" id="shippingLastName" name="shippingLastName" placeholder="Your Last Name">
+                        <input type="text" class="form-control body-text-small" id="shippingLastName" name="shippingLastName" placeholder="Your Last Name" value="<%= userData.last_name %>">
                     </div>
                 </div>
 
@@ -22,18 +22,18 @@
                 <div class="row">
                     <div class="col mb-3 user-input-box">
                         <label for="" class="form-label body-text-small">Email Address<span class="color-primary"> *</span></label>
-                        <input type="text" class="form-control body-text-small" id="shippingEmail" name="shippingEmail" placeholder="Example@email.com" required>
+                        <input type="text" class="form-control body-text-small" id="shippingEmail" name="shippingEmail" placeholder="Example@email.com" value="<%= userData.email %>" required>
                     </div>
                     <div class="col mb-3 user-input-box">
                         <label for="" class="form-label body-text-small">Phone Number<span class="color-primary"> *</span></label>
-                        <input type="number" class="form-control body-text-small no-spinner" id="shippingPhone" name="shippingPhone" placeholder="0xx-xxx-xxxx" inputmode="numeric" pattern="[0-9]*" required>
+                        <input type="number" class="form-control body-text-small no-spinner" id="shippingPhone" name="shippingPhone" placeholder="0xx-xxx-xxxx" inputmode="numeric" pattern="[0-9]*" value="<%= userData.phone %>" required>
                     </div>
                 </div>
 
                 <!-- row 3 -->
                 <div class="mb-3 user-input-box">
                     <label for="" class="form-label body-text-small">Address<span class="color-primary"> *</span></label>
-                    <input type="text" class="form-control body-text-small" id="shippingAddress" name="shippingAddress" placeholder="Your Address" required>
+                    <input type="text" class="form-control body-text-small" id="shippingAddress" name="shippingAddress" placeholder="Your Address" value="<%= userData.address %>" required>
                 </div>
 
                 <!-- row 4 -->
@@ -44,7 +44,7 @@
                     </div>
                     <div class="col mb-3 user-input-box">
                         <label for="" class="form-label body-text-small">State/ Province<span class="color-primary"> *</span></label>
-                        <input type="text" class="form-control body-text-small" id="shippingProvince" name="shippingProvince" placeholder="Your State/ Province" required>
+                        <input type="text" class="form-control body-text-small" id="shippingProvince" name="shippingProvince" placeholder="Your State/ Province" value="<%= userData.province %>" required>
                     </div>
                 </div>
 
@@ -52,11 +52,11 @@
                 <div class="row">
                     <div class="col mb-3 user-input-box">
                         <label for="" class="form-label body-text-small">District<span class="color-primary"> *</span></label>
-                        <input type="text" class="form-control body-text-small" id="shippingDistrict" name="shippingDistrict" placeholder="Your District" required>
+                        <input type="text" class="form-control body-text-small" id="shippingDistrict" name="shippingDistrict" placeholder="Your District" value="<%= userData.district %>" required>
                     </div>
                     <div class="col mb-3 user-input-box">
                         <label for="" class="form-label body-text-small">Subdistrict<span class="color-primary"> *</span></label>
-                        <input type="text" class="form-control body-text-small" id="shippingSubdistrict" name="shippingSubdistrict" placeholder="Your Subdistrict" required>
+                        <input type="text" class="form-control body-text-small" id="shippingSubdistrict" name="shippingSubdistrict" placeholder="Your Subdistrict" value="<%= userData.subdistrict %>" required>
                     </div>
                 </div>
 
@@ -64,7 +64,7 @@
                 <div class="row">
                     <div class="col mb-3 user-input-box">
                         <label for="" class="form-label body-text-small">Postcode<span class="color-primary"> *</span></label>
-                        <input type="number" class="form-control body-text-small" id="shippingPostcode" name="shippingPostcode" placeholder="xxxxx" required>
+                        <input type="number" class="form-control body-text-small" id="shippingPostcode" name="shippingPostcode" placeholder="xxxxx" value="<%= userData.postcode %>" required>
                     </div>
                      <div class="col"></div>
                 </div>
@@ -152,7 +152,7 @@
                 <div style="text-align: center;" class="col order-summary-titles"></div>
                 <div style="text-align: right;" class="col order-summary-titles" id="total-fee">$64</div>
             </div>
-            <button class="purchase-btn">Purchase</button>
+            <button type="submit" class="purchase-btn">Purchase</button>
             <button class="continue-btn">Continue Shopping</button>
         </div>
     </div>

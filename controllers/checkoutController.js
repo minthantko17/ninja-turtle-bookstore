@@ -1,5 +1,7 @@
 const CartItemModel = require('../models/cartItemModel');
 const DiscountModel = require('../models/discountModel');
+const UserModel = require("../models/userModel");
+const userModel = new UserModel();
 function checkBookPrice(book, bookType){
         switch(bookType){
             case "hard_new":
@@ -37,10 +39,19 @@ exports.getCheckoutItems=async(req, res)=>{
         }
         
     }
-    
+
+    const uid = req.session.userId;
+    let userData = await userModel.findById(uid);
+    if (!userData) {
+        res.status(404).send("User not found");
+        return;
+    }
+    userData = userData[0];
     res.render('checkout', {
         title: 'Checkout', 
-        checkoutItems: checkoutItems 
+        checkoutItems: checkoutItems,
+        uid: uid,
+        userData: userData,
     });
 }
 
