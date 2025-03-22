@@ -375,4 +375,8 @@ app.post("/updateCart", authen.authentication, cartController.updateCart);
 
 app.delete("/cart/:bookId/:bookType", cartController.deleteCartItem);
 
+app.post("/checkout", (req, res) => {
+  // Handle form submission
+  res.redirect("/");
+});
 app.delete("/checkout", checkoutController.deleteCheckoutItem);

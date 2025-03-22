@@ -1,20 +1,19 @@
-<div class="container-fluid checkout-container">
-    <h1>Checkout</h1>
-    <div class="row">
-        <!-- left big column -->
-        <div class="col-lg col-12">
-            <h3>Shipping Address</h3>
-            <form id="shipping-address-form" action="">
-                
+<form id="shipping-address-form" action="/checkout" method="post">
+    <div class="container-fluid checkout-container">
+        <h1>Checkout</h1>
+        <div class="row">
+            <!-- left big column -->
+            <div class="col-lg col-12">
+                <h3>Shipping Address</h3>
                 <!-- row 1 -->
                 <div class="row">   
                     <div class="col mb-3 user-input-box">
                         <label for="" class="form-label body-text-small">First Name<span class="color-primary"> *</span></label>
-                        <input type="text" class="form-control body-text-small" id="shippingFirstName" name="shippingFirstName" placeholder="Your Name" value="<%= userData.first_name %>">
+                        <input type="text" class="form-control body-text-small" id="shippingFirstName" name="shippingFirstName" placeholder="Your Name" value="<%= userData.first_name %>" required>
                     </div>
                     <div class="col mb-3 user-input-box">
                         <label for="" class="form-label body-text-small">Last Name<span class="color-primary"> *</span></label>
-                        <input type="text" class="form-control body-text-small" id="shippingLastName" name="shippingLastName" placeholder="Your Last Name" value="<%= userData.last_name %>">
+                        <input type="text" class="form-control body-text-small" id="shippingLastName" name="shippingLastName" placeholder="Your Last Name" value="<%= userData.last_name %>" required>
                     </div>
                 </div>
 
@@ -66,13 +65,11 @@
                         <label for="" class="form-label body-text-small">Postcode<span class="color-primary"> *</span></label>
                         <input type="number" class="form-control body-text-small" id="shippingPostcode" name="shippingPostcode" placeholder="xxxxx" value="<%= userData.postcode %>" required>
                     </div>
-                     <div class="col"></div>
+                    <div class="col"></div>
                 </div>
-            </form>
 
-            <hr class="left-line">
-            <div class="mb-3 user-input-box">
-                <form id="shippingMethodForm" action="">
+                <hr class="left-line">
+                <div class="mb-3 user-input-box">
                     <h3>Shipping Method</h3>
                     <div class="row">
                         <div class="col">
@@ -88,12 +85,11 @@
                             </label>
                         </div>
                     </div>
-                </form>
-            </div>
+                </div>
 
-            <hr class="left-line">
-            <div class="mb-3 user-input-box">
-                <form id="paymentMethodForm" action="">
+                <hr class="left-line">
+                <div class="mb-3 user-input-box">
+                    
                     <h3>Payment Method</h3>
                     <div>
                         <label class="square-radio" for="">
@@ -107,10 +103,8 @@
                             <span class="checkmark"></span>Debit Card
                         </label>
                     </div>
-                </form>
-            </div>
+                </div>
 
-            <form id="paymentNumberForm" action="">
                 <div class="mb-3 user-input-box">
                     <label for="" class="form-label body-text-small">Card Number<span class="color-primary"> *</span></label>
                     <input type="number" class="form-control body-text-small one-row-input" id="shippingCardNumber" name="shippingCardNumber" placeholder="Your Card Number" required>
@@ -121,39 +115,39 @@
                     <input type="number" class="form-control body-text-small one-row-input" id="shippingSecurityCode" name="shippingSecurityCode" placeholder="Security Code" required>
                 </div>
                 <br>
-            </form>
-        </div>
-        <br>
+            </div>
+            <br>
 
-        <!-- right big column -->
-        <div class="col-lg col-12 order-summary-container">
-            <h3 class="order-summary-head-title-box">Order Summary</h3>
-            <div class="row">
-                <div style="text-align: left;" class="col order-summary-titles">Book</div>
-                <div style="text-align: center;" class="col order-summary-titles">Qunatity</div>
-                <div style="text-align: right;" class="col order-summary-titles">Subtotal</div>
-            </div>
-            <% checkoutItems.forEach((book) => { %>
+            <!-- right big column -->
+            <div class="col-lg col-12 order-summary-container">
+                <h3 class="order-summary-head-title-box">Order Summary</h3>
                 <div class="row">
-                    <div style="text-align: left;" class="col order-summary-items"><%= book.title %></div>
-                    <div style="text-align: center;" class="col order-summary-items"><%= book.quantity %></div>
-                    <div style="text-align: right;" class="col order-summary-items final-price"><span>$</span><%= book.finalPrice %></div>
+                    <div style="text-align: left;" class="col order-summary-titles">Book</div>
+                    <div style="text-align: center;" class="col order-summary-titles">Quantity</div>
+                    <div style="text-align: right;" class="col order-summary-titles">Subtotal</div>
                 </div>
-            <% }); %>
-            <hr>
-            <div class="row">
-                <div style="text-align: left;" class="col order-summary-items">Shipping</div>
-                <div style="text-align: center;" class="col order-summary-items"></div>
-                <div style="text-align: right;" class="col order-summary-items" id="shippingFee">$10.00</div>
+                <% checkoutItems.forEach((book) => { %>
+                    <div class="row">
+                        <div style="text-align: left;" class="col order-summary-items"><%= book.title %></div>
+                        <div style="text-align: center;" class="col order-summary-items"><%= book.quantity %></div>
+                        <div style="text-align: right;" class="col order-summary-items final-price"><span>$</span><%= book.finalPrice %></div>
+                    </div>
+                <% }); %>
+                <hr>
+                <div class="row">
+                    <div style="text-align: left;" class="col order-summary-items">Shipping</div>
+                    <div style="text-align: center;" class="col order-summary-items"></div>
+                    <div style="text-align: right;" class="col order-summary-items" id="shippingFee">$10.00</div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div style="text-align: left;" class="col order-summary-titles">Total</div>
+                    <div style="text-align: center;" class="col order-summary-titles"></div>
+                    <div style="text-align: right;" class="col order-summary-titles" id="total-fee">$64</div>
+                </div>
+                <button type="submit" class="purchase-btn">Purchase</button>
+                <button class="continue-btn">Continue Shopping</button>
             </div>
-            <hr>
-            <div class="row">
-                <div style="text-align: left;" class="col order-summary-titles">Total</div>
-                <div style="text-align: center;" class="col order-summary-titles"></div>
-                <div style="text-align: right;" class="col order-summary-titles" id="total-fee">$64</div>
-            </div>
-            <button type="submit" class="purchase-btn">Purchase</button>
-            <button class="continue-btn">Continue Shopping</button>
         </div>
     </div>
-</div>
+</form>
