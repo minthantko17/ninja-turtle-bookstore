@@ -1413,7 +1413,7 @@ ul.pagination li .fa-ellipsis-h {
     color: blue; /* Change to any color you want */
 }
 
-@media  screen and (max-width: 430px) {
+@media  screen and (max-width: 991.98px) {
     .login-container {
         width: 90%;
     }
@@ -1708,7 +1708,7 @@ input[type="number"] {
 }
 
 /* ================================================ */
-/* -------------- Login Page---------------- */
+/* -------------- About Us Page---------------- */
     .about-us-container{
         width: 80%;
         /* height: fit-content; */

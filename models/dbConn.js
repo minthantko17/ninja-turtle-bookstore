@@ -2,7 +2,7 @@ const mysql = require("mysql2");
 
 let config = {
   connectionLimit: 10,
-  host: "mysql",
+  host: "localhost",
   user: "ninjaturtle",
   password: "password",
   database: "bookstoredb",
