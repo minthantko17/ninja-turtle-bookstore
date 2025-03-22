@@ -5,6 +5,7 @@ const layout = require("express-ejs-layouts");
 const indexController = require("./controllers/indexController");
 const productDetailsController = require("./controllers/productDetailsController");
 const cartController = require("./controllers/cartController");
+const checkoutController = require("./controllers/checkoutController");
 const contactController = require("./controllers/contactController");
 const session = require("express-session");
 const mysqlStore = require("express-mysql-session")(session);
@@ -194,10 +195,6 @@ app.get("/login", (req, res) => {
   res.render("login", { title: "Login", message: message });
 });
 
-app.get("/checkout", (req, res) => {
-  res.render("checkout", { title: "Checkout"});
-});
-
 app.get("/signup", (req, res) => {
   res.render("signup", { title: "Sign Up" });
 });
@@ -209,6 +206,7 @@ app.get("/aboutUs", (req, res) => {
 app.get("/products/:category?", productsController.getProducts);
 app.get("/productDetails/:id", productDetailsController.getBookDetails);
 app.get("/cart", authen.authentication, cartController.getCartItems);
+app.get("/checkout", authen.authentication, checkoutController.getCheckoutItems);
 app.get("/contact", contactController.renderContact);
 app.get("/map/:id", contactController.renderMap);
 app.post("/search", productsController.searchProducts);

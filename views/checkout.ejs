@@ -72,19 +72,19 @@
 
             <hr class="left-line">
             <div class="mb-3 user-input-box">
-                <form id="shippingAddressForm" action="">
+                <form id="shippingMethodForm" action="">
                     <h3>Shipping Method</h3>
                     <div class="row">
                         <div class="col">
                             <label class="square-radio" for="">
-                                <input type="radio" name="shippingMethod" required>
-                                <span class="checkmark"></span>Home Delivery
+                                <input id="standardShipping" type="radio" name="shippingMethod" required>
+                                <span class="checkmark"></span>Standard Shipping
                             </label>
                         </div>
                         <div class="col">
                             <label class="square-radio" for="">
-                                <input type="radio" name="shippingMethod" required>
-                                <span class="checkmark"></span>Free Shipping
+                                <input id="fastShipping" type="radio" name="shippingMethod" required>
+                                <span class="checkmark"></span>Fast Shipping
                             </label>
                         </div>
                     </div>
@@ -133,22 +133,24 @@
                 <div style="text-align: center;" class="col order-summary-titles">Qunatity</div>
                 <div style="text-align: right;" class="col order-summary-titles">Subtotal</div>
             </div>
-            <div class="row">
-                <div style="text-align: left;" class="col order-summary-items">Thomas' Calculas: 12th edition</div>
-                <div style="text-align: center;" class="col order-summary-items">2</div>
-                <div style="text-align: right;" class="col order-summary-items"><span>$</span>64</div>
-            </div>
+            <% checkoutItems.forEach((book) => { %>
+                <div class="row">
+                    <div style="text-align: left;" class="col order-summary-items"><%= book.title %></div>
+                    <div style="text-align: center;" class="col order-summary-items"><%= book.quantity %></div>
+                    <div style="text-align: right;" class="col order-summary-items final-price"><span>$</span><%= book.finalPrice %></div>
+                </div>
+            <% }); %>
             <hr>
             <div class="row">
                 <div style="text-align: left;" class="col order-summary-items">Shipping</div>
                 <div style="text-align: center;" class="col order-summary-items"></div>
-                <div style="text-align: right;" class="col order-summary-items"><span>$</span>64</div>
+                <div style="text-align: right;" class="col order-summary-items" id="shippingFee">$10.00</div>
             </div>
             <hr>
             <div class="row">
-                <div style="text-align: left;" class="col order-summary-titles">Totalk</div>
+                <div style="text-align: left;" class="col order-summary-titles">Total</div>
                 <div style="text-align: center;" class="col order-summary-titles"></div>
-                <div style="text-align: right;" class="col order-summary-titles"><span>$</span>64</div>
+                <div style="text-align: right;" class="col order-summary-titles" id="total-fee">$64</div>
             </div>
             <button class="purchase-btn">Purchase</button>
             <button class="continue-btn">Continue Shopping</button>

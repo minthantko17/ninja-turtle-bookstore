@@ -338,6 +338,10 @@ window.addEventListener('beforeunload', function (e){
     }
 })
 
+$(document).on('click', '.cart-container .checkout-btn', function(event){
+    event.preventDefault();
+    window.location.href = "/checkout";
+});
 
 $(document).on('click', '.cart-container .continue-shopping-btn', function(event){
     event.preventDefault();
@@ -735,3 +739,48 @@ $(document).ready(function() {
 });
 
 // ============================================
+
+
+
+// --------------- Checkout Page ---------------
+    
+    function changeShippingFee() {
+        const standardShipping = $("#standardShipping").prop("checked");
+        const fastShipping = $("#fastShipping").prop("checked");
+    
+        if (standardShipping) {
+            $("#shippingFee").text("$10.00");
+            console.log("Standard shipping selected");
+        } 
+        if (fastShipping) {
+            $("#shippingFee").text("$20.00");
+            console.log("Fast shipping selected");
+        }
+    }
+
+    async function calculateTotalFee() {
+        const finalPrices = $(".checkout-container .final-price");
+        let totalFee = 0;
+        await finalPrices.each(function() {
+            totalFee += parseFloat($(this).text().substring(1, $(this).text().length));
+        });
+        const shippingFee = parseFloat($("#shippingFee").text().substring(1, $("#shippingFee").text().length));
+        totalFee += shippingFee;
+        $("#total-fee").text("$" + totalFee.toFixed(2));
+    }
+    $(document).ready(function() {
+        if($(".checkout-container").length>0){
+            calculateTotalFee();
+            $("input[name='shippingMethod']").on("change", function () {
+                changeShippingFee();
+                calculateTotalFee(); // Recalculate total after changing shipping fee
+            });
+        }
+    });
+
+    
+    $(".purchase-btn").on("click", function(e) {
+        alert("Thank you for your purchase!");
+        window.location.href = "/";
+    });
+// ===============================================
