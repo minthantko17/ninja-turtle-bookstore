@@ -371,3 +371,5 @@ app.post(
 app.post("/updateCart", authen.authentication, cartController.updateCart);
 
 app.delete("/cart/:bookId/:bookType", cartController.deleteCartItem);
+
+app.delete("/checkout", checkoutController.deleteCheckoutItem);

@@ -43,3 +43,18 @@ exports.getCheckoutItems=async(req, res)=>{
         checkoutItems: checkoutItems 
     });
 }
+
+exports.deleteCheckoutItem=async(req, res)=>{
+    const userId=req.session.userId;
+    try{
+        const checkoutItem=new CartItemModel();
+        await checkoutItem.deleteCheckoutItem({
+            user_id: userId
+        });
+        res.status(200).send("Item deleted successfully");
+    }catch(err){
+        console.error(err);
+        res.status(500).send("Error removing item from cart");
+    }
+
+}

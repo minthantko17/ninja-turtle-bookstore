@@ -782,5 +782,22 @@ $(document).ready(function() {
     $(".purchase-btn").on("click", function(e) {
         alert("Thank you for your purchase!");
         window.location.href = "/";
+
+        fetch("/checkout", {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+            }
+        }).then(response => {
+            if(response.status === 200){
+                console.log("Successfully deleted from cart.");
+            }else{
+                console.log("Failed to delete from cart.");
+            }
+        });
+    });
+
+    $(".continue-btn").on("click", function(e) {
+        window.location.href = "/";
     });
 // ===============================================
