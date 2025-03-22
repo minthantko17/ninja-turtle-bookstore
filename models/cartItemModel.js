@@ -44,6 +44,18 @@ class CartItemModel extends BaseModel {
     return result;
   }
 
+  async unselectAll(data){
+    const query = 'UPDATE cartItems SET is_selected=0 where user_id=?';
+    const result = await this.executeQuery(query, [data.user_id]);
+    return result;
+  };
+
+  async selectTargetBook(data){
+    const query = 'UPDATE cartItems SET is_selected=1 where user_id=? AND book_id=? AND book_type=?';
+    const result = await this.executeQuery(query, [data.user_id, data.book_id, data.book_type]);
+    return result;
+  }
+
   async updateCartItem(data){
     const query='UPDATE cartItems SET quantity=?, is_selected=? WHERE user_id=? AND book_id=? AND book_type=?;';
     const result = await this.executeQuery(query, [
