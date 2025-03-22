@@ -18,6 +18,9 @@ const adminCategoryController = require("./controllers/adminCategoryControllers"
 const adminAuthenController = require("./controllers/adminAuthenController");
 const profileController = require("./controllers/profileController");
 const db = require("./models/dbConn").dbconnect;
+const adminDiscountController = require("./controllers/adminDiscountController");
+const categoriesModel = require("./models/categoryModel");
+const Categories = new categoriesModel();
 
 const app = express();
 const PORT = 3000;
@@ -55,14 +58,23 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+app.use(async (req, res, next) => {
+  res.locals.addresses = require("./public/addresses.json");
+  res.locals.members = require("./public/members.json");
+  const categories = await Categories.findAll();
+  res.locals.categories = {};
+  categories.forEach((category) => {
+    const categoryKey = category.name.replace(" ", "").toLowerCase();
+    res.locals.categories[categoryKey] = category.name;
+  });
+  next();
+});
 
 app.use(pathMiddleware.givePath);
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json());
 //app.use(staffSession);
-
-app.use(pathMiddleware.givePath);
 
 app.use(
   session({
@@ -76,7 +88,7 @@ app.use(
     secure: false,
   })
 );
-
+app.use(pathMiddleware.givePath);
 // Initialize Passport
 app.use(passport.initialize());
 app.use(passport.session());
@@ -177,9 +189,9 @@ app.get("/login", (req, res) => {
   if (req.session.authenticated) {
     res.redirect("/profile/" + req.session.userId);
     return;
-  };
+  }
   const message = req.query.msg;
-  res.render("login", { title: "Login", message: message});
+  res.render("login", { title: "Login", message: message });
 });
 
 app.get("/checkout", (req, res) => {
@@ -288,12 +300,58 @@ app.post(
   pathMiddleware.staffAuthentication,
   adminCategoryController.updateCategory
 );
+
+app.get(
+  "/adminCreateDiscount",
+  pathMiddleware.staffAuthentication,
+  adminDiscountController.getCreateDiscountForm
+);
+app.post(
+  "/adminCreateDiscount",
+  pathMiddleware.staffAuthentication,
+  adminDiscountController.createDiscount
+);
+
+app.get(
+  "/adminDiscounts",
+  pathMiddleware.staffAuthentication,
+  adminDiscountController.listDiscounts
+);
+
+app.get(
+  "/adminDiscountDetail/:id",
+  pathMiddleware.staffAuthentication,
+  adminDiscountController.discountDetails
+);
+app.post(
+  "/adminUpdateDiscount/:id",
+  pathMiddleware.staffAuthentication,
+  adminDiscountController.updateDiscount
+);
+app.get(
+  "/adminDeleteDiscount/:id",
+  pathMiddleware.staffAuthentication,
+  adminDiscountController.deleteDiscount
+);
 app.get("/adminLogin", adminAuthenController.getLoginPage);
 app.post("/adminLogin", adminAuthenController.login);
 app.get("/adminLogout", adminAuthenController.logout);
 
-app.post("/adminBookBulkDelete", adminController.bulkDelete);
-app.post("/adminCategoryBulkDelete", adminCategoryController.bulkDelete);
+app.post(
+  "/adminBookBulkDelete",
+  pathMiddleware.staffAuthentication,
+  adminController.bulkDelete
+);
+app.post(
+  "/adminCategoryBulkDelete",
+  pathMiddleware.staffAuthentication,
+  adminCategoryController.bulkDelete
+);
+app.post(
+  "/adminDiscountBulkDelete",
+  pathMiddleware.staffAuthentication,
+  adminDiscountController.bulkDelete
+);
 /** ----------------------------------------------------------------- */
 //User Registration (POST)
 app.post("/registration", userController.registeUser);
@@ -302,8 +360,16 @@ app.post("/sendEmail", (req, res) =>
   contactController.sendEmail(req, res, transporter)
 );
 app.post("/cart", authen.authentication, cartController.addToCart);
-app.post("/profile/:id", authen.authentication, profileController.updateProfile);
-app.post("/changePassword/:id", authen.authentication, profileController.changePassword);
-app.post('/updateCart', authen.authentication, cartController.updateCart);
+app.post(
+  "/profile/:id",
+  authen.authentication,
+  profileController.updateProfile
+);
+app.post(
+  "/changePassword/:id",
+  authen.authentication,
+  profileController.changePassword
+);
+app.post("/updateCart", authen.authentication, cartController.updateCart);
 
 app.delete("/cart/:bookId/:bookType", cartController.deleteCartItem);

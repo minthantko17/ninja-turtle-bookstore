@@ -1,0 +1,48 @@
+<% if (queryObj.success) { %>
+    <div class="alert alert-success">
+        <%= queryObj.success %>
+    </div>
+    <% } else if (queryObj.error ) { %>
+        <div class="alert alert-danger">
+            <%= queryObj.error %>
+        </div>
+        <% } %>
+            <div class="container mt-5 discount-detail-container">
+                <h3>Discount Details</h3>
+                <form id="discountForm" action="/adminUpdateDiscount/<%= discount.discount_id %>" method="post">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label class="form-label">Discounted Book Title</label>
+                                <input type="text" class="form-control" id="bookTitle" name="book_title" required
+                                    disabled value="<%= discount.bookTitle %>">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Discount Percentage</label>
+                                <input type="number" class="form-control" name="discount_percentage"
+                                    id="discountPercentage" disabled required
+                                    value="<%= discount.discount_percentage %>">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="startDate" required name="start_date"
+                                    value="<%= discount.start_date %>" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="endDate" required name="end_date"
+                                    value="<%= discount.end_date %>" disabled>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <a href="/adminDiscounts" id="backDiscountBtn" class="btn discount-detail-btn">Back</a>
+                    <button type="button" class="btn discount-detail-btn" id="editDiscountBtn">Edit</button>
+                    <button type="submit" class="btn discount-detail-btn d-none" id="saveDiscountBtn">Save</button>
+                    <button type="button" class="btn discount-detail-btn d-none" id="cancelDiscountBtn">Cancel</button>
+                    <a href="/adminDeleteDiscount/<%= discount.discount_id %>" id="deleteDiscountBtn"
+                        class="btn discount-detail-btn">Delete</a>
+
+                </form>
+            </div>

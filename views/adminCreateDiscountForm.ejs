@@ -1,0 +1,42 @@
+<div class="container mt-5 category-detail-container">
+    <h3>Add New Discount</h3>
+    <form id="categoryForm" action="/adminCreateDiscount" method="post">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="mb-3">
+                    <label for="bookSelect" class="form-label">Select a Book for Discount</label>
+                    <select class="form-select" id="bookSelect" name="book_id" required>
+                        <option value="" selected disabled>Select a book</option>
+                        <% books.forEach(book=> { %>
+                            <option value="<%= book.book_id %>" name="book_id">
+                                <%= book.title %>
+                            </option>
+                            <% }); %>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Discount Percentage</label>
+                    <input type="number" class="form-control" id="discountPercentage" name="discount_percentage"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Start Date </label>
+                    <input type="date" class="form-control" id="startDate" name="start_date" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">End Date</label>
+                    <input type="date" class="form-control" id="endDate" name="end_date" required>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Buttons -->
+        <a href="/adminDiscounts" id="backCategoryBtn" class="btn category-detail-btn">Back</a>
+        <button type="submit" class="btn category-detail-btn " id="saveCategoryBtn">Create</button>
+
+
+    </form>
+</div>

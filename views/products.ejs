@@ -12,14 +12,9 @@
                     <p id="categories" class="<%= selected["categories"] %>">Categories</p>
                     <div class="categories body-text-mini">
                         <ul>
-                            <li id="family&children" class="<%= selected["family&children"] %>">Family & Children</li>
-                            <li id="education" class="<%= selected["education"] %>">Education</li>
-                            <li id="romance" class="<%= selected["romance"] %>">Romance</li>
-                            <li id="mystery" class="<%= selected["mystery"] %>">Mystery</li>
-                            <li id="horror" class="<%= selected["horror"] %>">Horror</li>
-                            <li id="history" class="<%= selected["history"] %>">History</li>
-                            <li id="health" class="<%= selected["health"] %>">Health</li>
-                            <li id="comedy" class="<%= selected["comedy"] %>">Comedy</li>
+                            <% Object.entries(categories).forEach(([key, value]) => { %>
+                                <li id="<%= key %>" class="<%= selected[key] %>"><%= value %></li>
+                            <% }) %>
                         </ul>
                     </div>
                 </div>
