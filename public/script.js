@@ -134,7 +134,12 @@ function updatePrice(){
     $(".productDetails-container .pdp-original-price").text(`$ ${priceOrigin}`);
 }
 
-// Function for Buy Now button remains.
+$(document).on('click', ".productDetails-container .pdp-buy-now", async function(event){
+    const bookId=bookDetail.book_id;
+    quantity=parseInt( $(".productDetails-container .quantity-selector-btn-number").text());
+    await addToCart(bookId, bookType, quantity);
+    window.location.href="/checkout/"+bookId+"/"+bookType;
+});
 
 $(document).on('click',".productDetails-container .pdp-add-to-cart", async function(event){
     const bookId= bookDetail.book_id;

@@ -209,6 +209,7 @@ app.get("/products/:category?", productsController.getProducts);
 app.get("/productDetails/:id", productDetailsController.getBookDetails);
 app.get("/cart", authen.authentication, cartController.getCartItems);
 app.get("/checkout", authen.authentication, checkoutController.getCheckoutItems);
+app.get("/checkout/:id/:booktype", authen.authentication, checkoutController.getDirectCheckoutBook);
 app.get("/contact", contactController.renderContact);
 app.get("/map/:id", contactController.renderMap);
 app.post("/search", productsController.searchProducts);
