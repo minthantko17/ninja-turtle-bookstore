@@ -30,7 +30,8 @@ async function registeUser(req, res) {
       password: hashedPassword,
     });
     console.log(result);
-    res.redirect(201, "/");
+    res.redirect("/login");
+    console.log("User created successfully");
   } catch (err) {
     console.log(err);
     res.status(400).send("This email already exisits.");
