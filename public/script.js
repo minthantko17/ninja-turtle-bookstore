@@ -165,11 +165,12 @@ function updateSummaryBoxOnPageLoad(){
 
         const subtotal= unitPrice*quantity;
         const discountAmountForEachItem= parseFloat((unitPrice*(unitDiscount/100)).toFixed(2))*quantity;
-
-        overallSubtotal+=subtotal;
-        overallDiscount+=discountAmountForEachItem;
-        overallTotal+=subtotal-discountAmountForEachItem;
-        updateSummaryboxText();
+        if(item.is_selected===1){
+            overallSubtotal+=subtotal;
+            overallDiscount+=discountAmountForEachItem;
+            overallTotal+=subtotal-discountAmountForEachItem;
+            updateSummaryboxText();
+        }
     })
 }
 
@@ -200,20 +201,23 @@ $(document).on('click', '.cart-book-delete-btn-container', function(event){
     event.preventDefault();
     const bookId = $(this).data("bookid");
     const bookType = $(this).data("booktype");
-    if($(`#book-original-price-${bookId}-${bookType}`).length>0){
-        console.log("discount item deleted")
-        const bookSubtotalPrice= parseFloat($(`#book-subtotal-${bookId}-${bookType}`).text().split("$ ")[1]);
-        const bookOriginalPrice= parseFloat($(`#book-original-price-${bookId}-${bookType}`).text().split("$ ")[1]);
-        const discountPrice= bookOriginalPrice-bookSubtotalPrice;
-        overallSubtotal= overallSubtotal-bookOriginalPrice;
-        overallDiscount= overallDiscount-discountPrice;
-    }else{
-        console.log("non-discount item deleted")
-        const bookSubtotalPrice= parseFloat($(`#book-subtotal-${bookId}-${bookType}`).text().split("$ ")[1]);
-        overallSubtotal= overallSubtotal-bookSubtotalPrice;
+    const targetBook= $(`#cart-item-${bookId}-${bookType}`);
+    if(targetBook.find(".checkbox").data("isselected")===1){
+        if($(`#book-original-price-${bookId}-${bookType}`).length>0){
+            console.log("discount item deleted")
+            const bookSubtotalPrice= parseFloat($(`#book-subtotal-${bookId}-${bookType}`).text().split("$ ")[1]);
+            const bookOriginalPrice= parseFloat($(`#book-original-price-${bookId}-${bookType}`).text().split("$ ")[1]);
+            const discountPrice= bookOriginalPrice-bookSubtotalPrice;
+            overallSubtotal= overallSubtotal-bookOriginalPrice;
+            overallDiscount= overallDiscount-discountPrice;
+        }else{
+            console.log("non-discount item deleted")
+            const bookSubtotalPrice= parseFloat($(`#book-subtotal-${bookId}-${bookType}`).text().split("$ ")[1]);
+            overallSubtotal= overallSubtotal-bookSubtotalPrice;
+        }
+        overallTotal= overallSubtotal-overallDiscount;
+        updateSummaryboxText();
     }
-    overallTotal= overallSubtotal-overallDiscount;
-    updateSummaryboxText();
 
     fetch(`/cart/${bookId}/${bookType}`, {
         method: "DELETE",
@@ -328,22 +332,28 @@ $(document).on('click', '.quantity-selector .quantity-selector-btn-minus', funct
     const index= $(this).data("index");
     const unitPrice= checkBookPrice(bookType, index);
     const quantityWithIdType = $(`#quantity-${bookId}-${bookType}`);
+    const targetBook= $(`#cart-item-${bookId}-${bookType}`);
     quantity = parseInt(quantityWithIdType.text());
     if(isNaN(quantity) || quantity == undefined  || quantity == null){
         quantity = 1;
     }
     if(quantity > 1){
-        overallSubtotal= overallSubtotal-unitPrice;
+        if(targetBook.find(".checkbox").data("isselected")===1){
+            overallSubtotal= overallSubtotal-unitPrice;            
+        }
         quantity--;
         quantityWithIdType.text(quantity);
         let discount = 0;
         if(index!=="" && index!==undefined && index!==null){
             discount=  cartItems? cartItems[index].discount : 0;
         }
-        overallDiscount= overallDiscount-parseFloat((unitPrice*(discount/100)).toFixed(2));
-        overallTotal= overallSubtotal-overallDiscount;
+        if(targetBook.find(".checkbox").data("isselected")===1){
+            overallDiscount= overallDiscount-parseFloat((unitPrice*(discount/100)).toFixed(2));
+            overallTotal= overallSubtotal-overallDiscount;
+            updateSummaryboxText();            
+        }
         updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity, discount);
-        updateSummaryboxText();
+
     }
 });
 
@@ -354,11 +364,15 @@ $(document).on('click', '.quantity-selector .quantity-selector-btn-plus', functi
     const index= $(this).data("index");
     const unitPrice= parseFloat(checkBookPrice(bookType, index));
     const quantityWithIdType = $(`#quantity-${bookId}-${bookType}`);
+    const targetBook= $(`#cart-item-${bookId}-${bookType}`);
     quantity = parseInt(quantityWithIdType.text());
     if(isNaN(quantity) || quantity == undefined  || quantity == null){
         quantity = 1;
     }
-    overallSubtotal= overallSubtotal+unitPrice;
+
+    if(targetBook.find(".checkbox").data("isselected")===1){
+        overallSubtotal= overallSubtotal+unitPrice;
+    }
     quantity++;
     quantityWithIdType.text(quantity);
     let discount = 0;
@@ -366,14 +380,17 @@ $(document).on('click', '.quantity-selector .quantity-selector-btn-plus', functi
         discount=  cartItems? parseFloat(cartItems[index].discount) : 0;
         //this return only  percentage
     }
-    console.log("before overall discount: "+overallDiscount);
-    console.log(typeof overallDiscount);
-    overallDiscount= overallDiscount+parseFloat((unitPrice*(discount/100)).toFixed(2));
-    console.log("after overall discount: "+overallDiscount);
-    console.log(typeof overallDiscount);
-    overallTotal= overallSubtotal-overallDiscount;
+    if(targetBook.find(".checkbox").data("isselected")===1){
+        console.log("before overall discount: "+overallDiscount);
+        console.log(typeof overallDiscount);
+        overallDiscount= overallDiscount+parseFloat((unitPrice*(discount/100)).toFixed(2));
+        console.log("after overall discount: "+overallDiscount);
+        console.log(typeof overallDiscount);
+        overallTotal= overallSubtotal-overallDiscount;
+        updateSummaryboxText();        
+    }
     updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity, discount);
-    updateSummaryboxText();
+
 });
 
 function checkBookPrice(bookType, index){
