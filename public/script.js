@@ -748,45 +748,66 @@ $(document).ready(function() {
 
 
 // --------------- Checkout Page ---------------
-    
-    function changeShippingFee() {
-        const standardShipping = $("#standardShipping").prop("checked");
-        const fastShipping = $("#fastShipping").prop("checked");
-    
-        if (standardShipping) {
-            $("#shippingFee").text("$10.00");
-            console.log("Standard shipping selected");
-        } 
-        if (fastShipping) {
-            $("#shippingFee").text("$20.00");
-            console.log("Fast shipping selected");
-        }
-    }
+function changeShippingFee() {
+    const standardShipping = $("#standardShipping").prop("checked");
+    const fastShipping = $("#fastShipping").prop("checked");
 
-    async function calculateTotalFee() {
-        const finalPrices = $(".checkout-container .final-price");
-        let totalFee = 0;
-        await finalPrices.each(function() {
-            totalFee += parseFloat($(this).text().substring(1, $(this).text().length));
-        });
-        const shippingFee = parseFloat($("#shippingFee").text().substring(1, $("#shippingFee").text().length));
-        totalFee += shippingFee;
-        $("#total-fee").text("$" + totalFee.toFixed(2));
+    if (standardShipping) {
+        $("#shippingFee").text("$10.00");
+        console.log("Standard shipping selected");
+    } 
+    if (fastShipping) {
+        $("#shippingFee").text("$20.00");
+        console.log("Fast shipping selected");
     }
-    $(document).ready(function() {
-        if($(".checkout-container").length>0){
-            calculateTotalFee();
-            $("input[name='shippingMethod']").on("change", function () {
-                changeShippingFee();
-                calculateTotalFee(); // Recalculate total after changing shipping fee
-            });
-        }
+}
+
+async function calculateTotalFee() {
+    const finalPrices = $(".checkout-container .final-price");
+    let totalFee = 0;
+    await finalPrices.each(function() {
+        totalFee += parseFloat($(this).text().substring(1, $(this).text().length));
     });
+    const shippingFee = parseFloat($("#shippingFee").text().substring(1, $("#shippingFee").text().length));
+    totalFee += shippingFee;
+    $("#total-fee").text("$" + totalFee.toFixed(2));
+}
+$(document).ready(function() {
+    if($(".checkout-container").length>0){
+        calculateTotalFee();
+        $("input[name='shippingMethod']").on("change", function () {
+            changeShippingFee();
+            calculateTotalFee(); // Recalculate total after changing shipping fee
+        });
+    }
+});
 
-    
+$(document).ready(function() {
     $(".purchase-btn").on("click", function(e) {
+        e.preventDefault(); // Prevent form from submitting immediately
+
+        // Check if form is valid
+        if (!document.getElementById("shipping-address-form").checkValidity()) {
+            alert("Please fill out all required fields.");
+            return; // Stop function if validation fails
+        }
+
+        let cardNumber = $("#shippingCardNumber").val().trim();
+        let securityCode = $("#shippingSecurityCode").val().trim();
+
+        // Validate Card Number (Must be exactly 16 digits)
+        if (cardNumber.length !== 16) {
+            alert("Card Number must be exactly 16 digits.");
+            return; // Stop function if validation fails
+        }
+
+        // Validate Security Code (Must be exactly 3 digits)
+        if (securityCode.length !== 3) {
+            alert("Security Code must be exactly 3 digits.");
+            return; // Stop function if validation fails
+        }
+
         alert("Thank you for your purchase!");
-        window.location.href = "/";
 
         fetch("/checkout", {
             method: "DELETE",
@@ -796,13 +817,17 @@ $(document).ready(function() {
         }).then(response => {
             if(response.status === 200){
                 console.log("Successfully deleted from cart.");
+                $("#shipping-address-form").attr("action", "/checkout").submit(); // Submit the form manually
             }else{
                 console.log("Failed to delete from cart.");
             }
+        }).catch(error => {
+            console.error("Error:", error);
         });
     });
+});
 
-    $(".continue-btn").on("click", function(e) {
-        window.location.href = "/";
-    });
+$(".continue-btn").on("click", function(e) {
+    window.location.href = "/";
+});
 // ===============================================
