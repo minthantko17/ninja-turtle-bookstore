@@ -6,6 +6,20 @@ a.nav-link {
 .navbar {
   background-color: #881818 !important;
 }
+.custom-dropdown .dropdown-menu {
+  width: fit-content !important;
+  min-width: unset !important; /* Set your desired width */
+}
+
+.custom-dropdown a {
+  color: #881818 !important;
+}
+
+.custom-dropdown a:hover {
+  background-color: #881818;
+  color: white !important;
+}
+
 .search-bar {
   width: 460px;
   height: 40px;
@@ -211,6 +225,8 @@ a.nav-link:hover {
 }
 .pagination {
   text-align: center;
+  display: flex;
+  flex-wrap: wrap;
   margin-top: 20px;
   margin-bottom: 20px;
   width: fit-content;
@@ -332,5 +348,10 @@ a.nav-link:hover {
 
   .main-content {
     margin-top: 114.4px;
+  }
+
+  .pagination {
+    gap: 20px 10px;
+    justify-content: center;
   }
 }
