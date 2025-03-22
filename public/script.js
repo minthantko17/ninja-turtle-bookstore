@@ -52,6 +52,12 @@ $(document).ready(function() {
 
 // ==========================================
 
+//-----------------NAVBAR--------------------
+$(document).on('click', '.cartBtn', function(event){
+    event.preventDefault();
+    sessionStorage.setItem('prevUrl', window.location.href);
+    window.location.href = "/cart";
+});
 
 // ==============PRODUCT DETAILS-==============
 const bookCoverItems= $(".productDetails-container .pdp-cover-item");
@@ -192,6 +198,14 @@ $(document).ready(function(){
             const quantity= cartItems[i].quantity;
             const discount= cartItems[i].discount;
             updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity, discount);
+            
+            const targetBook= $(`#cart-item-${bookId}-${bookType}`);
+            const isSelected= cartItems[i].is_selected;
+            if(isSelected===1){
+                targetBook.css("background-color", "lightgray");
+            }else{
+                targetBook.css("background-color", "white");
+            }
         })
         updateSummaryBoxOnPageLoad();
     }
@@ -240,12 +254,14 @@ $(document).on('click', '.cart-list-item .checkbox', function(event){
     console.log("checkbox clicked");
     const bookId = $(this).data("bookid");
     const bookType = $(this).data("booktype");
+    const targetBook= $(`#cart-item-${bookId}-${bookType}`);
     const targetBookCheckbox= $(`#cart-item-${bookId}-${bookType} .checkbox`);
     let isSelected=targetBookCheckbox.data("isselected");
     // console.log("targetBook efore: "+targetBookCheckbox.data("bookid"));
     // console.log("before click: "+isSelected);
     let checkboxImg= targetBookCheckbox.find("img");
     if(isSelected===1){
+        targetBook.css("background-color", "white");
         targetBookCheckbox.data("isselected", 0);
         checkboxImg.attr("src", "../img/checkbox/checkbox_unchecked.svg");
 
@@ -265,6 +281,7 @@ $(document).on('click', '.cart-list-item .checkbox', function(event){
         updateSummaryboxText();
 
     }else{
+        targetBook.css("background-color", "lightgray");
         targetBookCheckbox.data("isselected", 1);
         checkboxImg.attr("src", "../img/checkbox/checkbox_checked.svg");
 
@@ -321,6 +338,12 @@ window.addEventListener('beforeunload', function (e){
     }
 })
 
+
+$(document).on('click', '.cart-container .continue-shopping-btn', function(event){
+    event.preventDefault();
+    const prevUrl = sessionStorage.getItem('prevUrl') || '/'; 
+    window.location.href = prevUrl;
+});
 
 // ============================================
 
