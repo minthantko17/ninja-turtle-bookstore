@@ -1417,7 +1417,7 @@ ul.pagination li .fa-ellipsis-h {
     .login-container {
         width: 90%;
     }
-    h2 {
+    .login-container h2 {
         font-size: 24px;
     }
     .login-container .body-text-small {
@@ -1433,6 +1433,228 @@ ul.pagination li .fa-ellipsis-h {
         margin: 5px 0px;
     }
 }
+
+/* =============================================== */
+
+/* -------------- Checkout Page---------------- */
+/* Remove arrows in Chrome, Safari, Edge, Opera */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Remove arrows in Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.checkout-container{
+    width: 80%;
+    display: block;
+    margin: auto;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+.checkout-container h1{
+    margin: 40px 0px;
+  }
+
+.checkout-container .user-input-box{
+    margin: 20px 10px; 
+}
+
+.checkout-container .form-control{
+    text-align: italic;
+    border: solid black 1px;
+    box-shadow: gray 0px 7px 7px -7px;
+    padding: 10px 10px;
+    font-style: italic;
+}
+
+.left-line{
+    width: 100%;
+    opacity: 80%;
+    border: solid 0.1px #881818;
+    margin: 40px auto;
+  }
+
+  .square-radio{
+    margin: 20px 0px;
+  }
+  
+  .square-radio input {
+    appearance: none; /* Removes default styling */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px; /* Adjust this for sharp or slightly rounded corners */
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+    outline: none;
+    background-color: #fff;
+    vertical-align: middle;
+    border-color: #881818;
+    border: #881818 3px solid;
+    margin-right: 10px;
+  }
+  
+  .square-radio input:checked {
+    background-color: #881818;
+    border-color: #881818;
+  }
+  
+  .square-radio input:checked::before {
+    
+    content: "";
+    width: 10px;
+    height: 10px;
+    background-color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .one-row-input{
+    width: 60%;
+  }
+
+  .order-summary-container{
+    width: 80%;
+    margin: auto 60px;
+    margin-top: 0px;
+    padding: 0px;
+    border-radius: 10px;
+    background-color: #fff;
+  }
+
+  .checkout-container br{
+    margin: 30px;
+  }
+
+  .order-summary-head-title-box{
+    background-color: #881818;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+  }
+
+  .order-summary-titles{
+    margin: 10px 20px;
+    font-weight: bold;
+    font-size: 24px;
+  }
+
+  .order-summary-items{
+    margin: 10px 20px;
+    font-size: 16px;
+  }
+
+  .order-summary-container hr{
+    width: 95%;
+    opacity: 80%;
+    border: solid 0.1px #881818;
+    margin: 10px auto;
+  }
+
+  .order-summary-container button{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    width: 70%;
+    height: 50px;
+    margin: 20px auto;
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .purchase-btn{
+    background-color: #881818;
+    color: #fff;
+  }
+
+  .purchase-btn:hover{
+    background-color: #721414;
+  }
+
+  .continue-btn{
+    background-color: #fff;
+    color: #881818;
+    border: #881818 2px solid;
+  }
+
+  .continue-btn:hover{
+    background-color: #F0F0F0;
+  }
+
+  @media  screen and (max-width: 430px){
+    .checkout-container{
+        width: 95%;
+    }
+    .checkout-container button{
+        font-size: 16px;
+        height: 35px;
+        width: 60%;
+    }
+    .checkout-container h1{
+        font-size: 32px;
+        margin: 20px 0px;
+    }
+    .checkout-container h3{
+        font-size: 20px;
+        margin: 0px;
+    }
+    .checkout-container .body-text-small{
+        font-size: 12px;
+    }
+    .checkout-container .user-input-box{
+        margin: 20px 0px;
+    }
+    .checkout-container .form-control{
+        padding: 5px 5px;
+    }
+    .left-line{
+        margin: 20px auto;
+    }
+    .square-radio{
+        font-size: 12px;
+        margin: 10px 0px;
+    }
+    .square-radio input{
+        width: 15px;
+        height: 15px;
+        border: #881818 2px solid;
+    }
+    .order-summary-container{
+        width: 95%;
+        margin: 0 auto;
+        margin-top: 0px;
+        padding: 0px;
+        border-radius: 10px;
+        background-color: #fff;
+      }
+      .order-summary-container .row{
+        width: 100%;
+        margin: 0px;
+      }
+      .order-summary-titles{
+        font-size: 16px;
+        margin: 5px 5px;
+        padding: 0px 5px;
+      }
+      .order-summary-items{
+        font-size: 12px;
+        margin: 5px 5px;
+        padding: 0px 5px;
+      }
+  }
 
 /* =============================================== */
 

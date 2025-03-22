@@ -134,7 +134,12 @@ function updatePrice(){
     $(".productDetails-container .pdp-original-price").text(`$ ${priceOrigin}`);
 }
 
-// Function for Buy Now button remains.
+$(document).on('click', ".productDetails-container .pdp-buy-now", async function(event){
+    const bookId=bookDetail.book_id;
+    quantity=parseInt( $(".productDetails-container .quantity-selector-btn-number").text());
+    await addToCart(bookId, bookType, quantity);
+    window.location.href="/checkout/"+bookId+"/"+bookType;
+});
 
 $(document).on('click',".productDetails-container .pdp-add-to-cart", async function(event){
     const bookId= bookDetail.book_id;
@@ -338,6 +343,10 @@ window.addEventListener('beforeunload', function (e){
     }
 })
 
+$(document).on('click', '.cart-container .checkout-btn', function(event){
+    event.preventDefault();
+    window.location.href = "/checkout";
+});
 
 $(document).on('click', '.cart-container .continue-shopping-btn', function(event){
     event.preventDefault();
@@ -735,3 +744,65 @@ $(document).ready(function() {
 });
 
 // ============================================
+
+
+
+// --------------- Checkout Page ---------------
+    
+    function changeShippingFee() {
+        const standardShipping = $("#standardShipping").prop("checked");
+        const fastShipping = $("#fastShipping").prop("checked");
+    
+        if (standardShipping) {
+            $("#shippingFee").text("$10.00");
+            console.log("Standard shipping selected");
+        } 
+        if (fastShipping) {
+            $("#shippingFee").text("$20.00");
+            console.log("Fast shipping selected");
+        }
+    }
+
+    async function calculateTotalFee() {
+        const finalPrices = $(".checkout-container .final-price");
+        let totalFee = 0;
+        await finalPrices.each(function() {
+            totalFee += parseFloat($(this).text().substring(1, $(this).text().length));
+        });
+        const shippingFee = parseFloat($("#shippingFee").text().substring(1, $("#shippingFee").text().length));
+        totalFee += shippingFee;
+        $("#total-fee").text("$" + totalFee.toFixed(2));
+    }
+    $(document).ready(function() {
+        if($(".checkout-container").length>0){
+            calculateTotalFee();
+            $("input[name='shippingMethod']").on("change", function () {
+                changeShippingFee();
+                calculateTotalFee(); // Recalculate total after changing shipping fee
+            });
+        }
+    });
+
+    
+    $(".purchase-btn").on("click", function(e) {
+        alert("Thank you for your purchase!");
+        window.location.href = "/";
+
+        fetch("/checkout", {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+            }
+        }).then(response => {
+            if(response.status === 200){
+                console.log("Successfully deleted from cart.");
+            }else{
+                console.log("Failed to delete from cart.");
+            }
+        });
+    });
+
+    $(".continue-btn").on("click", function(e) {
+        window.location.href = "/";
+    });
+// ===============================================

@@ -5,6 +5,7 @@ const layout = require("express-ejs-layouts");
 const indexController = require("./controllers/indexController");
 const productDetailsController = require("./controllers/productDetailsController");
 const cartController = require("./controllers/cartController");
+const checkoutController = require("./controllers/checkoutController");
 const contactController = require("./controllers/contactController");
 const session = require("express-session");
 const mysqlStore = require("express-mysql-session")(session);
@@ -165,6 +166,8 @@ app.get(
   passport.authenticate("google", { failureRedirect: "/login" }),
   (req, res) => {
     console.log("Authentication complete");
+    req.session.authenticated = true;
+    req.session.userId = req.user.id;
     res.redirect("/products");
   }
 );
@@ -205,6 +208,8 @@ app.get("/aboutUs", (req, res) => {
 app.get("/products/:category?", productsController.getProducts);
 app.get("/productDetails/:id", productDetailsController.getBookDetails);
 app.get("/cart", authen.authentication, cartController.getCartItems);
+app.get("/checkout", authen.authentication, checkoutController.getCheckoutItems);
+app.get("/checkout/:id/:booktype", authen.authentication, checkoutController.getDirectCheckoutBook);
 app.get("/contact", contactController.renderContact);
 app.get("/map/:id", contactController.renderMap);
 app.post("/search", productsController.searchProducts);
@@ -369,3 +374,5 @@ app.post(
 app.post("/updateCart", authen.authentication, cartController.updateCart);
 
 app.delete("/cart/:bookId/:bookType", cartController.deleteCartItem);
+
+app.delete("/checkout", checkoutController.deleteCheckoutItem);
