@@ -22,7 +22,7 @@ class CartItemModel extends BaseModel {
   //this won't return discount for books , need to fetch discounts separately and process in controller.
   async findByUserId(id) {
     const cartItems = await this.executeQuery(
-      `select c.id as cartId ,u.id as userId, u.name ,b.book_id, b.title, b.soft_new_price ,b.soft_used_price, b.hard_new_price, b.hard_used_price ,b.image_url, c.quantity, c.book_type 
+      `select c.id as cartId ,u.id as userId, u.name ,b.book_id, b.title, b.soft_new_price ,b.soft_used_price, b.hard_new_price, b.hard_used_price ,b.image_url, c.quantity, c.book_type, c.is_selected 
   from users u 
   join cartItems as c on c.user_id = u.id
   join books as b on c.book_id =b.book_id
@@ -39,9 +39,10 @@ class CartItemModel extends BaseModel {
   }
 
   async updateCartItem(data){
-    const query='UPDATE cartItems SET quantity=? WHERE user_id=? AND book_id=? AND book_type=?;';
+    const query='UPDATE cartItems SET quantity=?, is_selected=? WHERE user_id=? AND book_id=? AND book_type=?;';
     const result = await this.executeQuery(query, [
       data.quantity,
+      data.isSelected,
       data.user_id,
       data.book_id,
       data.book_type
