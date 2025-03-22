@@ -2,7 +2,7 @@ name: Deploy on push to development
 'on':
   push:
     branches:
-      - 81-feature-deployment
+      - development
 jobs:
   deploy:
     runs-on: ubuntu-latest
