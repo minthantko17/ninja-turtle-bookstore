@@ -52,6 +52,12 @@ $(document).ready(function() {
 
 // ==========================================
 
+//-----------------NAVBAR--------------------
+$(document).on('click', '.cartBtn', function(event){
+    event.preventDefault();
+    sessionStorage.setItem('prevUrl', window.location.href);
+    window.location.href = "/cart";
+});
 
 // ==============PRODUCT DETAILS-==============
 const bookCoverItems= $(".productDetails-container .pdp-cover-item");
@@ -165,11 +171,12 @@ function updateSummaryBoxOnPageLoad(){
 
         const subtotal= unitPrice*quantity;
         const discountAmountForEachItem= parseFloat((unitPrice*(unitDiscount/100)).toFixed(2))*quantity;
-
-        overallSubtotal+=subtotal;
-        overallDiscount+=discountAmountForEachItem;
-        overallTotal+=subtotal-discountAmountForEachItem;
-        updateSummaryboxText();
+        if(item.is_selected===1){
+            overallSubtotal+=subtotal;
+            overallDiscount+=discountAmountForEachItem;
+            overallTotal+=subtotal-discountAmountForEachItem;
+            updateSummaryboxText();
+        }
     })
 }
 
@@ -191,6 +198,14 @@ $(document).ready(function(){
             const quantity= cartItems[i].quantity;
             const discount= cartItems[i].discount;
             updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity, discount);
+            
+            const targetBook= $(`#cart-item-${bookId}-${bookType}`);
+            const isSelected= cartItems[i].is_selected;
+            if(isSelected===1){
+                targetBook.css("background-color", "lightgray");
+            }else{
+                targetBook.css("background-color", "white");
+            }
         })
         updateSummaryBoxOnPageLoad();
     }
@@ -200,20 +215,23 @@ $(document).on('click', '.cart-book-delete-btn-container', function(event){
     event.preventDefault();
     const bookId = $(this).data("bookid");
     const bookType = $(this).data("booktype");
-    if($(`#book-original-price-${bookId}-${bookType}`).length>0){
-        console.log("discount item deleted")
-        const bookSubtotalPrice= parseFloat($(`#book-subtotal-${bookId}-${bookType}`).text().split("$ ")[1]);
-        const bookOriginalPrice= parseFloat($(`#book-original-price-${bookId}-${bookType}`).text().split("$ ")[1]);
-        const discountPrice= bookOriginalPrice-bookSubtotalPrice;
-        overallSubtotal= overallSubtotal-bookOriginalPrice;
-        overallDiscount= overallDiscount-discountPrice;
-    }else{
-        console.log("non-discount item deleted")
-        const bookSubtotalPrice= parseFloat($(`#book-subtotal-${bookId}-${bookType}`).text().split("$ ")[1]);
-        overallSubtotal= overallSubtotal-bookSubtotalPrice;
+    const targetBook= $(`#cart-item-${bookId}-${bookType}`);
+    if(targetBook.find(".checkbox").data("isselected")===1){
+        if($(`#book-original-price-${bookId}-${bookType}`).length>0){
+            console.log("discount item deleted")
+            const bookSubtotalPrice= parseFloat($(`#book-subtotal-${bookId}-${bookType}`).text().split("$ ")[1]);
+            const bookOriginalPrice= parseFloat($(`#book-original-price-${bookId}-${bookType}`).text().split("$ ")[1]);
+            const discountPrice= bookOriginalPrice-bookSubtotalPrice;
+            overallSubtotal= overallSubtotal-bookOriginalPrice;
+            overallDiscount= overallDiscount-discountPrice;
+        }else{
+            console.log("non-discount item deleted")
+            const bookSubtotalPrice= parseFloat($(`#book-subtotal-${bookId}-${bookType}`).text().split("$ ")[1]);
+            overallSubtotal= overallSubtotal-bookSubtotalPrice;
+        }
+        overallTotal= overallSubtotal-overallDiscount;
+        updateSummaryboxText();
     }
-    overallTotal= overallSubtotal-overallDiscount;
-    updateSummaryboxText();
 
     fetch(`/cart/${bookId}/${bookType}`, {
         method: "DELETE",
@@ -231,6 +249,62 @@ $(document).on('click', '.cart-book-delete-btn-container', function(event){
     });
 })
 
+//click to select, unselect
+$(document).on('click', '.cart-list-item .checkbox', function(event){
+    console.log("checkbox clicked");
+    const bookId = $(this).data("bookid");
+    const bookType = $(this).data("booktype");
+    const targetBook= $(`#cart-item-${bookId}-${bookType}`);
+    const targetBookCheckbox= $(`#cart-item-${bookId}-${bookType} .checkbox`);
+    let isSelected=targetBookCheckbox.data("isselected");
+    // console.log("targetBook efore: "+targetBookCheckbox.data("bookid"));
+    // console.log("before click: "+isSelected);
+    let checkboxImg= targetBookCheckbox.find("img");
+    if(isSelected===1){
+        targetBook.css("background-color", "white");
+        targetBookCheckbox.data("isselected", 0);
+        checkboxImg.attr("src", "../img/checkbox/checkbox_unchecked.svg");
+
+        if($(`#book-original-price-${bookId}-${bookType}`).length>0){
+            console.log("discount item selected")
+            const bookSubtotalPrice= parseFloat($(`#book-subtotal-${bookId}-${bookType}`).text().split("$ ")[1]);
+            const bookOriginalPrice= parseFloat($(`#book-original-price-${bookId}-${bookType}`).text().split("$ ")[1]);
+            const discountPrice= bookOriginalPrice-bookSubtotalPrice;
+            overallSubtotal= overallSubtotal-bookOriginalPrice;
+            overallDiscount= overallDiscount-discountPrice;
+        }else{
+            console.log("non-discount item selected")
+            const bookSubtotalPrice= parseFloat($(`#book-subtotal-${bookId}-${bookType}`).text().split("$ ")[1]);
+            overallSubtotal= overallSubtotal-bookSubtotalPrice;
+        }
+        overallTotal= overallSubtotal-overallDiscount;
+        updateSummaryboxText();
+
+    }else{
+        targetBook.css("background-color", "lightgray");
+        targetBookCheckbox.data("isselected", 1);
+        checkboxImg.attr("src", "../img/checkbox/checkbox_checked.svg");
+
+        if($(`#book-original-price-${bookId}-${bookType}`).length>0){
+            console.log("discount item")
+            const bookSubtotalPrice= parseFloat($(`#book-subtotal-${bookId}-${bookType}`).text().split("$ ")[1]);
+            const bookOriginalPrice= parseFloat($(`#book-original-price-${bookId}-${bookType}`).text().split("$ ")[1]);
+            const discountPrice= bookOriginalPrice-bookSubtotalPrice;
+            overallSubtotal= overallSubtotal+bookOriginalPrice;
+            overallDiscount= overallDiscount+discountPrice;
+        }else{
+            console.log("non-discount item")
+            const bookSubtotalPrice= parseFloat($(`#book-subtotal-${bookId}-${bookType}`).text().split("$ ")[1]);
+            overallSubtotal= overallSubtotal+bookSubtotalPrice;
+        }
+        overallTotal= overallSubtotal-overallDiscount;
+        updateSummaryboxText();
+    }
+    console.log("targetBook: "+targetBookCheckbox.data("bookid"));
+    console.log("after click: "+targetBookCheckbox.data("isselected"));
+
+})
+
 
 window.addEventListener('beforeunload', function (e){
     // e.preventDefault();
@@ -241,10 +315,13 @@ window.addEventListener('beforeunload', function (e){
             const bookId= $(this).data("bookid");
             const bookType= $(this).data("booktype");
             const quantity= parseInt($(`#quantity-${bookId}-${bookType}`).text());
+            const targetBook= $(`#cart-item-${bookId}-${bookType}`);
+            const isSelected= targetBook.find(".checkbox").data("isselected");
             updatedCartItems.push({
                 book_id: bookId,
                 book_type: bookType,
-                quantity: quantity
+                quantity: quantity,
+                isSelected: isSelected
             })
         })
         fetch('/updateCart', {
@@ -262,6 +339,12 @@ window.addEventListener('beforeunload', function (e){
 })
 
 
+$(document).on('click', '.cart-container .continue-shopping-btn', function(event){
+    event.preventDefault();
+    const prevUrl = sessionStorage.getItem('prevUrl') || '/'; 
+    window.location.href = prevUrl;
+});
+
 // ============================================
 
 // =================PARTIALS===================
@@ -275,22 +358,28 @@ $(document).on('click', '.quantity-selector .quantity-selector-btn-minus', funct
     const index= $(this).data("index");
     const unitPrice= checkBookPrice(bookType, index);
     const quantityWithIdType = $(`#quantity-${bookId}-${bookType}`);
+    const targetBook= $(`#cart-item-${bookId}-${bookType}`);
     quantity = parseInt(quantityWithIdType.text());
     if(isNaN(quantity) || quantity == undefined  || quantity == null){
         quantity = 1;
     }
     if(quantity > 1){
-        overallSubtotal= overallSubtotal-unitPrice;
+        if(targetBook.find(".checkbox").data("isselected")===1){
+            overallSubtotal= overallSubtotal-unitPrice;            
+        }
         quantity--;
         quantityWithIdType.text(quantity);
         let discount = 0;
         if(index!=="" && index!==undefined && index!==null){
             discount=  cartItems? cartItems[index].discount : 0;
         }
-        overallDiscount= overallDiscount-parseFloat((unitPrice*(discount/100)).toFixed(2));
-        overallTotal= overallSubtotal-overallDiscount;
+        if(targetBook.find(".checkbox").data("isselected")===1){
+            overallDiscount= overallDiscount-parseFloat((unitPrice*(discount/100)).toFixed(2));
+            overallTotal= overallSubtotal-overallDiscount;
+            updateSummaryboxText();            
+        }
         updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity, discount);
-        updateSummaryboxText();
+
     }
 });
 
@@ -301,11 +390,15 @@ $(document).on('click', '.quantity-selector .quantity-selector-btn-plus', functi
     const index= $(this).data("index");
     const unitPrice= parseFloat(checkBookPrice(bookType, index));
     const quantityWithIdType = $(`#quantity-${bookId}-${bookType}`);
+    const targetBook= $(`#cart-item-${bookId}-${bookType}`);
     quantity = parseInt(quantityWithIdType.text());
     if(isNaN(quantity) || quantity == undefined  || quantity == null){
         quantity = 1;
     }
-    overallSubtotal= overallSubtotal+unitPrice;
+
+    if(targetBook.find(".checkbox").data("isselected")===1){
+        overallSubtotal= overallSubtotal+unitPrice;
+    }
     quantity++;
     quantityWithIdType.text(quantity);
     let discount = 0;
@@ -313,14 +406,17 @@ $(document).on('click', '.quantity-selector .quantity-selector-btn-plus', functi
         discount=  cartItems? parseFloat(cartItems[index].discount) : 0;
         //this return only  percentage
     }
-    console.log("before overall discount: "+overallDiscount);
-    console.log(typeof overallDiscount);
-    overallDiscount= overallDiscount+parseFloat((unitPrice*(discount/100)).toFixed(2));
-    console.log("after overall discount: "+overallDiscount);
-    console.log(typeof overallDiscount);
-    overallTotal= overallSubtotal-overallDiscount;
+    if(targetBook.find(".checkbox").data("isselected")===1){
+        console.log("before overall discount: "+overallDiscount);
+        console.log(typeof overallDiscount);
+        overallDiscount= overallDiscount+parseFloat((unitPrice*(discount/100)).toFixed(2));
+        console.log("after overall discount: "+overallDiscount);
+        console.log(typeof overallDiscount);
+        overallTotal= overallSubtotal-overallDiscount;
+        updateSummaryboxText();        
+    }
     updateSingularBooktypeSubtotal(bookId, bookType, unitPrice, quantity, discount);
-    updateSummaryboxText();
+
 });
 
 function checkBookPrice(bookType, index){
