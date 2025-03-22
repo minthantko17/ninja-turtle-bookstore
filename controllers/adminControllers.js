@@ -109,6 +109,7 @@ async function updateBookDetail(req, res) {
   const data = {
     title: updateFormData.title,
     author: updateFormData.author,
+    page_count: updateFormData.page_count,
     stock: updateFormData.stock,
     isbn: updateFormData.isbn,
     dimension: updateFormData.dimension,
