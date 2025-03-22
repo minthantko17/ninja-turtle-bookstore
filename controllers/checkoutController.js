@@ -55,6 +55,55 @@ exports.getCheckoutItems=async(req, res)=>{
     });
 }
 
+exports.getDirectCheckoutBook=async (req, res) => {
+	const userId=req.session.userId;
+	const buyNowBookId=req.params.id;
+	const buyNowBookType=req.params.booktype;
+	
+	const checkoutItem=new CartItemModel();
+	const discount=new DiscountModel();
+
+	await checkoutItem.unselectAll({user_id: userId});
+    await checkoutItem.selectTargetBook({user_id: userId, book_id: buyNowBookId, book_type: buyNowBookType});
+
+	const tempCheckoutItems= await checkoutItem.findByUserId(userId);
+    console.log("bookId: "+buyNowBookId+" bookType: "+buyNowBookType);
+
+	//filter is_selected=1 item
+	const checkoutItems= tempCheckoutItems.filter(item => item.is_selected==1);
+    console.log("checkoutItems: "+checkoutItems);
+	const filteredBook=checkoutItems[0];
+    console.log("filteredBook: "+filteredBook);
+    filteredBook.unitPrice= checkBookPrice(filteredBook, filteredBook.book_type);
+
+
+    const discountData= await discount.findByBookId(buyNowBookId);
+	if(discountData.length>0){
+		filteredBook.discount=discountData[0].discount_percentage;
+        filteredBook.finalPrice= filteredBook.unitPrice * filteredBook.quantity * (1 - filteredBook.discount/100);
+	}else{
+		filteredBook.discount=0;
+		filteredBook.finalPrice= filteredBook.unitPrice * filteredBook.quantity;
+	}
+    console.log("filteredBook: "+filteredBook.title);
+
+    const uid = req.session.userId;
+    let userData = await userModel.findById(uid);
+    if (!userData) {
+        res.status(404).send("User not found");
+        return;
+    }
+    userData = userData[0];
+
+	
+	res.render('checkout',{
+		title: 'Checkout',
+		checkoutItems: [filteredBook],
+        uid: uid,
+        userData: userData,
+	})
+};
+
 exports.deleteCheckoutItem=async(req, res)=>{
     const userId=req.session.userId;
     try{
