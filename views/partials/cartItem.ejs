@@ -1,6 +1,12 @@
 <div class="cart-list-item row" id="cart-item-<%=cartItem.book_id%>-<%=cartItem.book_type%>" data-bookid="<%=cartItem.book_id%>" data-booktype="<%=cartItem.book_type%>">
-    <div class="checkbox col-lg-1 col-md-1 col-1">
-        <img src="../img/checkbox/checkbox_checked.svg" alt="">
+
+    
+    <div class="checkbox col-lg-1 col-md-1 col-1" data-bookid="<%=cartItem.book_id%>" data-booktype="<%=cartItem.book_type%>" data-isselected="<%=cartItem.is_selected%>">
+        <% if(cartItem.is_selected==1) {%>
+            <img src="../img/checkbox/checkbox_checked.svg" alt="">            
+        <% }else{ %>
+            <img src="../img/checkbox/checkbox_unchecked.svg" alt="">
+        <% } %>
     </div>
     <div class="cart-book-image col-lg-2 col-md-2 col-2">
         <img src="../img/<%= cartItem.image_url %>" alt="">

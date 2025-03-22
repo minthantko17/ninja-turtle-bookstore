@@ -231,6 +231,28 @@ $(document).on('click', '.cart-book-delete-btn-container', function(event){
     });
 })
 
+//click to select, unselect
+$(document).on('click', '.cart-list-item .checkbox', function(event){
+    console.log("checkbox clicked");
+    const bookId = $(this).data("bookid");
+    const bookType = $(this).data("booktype");
+    const targetBook= $(`#cart-item-${bookId}-${bookType} .checkbox`);
+    let isSelected=targetBook.data("isselected");
+    // console.log("targetBook efore: "+targetBook.data("bookid"));
+    // console.log("before click: "+isSelected);
+    let checkboxImg= targetBook.find("img");
+    if(isSelected===1){
+        targetBook.data("isselected", 0);
+        checkboxImg.attr("src", "../img/checkbox/checkbox_unchecked.svg");
+    }else{
+        targetBook.data("isselected", 1);
+        checkboxImg.attr("src", "../img/checkbox/checkbox_checked.svg");
+    }
+    console.log("targetBook: "+targetBook.data("bookid"));
+    console.log("after click: "+targetBook.data("isselected"));
+
+})
+
 
 window.addEventListener('beforeunload', function (e){
     // e.preventDefault();
