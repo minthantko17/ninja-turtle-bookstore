@@ -21,7 +21,8 @@ exports.getCheckoutItems=async(req, res)=>{
     const checkoutItem= new CartItemModel();
     const discount= new DiscountModel();
 
-    const checkoutItems= await checkoutItem.findByUserId(userId);
+    const temp_checkoutItems= await checkoutItem.findByUserId(userId);
+    const checkoutItems= temp_checkoutItems.filter(item=>item.is_selected==1);
 
     for(let item of checkoutItems){
         const discountData= await discount.findByBookId(item.book_id);
@@ -34,6 +35,7 @@ exports.getCheckoutItems=async(req, res)=>{
             item.discount=0;
             item.finalPrice = item.unitPrice * item.quantity;
         }
+        
     }
     
     res.render('checkout', {
