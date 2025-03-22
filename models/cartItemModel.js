@@ -39,9 +39,10 @@ class CartItemModel extends BaseModel {
   }
 
   async updateCartItem(data){
-    const query='UPDATE cartItems SET quantity=? WHERE user_id=? AND book_id=? AND book_type=?;';
+    const query='UPDATE cartItems SET quantity=?, is_selected=? WHERE user_id=? AND book_id=? AND book_type=?;';
     const result = await this.executeQuery(query, [
       data.quantity,
+      data.isSelected,
       data.user_id,
       data.book_id,
       data.book_type

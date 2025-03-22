@@ -298,10 +298,13 @@ window.addEventListener('beforeunload', function (e){
             const bookId= $(this).data("bookid");
             const bookType= $(this).data("booktype");
             const quantity= parseInt($(`#quantity-${bookId}-${bookType}`).text());
+            const targetBook= $(`#cart-item-${bookId}-${bookType}`);
+            const isSelected= targetBook.find(".checkbox").data("isselected");
             updatedCartItems.push({
                 book_id: bookId,
                 book_type: bookType,
-                quantity: quantity
+                quantity: quantity,
+                isSelected: isSelected
             })
         })
         fetch('/updateCart', {
