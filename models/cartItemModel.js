@@ -35,7 +35,13 @@ class CartItemModel extends BaseModel {
   async deleteCartItem(data){
     const query='DELETE FROM cartItems WHERE user_id=? AND book_id=? AND book_type=?;';
     const result = await this.executeQuery(query, [data.user_id,data.book_id,data.book_type]);
-    return result; 
+    return result;
+  }
+
+  async deleteCheckoutItem(data){
+    const query='DELETE FROM cartItems WHERE is_selected=1 AND user_id=?;';
+    const result = await this.executeQuery(query, [data.user_id]);
+    return result;
   }
 
   async updateCartItem(data){
