@@ -137,7 +137,18 @@ h3{
     color: white;
 }
 
-.breadcramb span{
+.breadcrumb {
+    color: #881818;
+    font-family: "Sofia Sans";
+    font-size: 16px;
+    margin: 10px 0 10px 20px;
+}
+
+.breadcrumb a {
+    text-decoration: none;
+    color: #881818;
+    font-family: "Sofia Sans";
+    font-size: 16px;
     cursor: pointer;
 }
 

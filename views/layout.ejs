@@ -10,6 +10,13 @@
 </head>
 <body>
     <%- include('partials/navbar') %>
+
+    <% if (!(title == "Home")) { %>
+        <div class="breadcrumb">
+            <p><a href="/">home</a> / <%- (typeof books !== "undefined" && title !== "All Products") ? "<a href='/products'>products</a> / " : "" %> <%= title !== "All Products" ? title.toLowerCase() : "products" %></p>
+        </div>
+    <% } %>
+
     <%- body %>
     <% if (title !== "Contact") { %>
         <%- include('partials/footer') %>
