@@ -333,9 +333,12 @@ $(document).on('click', '.cart-list-item .checkbox', function(event){
 
 async function updateCartOnServer(){
     updatedCartItems=[];
-    $('.cart-list-item').each(function(i){  //data- are inserted in delete button sepeartely
-        const bookId= $(this).data("bookid");
-        const bookType= $(this).data("booktype");
+    const cartList=$('.cart-list-item');
+    for(let i=0;i<cartList.length;i++){
+        console.log("inside loop");
+        // console.log(cartList[i]);
+        const bookId= $(cartList[i]).data("bookid");
+        const bookType= $(cartList[i]).data("booktype");
         const quantity= parseInt($(`#quantity-${bookId}-${bookType}`).text());
         const targetBook= $(`#cart-item-${bookId}-${bookType}`);
         const isSelected= targetBook.find(".checkbox").data("isselected");
@@ -345,8 +348,14 @@ async function updateCartOnServer(){
             quantity: quantity,
             isSelected: isSelected
         })
-    })
-    fetch('/updateCart', {
+        console.log('bookid: '+bookId);
+        console.log('booktype: '+bookType);
+        console.log('quantity: '+quantity);
+        console.log('isSelected: '+isSelected);
+        console.log('done'+i);
+    };
+
+    return fetch('/updateCart', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
