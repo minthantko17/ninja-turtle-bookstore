@@ -367,9 +367,9 @@ window.addEventListener('beforeunload', function (e){
     }
 })
 
-$(document).on('click', '.cart-container .checkout-btn', function(event){
+$(document).on('click', '.cart-container .checkout-btn',async function(event){
     event.preventDefault();
-    updateCartOnServer();
+    await updateCartOnServer();
     window.location.href = "/checkout";
 });
 
