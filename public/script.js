@@ -137,7 +137,7 @@ function updatePrice(){
 $(document).on('click', ".productDetails-container .pdp-buy-now", async function(event){
     const bookId=bookDetail.book_id;
     quantity=parseInt( $(".productDetails-container .quantity-selector-btn-number").text());
-    await addToCart(bookId, bookType, quantity);
+    await addToCart(bookId, bookType, quantity, false);
     window.location.href="/checkout/"+bookId+"/"+bookType;
 });
 
@@ -479,7 +479,7 @@ function adjustBookName() {
     });
 }
 
-function addToCart(bookId, bookType, quantity) {
+function addToCart(bookId, bookType, quantity, showAlert=true) {
     // console.log(`Adding to cart: bookId=${bookId}, bookType=${bookType}, quantity=${quantity}`);
     fetch("/cart", {
         method: "POST",
@@ -491,24 +491,26 @@ function addToCart(bookId, bookType, quantity) {
             bookType: bookType,
             quantity: quantity,
         }),
-    }).then(console.log(JSON.stringify({ 
-        bookId: bookId, 
-        bookType: bookType,
-        quantity: quantity,
-    })))
+    })
     .then(response => {
         // console.log(bookId, bookType, quantity);
         console.log(response.status);
-        if (response.status === 200) {
+        if (response.status === 201) {
             console.log("Successfully added to cart.");
-            alert("Item added to cart successfully.");
+            if(showAlert){
+                alert("Item added to cart successfully.");
+            }
         } else {
             console.log("Please login to add to cart.");
-            alert("Please login to add to cart.");
+            if(showAlert){
+                alert("Please login to add to cart.");
+            }
         }
     }).catch(err => {
         console.error(err);
-        alert("Unexpected error occurred. Please try again.😭");
+        if(showAlert0){
+            alert("Unexpected error occurred. Please try again. 😭");
+        }
     });
 }
 

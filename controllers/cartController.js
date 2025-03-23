@@ -39,7 +39,7 @@ exports.addToCart = async(req, res) => {
             book_type: bookType,
             quantity: quantity
         })
-        res.status(200).send("Item added to cart successfully");
+        res.status(201).send("Item added to cart successfully");
     }catch(err){
         console.error(err);
         res.status(500).send(`Error adding item to cart`);
