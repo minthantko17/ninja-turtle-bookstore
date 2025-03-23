@@ -1,3 +1,24 @@
+$(document).ready(function () {
+    const fadeInElements = document.querySelectorAll('.fade-in');
+
+    const handleScroll = () => {
+        fadeInElements.forEach((element) => {
+            const rect = element.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+
+            if (rect.top <= windowHeight - 70 && rect.bottom >= 100) {
+                element.classList.add('visible');
+            } else {
+                element.classList.remove('visible');
+            }
+        });
+    };
+
+    // Run on scroll and on page load
+    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+});
+
 // ----------------Index Page----------------
 $(document).ready(function() {
     if($('.home-container').length>0){

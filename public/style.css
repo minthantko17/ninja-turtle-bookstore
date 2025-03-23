@@ -6,6 +6,17 @@ body{
     font-family: "Sofia Sans";
 }
 
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* ----- Font Colors ----- */
 .color-primary{
     color: #881818;
@@ -420,7 +431,17 @@ h3{
     padding-bottom: 20px;
 }
 
+.home-container .book-name-link,
+.products-container .book-name-link{
+    text-decoration: none;
+    color: inherit;
+}
 
+.home-container .book-name-link:hover,
+.products-container .book-name-link:hover{
+    text-decoration: none;
+    color: #d02323;
+}
 
 /* =============================================== */
 
