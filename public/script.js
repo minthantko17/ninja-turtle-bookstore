@@ -310,41 +310,45 @@ $(document).on('click', '.cart-list-item .checkbox', function(event){
 
 })
 
+async function updateCartOnServer(){
+    updatedCartItems=[];
+    $('.cart-list-item').each(function(i){  //data- are inserted in delete button sepeartely
+        const bookId= $(this).data("bookid");
+        const bookType= $(this).data("booktype");
+        const quantity= parseInt($(`#quantity-${bookId}-${bookType}`).text());
+        const targetBook= $(`#cart-item-${bookId}-${bookType}`);
+        const isSelected= targetBook.find(".checkbox").data("isselected");
+        updatedCartItems.push({
+            book_id: bookId,
+            book_type: bookType,
+            quantity: quantity,
+            isSelected: isSelected
+        })
+    })
+    fetch('/updateCart', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({updatedCartItems: updatedCartItems})
+    }).then(response => {
+        console.log("Cart updated successfully");
+    }).catch(err => {
+        console.error(err);
+    });
+}
 
 window.addEventListener('beforeunload', function (e){
     // e.preventDefault();
     if (this.window.location.pathname === "/cart") {
         console.log("beforeunload event triggered");
-        updatedCartItems=[];
-        $('.cart-list-item').each(function(i){  //data- are inserted in delete button sepeartely
-            const bookId= $(this).data("bookid");
-            const bookType= $(this).data("booktype");
-            const quantity= parseInt($(`#quantity-${bookId}-${bookType}`).text());
-            const targetBook= $(`#cart-item-${bookId}-${bookType}`);
-            const isSelected= targetBook.find(".checkbox").data("isselected");
-            updatedCartItems.push({
-                book_id: bookId,
-                book_type: bookType,
-                quantity: quantity,
-                isSelected: isSelected
-            })
-        })
-        fetch('/updateCart', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({updatedCartItems: updatedCartItems})
-        }).then(response => {
-            console.log("Cart updated successfully");
-        }).catch(err => {
-            console.error(err);
-        });
+        updateCartOnServer();
     }
 })
 
 $(document).on('click', '.cart-container .checkout-btn', function(event){
     event.preventDefault();
+    updateCartOnServer();
     window.location.href = "/checkout";
 });
 
