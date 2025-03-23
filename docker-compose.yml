@@ -20,6 +20,7 @@ services:
     depends_on:
       - mysql
     restart: always
+    pull_policy: always
 
 volumes:
   mysql-data:
