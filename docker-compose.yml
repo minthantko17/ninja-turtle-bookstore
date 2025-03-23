@@ -14,7 +14,7 @@ services:
       - ./initBookstoredb.sql:/docker-entrypoint-initdb.d/initBookstoredb.sql
   
   bookstore:
-    image: waiyanmoelwin/bookstore
+    image: waiyanmoelwin/bookstore:latest
     ports:
       - "3000:3000"
     depends_on:

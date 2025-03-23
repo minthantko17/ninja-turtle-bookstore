@@ -43,7 +43,9 @@
                             <img class="book-image" src="../img/<%= book.image_url %>" alt="" width="auto" height="200px">
                             <div class="book-info mb-auto">
                                 <hr class="line" style="margin: 10px auto;">
-                                <h4 class="book-name"><%= book.title %></h4>
+                                <a href="/productDetails/<%= book.book_id %>" class="book-name-link">
+                                    <h4 class="book-name"><%= book.title %></h4>
+                                </a>
                                 <p class="body-text-mini author">Author: <%= book.author %></p>
                             </div>
                             <div class="book-price mt-auto">
