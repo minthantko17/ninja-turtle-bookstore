@@ -499,7 +499,7 @@ function addToCart(bookId, bookType, quantity) {
     .then(response => {
         // console.log(bookId, bookType, quantity);
         console.log(response.status);
-        if (response.status === 200) {
+        if (response.status === 201) {
             console.log("Successfully added to cart.");
             alert("Item added to cart successfully.");
         } else {
