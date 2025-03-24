@@ -1,0 +1,357 @@
+/* ---------- Nav bar ---------- */
+a.nav-link {
+  color: white;
+}
+
+.navbar {
+  background-color: #881818 !important;
+}
+.custom-dropdown .dropdown-menu {
+  width: fit-content !important;
+  min-width: unset !important; /* Set your desired width */
+}
+
+.custom-dropdown a {
+  color: #881818 !important;
+}
+
+.custom-dropdown a:hover {
+  background-color: #881818;
+  color: white !important;
+}
+
+.search-bar {
+  width: 460px;
+  height: 40px;
+  background-color: white;
+  border: 1px solid #881818;
+  border-radius: 20px;
+  padding: 5px;
+}
+
+.search-bar input {
+  border: none;
+  border-radius: 20px;
+}
+
+.search-bar button {
+  width: 34px;
+  height: 34px;
+  background-color: #881818;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.search-bar button:hover {
+  background-color: white;
+  color: #881818;
+}
+
+.search-bar button i {
+  width: 24px;
+  height: 24px;
+  font-size: 20px;
+}
+
+.navbar > .search-bar {
+  width: 100%;
+}
+
+.navbar-toggler i {
+  color: white;
+}
+
+.sm-search-bar {
+  width: 95% !important;
+  margin: auto;
+}
+
+.offcanvas .navbar-toggler i {
+  color: #881818;
+}
+
+.offcanvas hr {
+  color: #881818;
+  width: 80%;
+  margin: 20px auto;
+}
+
+.sidebar-header {
+  color: #881818;
+  margin-bottom: 40px;
+}
+
+.sidebar-ul {
+  padding-left: 7%;
+  padding-right: 7%;
+}
+
+.sidebar-ul svg {
+  margin-right: 7%;
+}
+
+.sidebar-ul li {
+  padding-left: 7%;
+  margin-bottom: 40px;
+}
+.sidebar-ul li a {
+  color: #881818;
+}
+.sidebar-ul li:hover,
+.sidebar-ul li.active {
+  background-color: #881818;
+  color: white !important;
+}
+
+.sidebar-ul li:hover svg path,
+.sidebar-ul li.active svg path {
+  stroke: white;
+}
+
+.main-content {
+  margin-top: 74px;
+}
+
+.custom-row {
+  display: flex;
+}
+.sidebar {
+  height: 100vh;
+  background-color: rgb(255, 255, 255);
+  padding: 20px;
+  padding-top: 50px;
+  position: fixed;
+}
+.custom-col-3.sidebar {
+  width: 25%;
+}
+.main {
+  height: 100%;
+  padding: 2% 5%;
+}
+.custom-col-9 {
+  margin-left: 25%;
+  width: 100%;
+  background-color: #f0f0f0;
+}
+
+.control {
+  margin-bottom: 10%;
+}
+.create-btn > button,
+.filter-btn > button {
+  background-color: transparent;
+  border: 1px solid #881818;
+  border-radius: 0;
+  color: #881818;
+}
+
+.create-btn > button:hover,
+.filter-btn :hover {
+  color: white !important;
+  background-color: #881818;
+}
+
+.create-btn > button:hover svg path {
+  stroke: white;
+}
+.filter-btn > button:hover svg path {
+  fill: white;
+}
+
+.create-btn > button {
+  min-width: 140px;
+}
+
+.filter-btn > button {
+  min-width: 100px;
+}
+/* Test */
+/* a.nav-link:link,
+a.nav-link:visited,
+a.nav-link.show,
+a.nav-link:active {
+  color: #881818 !important;
+} */
+
+a.nav-link:hover {
+  color: white !important;
+  background-color: #881818;
+}
+
+/* adminIndex */
+.booklist-container,
+.categorylist-container,
+.discountlist-container {
+  background-color: white;
+  min-height: 100vh;
+}
+.booklist-header,
+.categorylist-header,
+.discountlist-header {
+  padding: 15px 0px;
+  padding-left: 4%;
+  background-color: #d9d9d9;
+}
+
+.booklist-body,
+.categorylist-body,
+.discountlist-body {
+  box-sizing: border-box;
+  height: 130px;
+  padding: 15px 0px;
+  padding-left: 4%;
+}
+
+.booklist-body:hover,
+.categorylist-body:hover,
+.discountlist-body:hover {
+  cursor: pointer;
+  background-color: #d9d9d9;
+}
+
+.three-dot-btn {
+  font-size: large;
+  font-weight: 300;
+}
+
+.create-book-alert {
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+.pagination {
+  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  padding-bottom: 20px;
+}
+
+.pagination a,
+.pagination span {
+  display: inline-block;
+  padding: 8px 12px;
+  margin: 0 4px;
+  text-decoration: none;
+  color: #881818;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+.pagination a:hover {
+  background-color: #881818;
+  color: white;
+}
+
+.pagination .active {
+  background-color: #881818;
+  color: white;
+  font-weight: bold;
+}
+
+/* BookDetailPage */
+.book-detail-btn,
+.category-detail-btn,
+.discount-detail-btn {
+  background-color: transparent;
+  border: 1px solid #881818;
+  color: #881818;
+}
+
+.book-detail-btn:hover,
+.category-detail-btn:hover,
+.discount-detail-btn:hover {
+  background-color: #881818;
+  color: white;
+}
+.show-discounted-price {
+  padding: 20px;
+  font-size: small;
+  color: green;
+}
+
+.book-week-highlight {
+  background-color: #881818;
+  color: #ffffff;
+  padding: 10px;
+  font-size: 18px;
+  text-align: center;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+/* Category Detail */
+.category-detail-container,
+.discount-detail-container {
+  min-height: 100vh;
+}
+
+/* Admin login page */
+.admin-login-container {
+  padding: 0;
+  width: 33.33%;
+  min-width: 400px;
+  margin: auto;
+  margin-top: 200px;
+  border-radius: 20px;
+  box-shadow: 0px 0px 10px 0px #000000;
+}
+.login-head-title-box {
+  border-radius: 20px 20px 0px 0px;
+  padding: 20px 10px;
+  background-color: #881818;
+  text-align: center;
+  color: white;
+}
+.login-form {
+  padding: 20px;
+}
+.admin-login-btn {
+  width: 33.33%;
+  margin: auto;
+  background-color: #881818;
+  color: white;
+  display: block;
+  margin-top: 20px;
+  border-radius: 50px;
+}
+.admin-login-btn:hover {
+  background-color: #bd3737 !important;
+  color: white !important;
+}
+
+/* Create Discount Form */
+
+@media screen and (max-width: 991.98px) {
+  a.nav-link:link,
+  a.nav-link:visited,
+  a.nav-link.show,
+  a.nav-link:active {
+    color: #881818 !important;
+  }
+
+  a.nav-link:hover {
+    color: white !important;
+    background-color: #881818;
+  }
+
+  .custom-col-9 {
+    margin-left: 0%;
+  }
+
+  .main-content {
+    margin-top: 114.4px;
+  }
+
+  .pagination {
+    gap: 20px 10px;
+    justify-content: center;
+  }
+}

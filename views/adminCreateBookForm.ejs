@@ -1,0 +1,96 @@
+<div class="container mt-5">
+    <h3>Create New Book</h3>
+    <form id="createBookForm" action="/createBook" method="post" enctype="multipart/form-data">
+        <div class="row">
+            <!-- Left Column (Main Info) -->
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Book Title</label>
+                    <input type="text" class="form-control" id="title" required name="title">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Author</label>
+                    <input type="text" class="form-control" id="author" required name="author">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Page Count</label>
+                    <input type="number" class="form-control" id="stock" required name="page_count" min="1">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Stock</label>
+                    <input type="number" class="form-control" id="stock" required name="stock" min="0">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">ISBN</label>
+                    <input type="text" class="form-control" id="isbn" required name="isbn" maxlength="20"
+                        placeholder="">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Dimension</label>
+                    <input type="text" class="form-control" id="dimension" name="dimension">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Language</label>
+                    <input type="text" class="form-control" id="language" required name="language">
+                </div>
+            </div>
+
+            <!-- Right Column (Pricing & Extras) -->
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Publisher</label>
+                    <input type="text" class="form-control" id="publisher" required name="publisher">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Publication Date</label>
+                    <input type="date" class="form-control" id="publicationDate" required name="publication_date">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+                    <select class="form-select" id="category" multiple required name="categories">
+                        <% categories.forEach(element=> { %>
+                            <option value="<%= element.category_id %>">
+                                <%= element.name %>
+                            </option>
+                            <% }) %>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Softcover - New Price</label>
+                    <input type="number" class="form-control" id="softNewPrice" required name="soft_new_price">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Softcover - Used Price</label>
+                    <input type="number" class="form-control" id="softUsedPrice" name="soft_used_price">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Hardcover - New Price</label>
+                    <input type="number" class="form-control" id="hardNewPrice" name="hard_new_price">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Hardcover - Used Price</label>
+                    <input type="number" class="form-control" id="hardUsedPrice" name="hard_used_price">
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" id="description" rows="3" required name="description"></textarea>
+        </div>
+
+        <!-- Book Image -->
+        <div class="mb-3">
+            <label class="form-label">Book Cover</label>
+            <input type="file" class="form-control" id="PostImageInput" accept="image/*" required name="image_url">
+            <img id="PostImagePreview" src="https://via.placeholder.com/150" class="img-thumbnail mt-2 d-none"
+                width="150">
+        </div>
+
+        <!-- Buttons -->
+        <a href="/backOffice" class="btn  book-detail-btn">Back</a>
+        <button type="submit" class="btn book-detail-btn">Create</button>
+    </form>
+</div>

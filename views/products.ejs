@@ -1,0 +1,101 @@
+<div class="container-fluid products-container">
+    <div class="title-container">
+        <h1 id="title"><%= title %></h1>
+        <div class="line"></div>
+    </div>
+
+    <div class="row">
+        <div class="col col-12 col-lg-2 side-bar body-text-small">
+            <div class="side-bar-content">
+                <div><p id="allProducts" class="<%= selected["allProducts"] %>">All Products</p></div>
+                <div>
+                    <p id="categories" class="<%= selected["categories"] %>">Categories</p>
+                    <div class="categories body-text-mini">
+                        <ul>
+                            <% Object.entries(categories).forEach(([key, value]) => { %>
+                                <li id="<%= key %>" class="<%= selected[key] %>"><%= value %></li>
+                            <% }) %>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col col-12 col-lg-10 book-list">
+            <div class="row book-list-content mx-auto">
+                <form class="sort-button">
+                    <label for="sort">Sort By:</label>
+                    <button type="button" id="sort" class="btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-sortby="name-asc">
+                        <%= sortbyTitle  %>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#" id="name-asc">Name (A-Z)</a></li>
+                        <li><a class="dropdown-item" href="#" id="name-desc">Name (Z-A)</a></li>
+                        <li><a class="dropdown-item" href="#" id="newest">Newest</a></li>
+                        <li><a class="dropdown-item" href="#" id="oldest">Oldest</a></li>
+                        <li><a class="dropdown-item" href="#" id="price-desc">Price (Highest)</a></li>
+                        <li><a class="dropdown-item" href="#" id="price-asc">Price (Lowest)</a></li>
+                    </ul>
+                    <hr class="line">
+                </form>
+                <% books.forEach((book) => { %>
+                    <div class="col col-12 col-md-6 col-lg-3">
+                        <div class="book-item d-flex flex-column">
+                            <img class="book-image" src="../img/<%= book.image_url %>" alt="" width="auto" height="200px">
+                            <div class="book-info mb-auto">
+                                <hr class="line" style="margin: 10px auto;">
+                                <a href="/productDetails/<%= book.book_id %>" class="book-name-link">
+                                    <h4 class="book-name"><%= book.title %></h4>
+                                </a>
+                                <p class="body-text-mini author">Author: <%= book.author %></p>
+                            </div>
+                            <div class="book-price mt-auto">
+                                <span class="price-purchase body-text-small color-primary"><%= book.discounted_price %></span>
+                                <span class="price-original body-text-mini d-<%= book.discount_display %>"><%= book.soft_new_price %></span>
+                                <button class="button2 add-to-cart-btn" data-book-id="<%= book.book_id %>">Add to Cart</button>
+                                <div class="d-flex justify-content-center">
+                                    <a href="/productDetails/<%= book.book_id %>" class="view-details body-text-mini">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+                <nav aria-label="pagination" class="nav-pagination">
+                    <ul class="pagination justify-content-center body-text-small">
+                        <li class="page-item">
+                            <a class="page-link" href="#" aria-label="Previous" id="prev">
+                                <span aria-hidden="true">&lt;</span>
+                            </a>
+                        </li>
+                        <% const currentPage = page; %>
+                        <li class="page-item <%= currentPage == 1 ? "active" : "" %>">
+                            <a class="page-link" href="#" id="1">1</a>
+                        </li>
+                        <% if (lastPage > 1) { %>
+                            <% if (!neighborPages.includes(2)) { %>
+                                <li><i class="fa fa-ellipsis-h" aria-hidden="true"></i></li>
+                            <% } %>
+                            <% for (i of neighborPages) { %>
+                                <% if (i != 1 && i != lastPage) { %>
+                                    <li class="page-item <%= currentPage == i ? "active" : "" %>">
+                                        <a class="page-link" href="#" id="<%= i %>"><%= i %></a>
+                                    </li>
+                                <% } %>
+                            <% } %>
+                            <% if (!neighborPages.includes(lastPage - 1)) { %>
+                                <li><i class="fa fa-ellipsis-h" aria-hidden="true"></i></li>
+                            <% } %>
+                            <li class="page-item <%= currentPage == lastPage ? "active" : "" %> last-page">
+                                <a class="page-link" href="#" id="<%= lastPage %>"><%= lastPage %></a>
+                            </li>
+                        <% } %>
+                        <li class="page-item">
+                            <a class="page-link" href="#" aria-label="Next" id="next">
+                                <span aria-hidden="true">&gt;</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>

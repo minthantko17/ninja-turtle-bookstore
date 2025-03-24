@@ -1,0 +1,153 @@
+<form id="shipping-address-form" action="/checkout" method="post">
+    <div class="container-fluid checkout-container">
+        <h1>Checkout</h1>
+        <div class="row">
+            <!-- left big column -->
+            <div class="col-lg col-12">
+                <h3>Shipping Address</h3>
+                <!-- row 1 -->
+                <div class="row">   
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">First Name<span class="color-primary"> *</span></label>
+                        <input type="text" class="form-control body-text-small" id="shippingFirstName" name="shippingFirstName" placeholder="Your First Name" value="<%= userData.first_name %>" required>
+                    </div>
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">Last Name<span class="color-primary"> *</span></label>
+                        <input type="text" class="form-control body-text-small" id="shippingLastName" name="shippingLastName" placeholder="Your Last Name" value="<%= userData.last_name %>" required>
+                    </div>
+                </div>
+
+                <!-- row 2 -->
+                <div class="row">
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">Email Address<span class="color-primary"> *</span></label>
+                        <input type="text" class="form-control body-text-small" id="shippingEmail" name="shippingEmail" placeholder="Example@email.com" value="<%= userData.email %>" required>
+                    </div>
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">Phone Number<span class="color-primary"> *</span></label>
+                        <input type="number" class="form-control body-text-small no-spinner" id="shippingPhone" name="shippingPhone" placeholder="0xx-xxx-xxxx" inputmode="numeric" pattern="[0-9]*" value="<%= userData.phone %>" required>
+                    </div>
+                </div>
+
+                <!-- row 3 -->
+                <div class="mb-3 user-input-box">
+                    <label for="" class="form-label body-text-small">Address<span class="color-primary"> *</span></label>
+                    <input type="text" class="form-control body-text-small" id="shippingAddress" name="shippingAddress" placeholder="Your Address" value="<%= userData.address %>" required>
+                </div>
+
+                <!-- row 4 -->
+                <div class="row">
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">Country</label>
+                        <input type="text" class="form-control body-text-small" id="shippingCountry" name="shippingCountry" value="Thailand" disabled>
+                    </div>
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">State/ Province<span class="color-primary"> *</span></label>
+                        <input type="text" class="form-control body-text-small" id="shippingProvince" name="shippingProvince" placeholder="Your State/ Province" value="<%= userData.province %>" required>
+                    </div>
+                </div>
+
+                <!-- row 5 -->
+                <div class="row">
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">District<span class="color-primary"> *</span></label>
+                        <input type="text" class="form-control body-text-small" id="shippingDistrict" name="shippingDistrict" placeholder="Your District" value="<%= userData.district %>" required>
+                    </div>
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">Subdistrict<span class="color-primary"> *</span></label>
+                        <input type="text" class="form-control body-text-small" id="shippingSubdistrict" name="shippingSubdistrict" placeholder="Your Subdistrict" value="<%= userData.subdistrict %>" required>
+                    </div>
+                </div>
+
+                <!-- row 6 -->
+                <div class="row">
+                    <div class="col mb-3 user-input-box">
+                        <label for="" class="form-label body-text-small">Postcode<span class="color-primary"> *</span></label>
+                        <input type="number" class="form-control body-text-small" id="shippingPostcode" name="shippingPostcode" placeholder="xxxxx" value="<%= userData.postcode %>" required>
+                    </div>
+                    <div class="col"></div>
+                </div>
+
+                <hr class="left-line">
+                <div class="mb-3 user-input-box">
+                    <h3>Shipping Method</h3>
+                    <div class="row">
+                        <div class="col">
+                            <label class="square-radio" for="">
+                                <input id="standardShipping" type="radio" name="shippingMethod" required>
+                                <span class="checkmark"></span>Standard Shipping
+                            </label>
+                        </div>
+                        <div class="col">
+                            <label class="square-radio" for="">
+                                <input id="fastShipping" type="radio" name="shippingMethod" required>
+                                <span class="checkmark"></span>Fast Shipping
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="left-line">
+                <div class="mb-3 user-input-box">
+                    
+                    <h3>Payment Method</h3>
+                    <div>
+                        <label class="square-radio" for="">
+                            <input type="radio" name="paymentMethod" required>
+                            <span class="checkmark"></span>Credit Card
+                        </label>
+                    </div>
+                    <div>
+                        <label class="square-radio" for="">
+                            <input type="radio" name="paymentMethod" required>
+                            <span class="checkmark"></span>Debit Card
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mb-3 user-input-box">
+                    <label for="" class="form-label body-text-small">Card Number<span class="color-primary"> *</span></label>
+                    <input type="number" class="form-control body-text-small one-row-input" id="shippingCardNumber" name="shippingCardNumber" placeholder="Your Card Number" required>
+                </div>
+
+                <div class="mb-3 user-input-box">
+                    <label for="" class="form-label body-text-small">Security Code<span class="color-primary"> *</span></label>
+                    <input type="number" class="form-control body-text-small one-row-input" id="shippingSecurityCode" name="shippingSecurityCode" placeholder="Security Code" required>
+                </div>
+                <br>
+            </div>
+            <br>
+
+            <!-- right big column -->
+            <div class="col-lg col-12 order-summary-container">
+                <h3 class="order-summary-head-title-box">Order Summary</h3>
+                <div class="row">
+                    <div style="text-align: left;" class="col order-summary-titles">Book</div>
+                    <div style="text-align: center;" class="col order-summary-titles">Quantity</div>
+                    <div style="text-align: right;" class="col order-summary-titles">Subtotal</div>
+                </div>
+                <% checkoutItems.forEach((book) => { %>
+                    <div class="row">
+                        <div style="text-align: left;" class="col order-summary-items"><%= book.title %></div>
+                        <div style="text-align: center;" class="col order-summary-items"><%= book.quantity %></div>
+                        <div style="text-align: right;" class="col order-summary-items final-price"><span>$</span><%= book.finalPrice %></div>
+                    </div>
+                <% }); %>
+                <hr>
+                <div class="row">
+                    <div style="text-align: left;" class="col order-summary-items">Shipping</div>
+                    <div style="text-align: center;" class="col order-summary-items"></div>
+                    <div style="text-align: right;" class="col order-summary-items" id="shippingFee">$10.00</div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div style="text-align: left;" class="col order-summary-titles">Total</div>
+                    <div style="text-align: center;" class="col order-summary-titles"></div>
+                    <div style="text-align: right;" class="col order-summary-titles" id="total-fee">$64</div>
+                </div>
+                <button type="submit" class="purchase-btn">Purchase</button>
+                <button class="continue-btn">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+</form>

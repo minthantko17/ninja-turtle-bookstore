@@ -1,0 +1,35 @@
+<div class="container-fluid login-container">
+    <h2 class="login-head-title-box">Login</h2>
+    <div class="google-btn-box">
+        <button onclick="window.location.href = '/auth/google' " class="google-btn body-text-small">
+            <img src="https://img.icons8.com/color/48/000000/google-logo.png" alt="Google Logo">
+            <span>Continue with Google</span>
+        </button>
+    </div>
+    <hr>
+    <form id="login-form" class="login" action="/login" method="post">
+        <div class="mb-3 login-inner-container">
+            <% if (message) { %>
+                <div class="alert alert-danger" role="alert">
+                    <%= message %>
+                  </div>
+            <% } %>
+            <label for="loginEmail" class="form-label body-text-small">User Email</label>
+            <input type="loginEmail" class="form-control body-text-small" id="login-email"
+            name="loginEmail" placeholder="Enter Your Email" required>
+            <br>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <label for="loginPw" class=" body-text-small">User Password</label>
+            </div>
+            
+            <input type="password" class="form-control body-text-small" id="login-pw"
+            name="loginPw" placeholder="Enter Your Password" required>
+            <button type="submit" class="btn">Login</button>
+            <hr>
+            <div class="no-account-text">
+                <label class="body-text-small">Don't have an account?</label>
+                <a href="/signup" class="forgot-password-text">Sign Up</a>
+            </div>
+        </div>
+    </form>
+</div>

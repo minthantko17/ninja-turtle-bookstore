@@ -1,0 +1,26 @@
+services:
+  mysql:
+    image: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: bookstoredb
+      MYSQL_USER: ninjaturtle
+      MYSQL_PASSWORD: password
+    restart: always
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./initBookstoredb.sql:/docker-entrypoint-initdb.d/initBookstoredb.sql
+  
+  bookstore:
+    image: waiyanmoelwin/bookstore:latest
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mysql
+    restart: always
+    pull_policy: always
+
+volumes:
+  mysql-data:
