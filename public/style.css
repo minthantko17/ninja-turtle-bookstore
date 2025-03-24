@@ -1526,6 +1526,7 @@ input[type="number"] {
   .square-radio input:checked {
     background-color: #881818;
     border-color: #881818;
+    border-width: 9px;
   }
   
   .square-radio input:checked::before {
