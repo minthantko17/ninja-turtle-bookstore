@@ -10,6 +10,8 @@
 ## Project Demo Clip
 https://drive.google.com/file/d/1FeYl0RNxKtg_vRF0Ma3Rvg6iGOHw8kLo/view?usp=sharing
 
+## Project Report Document
+https://drive.google.com/file/d/1pareUNrRrti1pcyYmzTPmDVjQOrVnAGI/view?usp=sharing
 
 ## Members for 953234 (DevOps)
 
