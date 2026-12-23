@@ -14,13 +14,14 @@ services:
       - ./initBookstoredb.sql:/docker-entrypoint-initdb.d/initBookstoredb.sql
   
   bookstore:
-    image: waiyanmoelwin/bookstore:latest
+    build: .
+    image: minthantko/ninja-turtle-bookstore:latest
+    env_file: .env
     ports:
       - "3000:3000"
     depends_on:
       - mysql
     restart: always
-    pull_policy: always
 
 volumes:
   mysql-data:
