@@ -41,10 +41,10 @@ CREATE TABLE if not exists book_categories (
 
 CREATE TABLE if not exists users (
     id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(30) NOT NULL UNIQUE,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
-    google_id VARCHAR(255) NULL,
     first_name VARCHAR(255) NULL,
     last_name VARCHAR(255) NULL,
 	address varchar(255) NULL,
@@ -437,15 +437,16 @@ values( 5, 1, "2025-02-01","2025-02-28"),
 ( 50, 18, "2025-02-01","2025-02-28");
 
 -- add user
-INSERT INTO users (name,email,password)
-values("robin","robin@gmail.com","1234");
+-- demo login: robin / demo1234
+INSERT INTO users (username,name,email,password)
+values('robin','robin','robin@gmail.com','$2b$10$GFegNMYtAv2/ho741gGyp.4eCj0c8FEmuCp/2FYg8qIX4fTbeg4Ka');
 
 INSERT INTO discounts (discount_percentage,book_id,start_date,end_date)
 VALUES(5,8,"2025-02-01","2025-02-28"),
 (6,2,"2025-02-01","2025-02-28");
 
 insert into staff(name,role,email,password,phone)
-value("phone","admin","phone@gmail.com","$2b$10$zlfFjBprnjhvZ1izF5dHeeIAZiHjlMOkofuDTz2baj.bKhZyPtBOO","092222112");
+value("koadmin","admin","admin@gmail.com","$2b$10$ol6lh6VG9IQsL/PZSQ6Hj.u2wGwkMmFuVskCMJR1cNmG398KP9e3m","092222112");
 
 
 

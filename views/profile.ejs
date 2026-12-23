@@ -3,6 +3,9 @@
 
     <form action="/profile/<%= uid %>" method="POST" class="profile-info">
         <h2>Profile Information</h2>
+        <% if (errorMessage) { %>
+            <div class="alert alert-danger"><%= errorMessage %></div>
+        <% } %>
         <% if (savedUserData) { %>
             <div id="profile-saved-alert" class="alert alert-success fade show">Profile Saved Successfully</div>
         <% } %>
