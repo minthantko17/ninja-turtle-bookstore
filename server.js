@@ -9,8 +9,7 @@ const checkoutController = require("./controllers/checkoutController");
 const contactController = require("./controllers/contactController");
 const session = require("express-session");
 const mysqlStore = require("express-mysql-session")(session);
-const passport = require("passport");
-const GoogleStrategy = require("passport-google-oauth20").Strategy;
+const { rateLimit } = require("express-rate-limit");
 require("dotenv").config();
 const userModel = require("./models/userModel");
 const User = new userModel();
@@ -59,6 +58,9 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+// Static files are served before sessions, so they never touch them
+app.use(express.static("public"));
+
 app.use(async (req, res, next) => {
   res.locals.addresses = require("./public/addresses.json");
   res.locals.members = require("./public/members.json");
@@ -80,103 +82,18 @@ app.use(express.json());
 app.use(
   session({
     store: sessionStore,
-    secret: "jklfsodifjsktnwjasdp465dd",
+    secret: process.env.SESSION_SECRET,
     resave: false,
-    saveUninitialized: true,
-    cookie: { maxAge: 3600000 },
-    sameSite: true,
-    httpOnly: true,
-    secure: false,
+    // No cookie until login, so a late request cannot replace a logged-in one
+    saveUninitialized: false,
+    cookie: { maxAge: 3600000, sameSite: "lax", httpOnly: true, secure: false },
   })
 );
 app.use(pathMiddleware.givePath);
-// Initialize Passport
-app.use(passport.initialize());
-app.use(passport.session());
-
-// Passport Google Strategy
-passport.use(
-  new GoogleStrategy(
-    {
-      clientID: process.env.GOOGLE_CLIENT_ID,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-      callbackURL: process.env.CALLBACK_URL,
-    },
-    (accessToken, refreshToken, profile, done) => {
-      console.log("Google Profile received", profile);
-      const { id, displayName, emails } = profile;
-      const email = emails[0].value;
-
-      // Check if user exists
-      db.query(
-        "SELECT * FROM users WHERE google_id = ?",
-        [id],
-        (err, results) => {
-          if (err) return done(err);
-          if (results.length > 0) {
-            return done(null, results[0]);
-          } else {
-            // Insert new user
-            db.query(
-              "INSERT INTO users (google_id, name, email, password) VALUES (?, ?, ?, 'null')",
-              [id, displayName, email],
-              (err, result) => {
-                if (err) return done(err);
-                return done(null, {
-                  id: result.insertId,
-                  google_id: id,
-                  name: displayName,
-                  email,
-                });
-              }
-            );
-          }
-        }
-      );
-    }
-  )
-);
-
-// Serialize & Deserialize User
-passport.serializeUser((user, done) => {
-  done(null, user.id);
-});
-
-passport.deserializeUser((id, done) => {
-  db.query("SELECT * FROM users WHERE id = ?", [id], (err, results) => {
-    if (err) return done(err);
-    done(null, results[0]);
-  });
-});
-
-app.use((req, res, next) => {
-  res.locals.addresses = require("./public/addresses.json");
-  res.locals.members = require("./public/members.json");
-  next();
-});
-
-// Google Auth Routes
-app.get(
-  "/auth/google",
-  passport.authenticate("google", { scope: ["profile", "email"] })
-);
-
-app.get(
-  "/auth/google/callback",
-  passport.authenticate("google", { failureRedirect: "/login" }),
-  (req, res) => {
-    console.log("Authentication complete");
-    req.session.authenticated = true;
-    req.session.userId = req.user.id;
-    res.redirect("/products");
-  }
-);
-
 // set the view engine to EJS
 app.set("view engine", "ejs");
 app.use(layout);
 app.set("layout", "layout");
-app.use(express.static("public"));
 
 app.listen(PORT, () => {
   // skipcq: JS-0002
@@ -198,7 +115,7 @@ app.get("/login", (req, res) => {
 });
 
 app.get("/signup", (req, res) => {
-  res.render("signup", { title: "Sign Up" });
+  res.render("signup", { title: "Sign Up", error: null, values: {} });
 });
 
 app.get("/aboutUs", (req, res) => {
@@ -213,7 +130,7 @@ app.get("/checkout/:id/:booktype", authen.authentication, checkoutController.get
 app.get("/contact", contactController.renderContact);
 app.get("/map/:id", contactController.renderMap);
 app.post("/search", productsController.searchProducts);
-app.get("/profile/:id", authen.authentication, profileController.render);
+app.get("/profile/:id", authen.authentication, authen.ownAccount, profileController.render);
 app.get("/logout", (req, res) => {
   req.session.destroy((err) => {
     if (err) {
@@ -224,14 +141,24 @@ app.get("/logout", (req, res) => {
   return res.status(200).send("Logged out");
 });
 
-app.post("/login", async (req, res) => {
+// Only failed attempts count towards the limit
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  skipSuccessfulRequests: true,
+  requestWasSuccessful: (req) => req.session.authenticated === true,
+  handler: (req, res) =>
+    res.redirect("/login?msg=Too many attempts. Try again in 15 minutes."),
+});
+
+app.post("/login", loginLimiter, async (req, res) => {
   try {
-    const { loginEmail, loginPw } = req.body;
-    await authen.userLogin(req, res, loginEmail, loginPw);
+    const { loginId, loginPw } = req.body;
+    await authen.userLogin(req, loginId, loginPw);
 
     res.redirect("/products");
   } catch (error) {
-    res.status(401).redirect("/login?msg=Invalid Email or Password");
+    res.redirect("/login?msg=Invalid email/username or password");
   }
 });
 
@@ -364,19 +291,21 @@ app.post("/cart", authen.authentication, cartController.addToCart);
 app.post(
   "/profile/:id",
   authen.authentication,
+  authen.ownAccount,
   profileController.updateProfile
 );
 app.post(
   "/changePassword/:id",
   authen.authentication,
+  authen.ownAccount,
   profileController.changePassword
 );
 app.post("/updateCart", authen.authentication, cartController.updateCart);
 
-app.delete("/cart/:bookId/:bookType", cartController.deleteCartItem);
+app.delete("/cart/:bookId/:bookType", authen.authentication, cartController.deleteCartItem);
 
 app.post("/checkout", (req, res) => {
   // Handle form submission
   res.redirect("/");
 });
-app.delete("/checkout", checkoutController.deleteCheckoutItem);
+app.delete("/checkout", authen.authentication, checkoutController.deleteCheckoutItem);

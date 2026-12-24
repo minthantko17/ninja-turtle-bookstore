@@ -2,38 +2,37 @@ const bcrypt = require("bcrypt");
 const UserModel = require("../models/userModel");
 const UserDB = new UserModel();
 
-const userLogin = async function (req, res, email, password) {
-    // Check if user already exists
-    const[oldUser] = await UserDB.findByKey('email', email);
+const userLogin = async function (req, identifier, password) {
+  req.session.authenticated = false;
+  if (typeof identifier !== "string" || typeof password !== "string") {
+    throw new Error("Invalid credentials");
+  }
 
-    if (oldUser) {
-        // User exists, check if password is correct
-        const isPasswordCorrect = bcrypt.compareSync(password, oldUser.password);
-        console.log(bcrypt.hashSync(password, 10));
-        if (isPasswordCorrect) {
-            // Correct password, update session
-            req.session.authenticated = true;
-            req.session.userId = oldUser.id;
-            req.session.email = email;
-            // req.session.wish = [];
+  // Usernames cannot contain "@", so this is unambiguous
+  const key = identifier.includes("@") ? "email" : "username";
+  const [user] = await UserDB.findByKey(key, identifier.trim());
 
-            console.log("User logged in. Session ID: ", req.sessionID);
-     
-        } else {
-            // Incorrect password
-            req.session.authenticated = false;
-            console.log("Incorrect password");
-            throw new Error("Incorrect password");
-        }
-    } else {
-        //User does not exist
-        req.session.authenticated = false;
-        console.log("Incorrect Email");
-        throw new Error("User does not exist");
-    }
+  if (!user || !(await bcrypt.compare(password, user.password))) {
+    throw new Error("Invalid credentials");
+  }
+
+  // New session ID on login, to prevent session fixation
+  await new Promise((resolve, reject) =>
+    req.session.regenerate((err) => (err ? reject(err) : resolve()))
+  );
+  req.session.authenticated = true;
+  req.session.userId = user.id;
+  req.session.email = user.email;
 };
 
 exports.userLogin = userLogin;
+
+module.exports.ownAccount = (req, res, next) => {
+  if (String(req.session.userId) !== req.params.id) {
+    return res.status(403).send("Forbidden");
+  }
+  next();
+};
 
 
 module.exports.authentication = async (req, res, next) => {
@@ -47,13 +46,13 @@ module.exports.authentication = async (req, res, next) => {
         if (!user) {
             console.log("User not found. Session expired.");
             req.session.destroy();
-            return res.redirect("/login?msg=Unauthorized access");
+            return res.redirect("/login");
         }
 
         // Check if the user is authenticated
         if (!req.session.authenticated) {
             console.log("Unauthenticated access attempt.");
-            return res.redirect("/login?msg=Unauthorized access");
+            return res.redirect("/login");
         }
 
         // User exists, and is authenticated

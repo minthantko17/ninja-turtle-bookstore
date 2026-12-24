@@ -1,6 +1,7 @@
 const UserModel = require("../models/userModel");
 const userModel = new UserModel();
 const bcrypt = require("bcrypt");
+const emailValidator = require("email-validator");
 
 const updateProfile = async (req, res) => {
     const uid = req.params.id;
@@ -19,12 +20,26 @@ const updateProfile = async (req, res) => {
         subdistrict: userData.subdistrict,
         postcode: userData.postcode,
     }
-    userModel.update(uid, data);
-    res.render(`profile`, {
+    let errorMessage = "";
+    if (!emailValidator.validate(data.email)) {
+        errorMessage = "Invalid email.";
+    } else {
+        try {
+            await userModel.update(uid, data);
+        } catch (err) {
+            console.log(err);
+            errorMessage = err.code === "ER_DUP_ENTRY"
+                ? "That email is already registered."
+                : "Could not save your profile. Please try again.";
+        }
+    }
+
+    res.status(errorMessage ? 400 : 200).render("profile", {
         title: "Profile",
         uid: uid,
         userData: data,
-        savedUserData: true,
+        savedUserData: !errorMessage,
+        errorMessage: errorMessage,
     });
 }
 
@@ -41,6 +56,7 @@ const render = async (req, res) => {
         uid: uid,
         userData: userData,
         savedUserData: false,
+        errorMessage: "",
     });
 };
 
@@ -69,7 +85,6 @@ const changePassword = async (req, res) => {
     console.log(password_msg, password_success);
     res.json({
         uid: uid,
-        userData: userData,
         password_msg: password_msg,
         password_success: password_success,
     });

@@ -4,37 +4,45 @@ const emailValidator = require("email-validator");
 const User = new UserModel();
 
 async function registeUser(req, res) {
-  //console.log(req.body);
-  const email = req.body.email;
-  const username = req.body.username;
-  const password = req.body.password;
+  const { username, email, password } = req.body;
+  const confirmation = req.body["re-password"];
 
-  if (!email || !username || !password) {
-    return res.status(400).send("All fields are required!");
+  const fail = (error) =>
+    res.status(400).render("signup", {
+      title: "Sign Up",
+      error,
+      values: { username, email },
+    });
+
+  if (!username || !email || !password) return fail("All fields are required.");
+  if (!/^[A-Za-z0-9_]{3,30}$/.test(username)) {
+    return fail("Username must be 3-30 letters, numbers or underscores.");
   }
-  if (!emailValidator.validate(email)) {
-    return res.status(400).send("Invalid Email");
-  }
+  if (!emailValidator.validate(email)) return fail("Invalid email.");
   if (password.length < 8) {
-    return res
-      .status(400)
-      .send("Password needs to be 8 or more characters long!");
+    return fail("Password must be at least 8 characters.");
   }
+  if (password !== confirmation) return fail("Passwords do not match.");
 
   try {
-    const saltRounds = 10;
-    const hashedPassword = await bcrypt.hash(password, saltRounds);
-    const result = await User.create({
+    const hashedPassword = await bcrypt.hash(password, 10);
+    await User.create({
+      username,
       name: username,
-      email: email,
+      email,
       password: hashedPassword,
     });
-    console.log(result);
     res.redirect("/login");
-    console.log("User created successfully");
   } catch (err) {
-    console.log(err);
-    res.status(400).send("This email already exisits.");
+    if (err.code !== "ER_DUP_ENTRY") {
+      console.log(err);
+      return fail("Something went wrong. Please try again.");
+    }
+    return fail(
+      err.sqlMessage.includes("username")
+        ? "That username is already taken."
+        : "That email is already registered."
+    );
   }
 }
 

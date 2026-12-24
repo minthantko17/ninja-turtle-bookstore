@@ -2,13 +2,16 @@
     <h2 class="login-head-title-box">Sign Up</h2>
     <form id="login-form" class="login" action="/registration" method="post">
         <div class="mb-3 login-inner-container">
+            <% if (error) { %>
+                <div class="alert alert-danger" role="alert"><%= error %></div>
+            <% } %>
             <label for="loginEmail" class="form-label body-text-small">User Name</label>
             <input type="text" class="form-control body-text-small" id="sign-up-user-name"
-            name="username" placeholder="Enter User Name" required>
+            name="username" placeholder="Letters, numbers or _" pattern="[A-Za-z0-9_]{3,30}" value="<%= values.username %>" required>
             <br>
             <label for="loginEmail" class="form-label body-text-small">User Email</label>
             <input type="email" class="form-control body-text-small" id="sign-up-email"
-            name="email" placeholder="Enter Your Email" required>
+            name="email" placeholder="Enter Your Email" value="<%= values.email %>" required>
             <br>
             <label for="loginEmail" class="form-label body-text-small">User Password</label>
             <input type="password" class="form-control body-text-small" id="sign-up-pw"
